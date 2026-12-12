@@ -1,0 +1,170 @@
+[
+  {
+    "file": "room_dusk.jpg",
+    "src": "src/room_dusk.png",
+    "prompt": "图1 is the same room in cool pale morning light. Keep the identical camera position, identical framing, identical wall, window, table, radio, notebook and tin, and identical object placement. Change only the lighting to warm sunset: the window now shows a low orange sun in an orange and soft violet sky, warm orange light rakes diagonally into the room, a mullioned window-grid patch of warm light falls across the tabletop and the wall, and the whole room turns warm golden. The wall calendar stays a completely blank sheet with an empty grid and no printed header row; the tin stays a plain unprinted metal tin; the radio's horizontal tuning window is a plain amber-lit glass panel showing only simple straight graduation tick lines and one pointer line, with no writing on it. Warm quiet nostalgic dusk mood, soft golden dust in the air, 1980s Chinese home, cinematic depth of field, photorealistic rendering. The room is empty of people. Every surface in frame is blank: the calendar, the photograph, the notebook cover, the tin and the radio dial carry no writing of any kind, with no text, no letters, no numbers, no logos and no symbols anywhere in the image.",
+    "node_id": "471433958519501",
+    "width": 2560,
+    "height": 1446,
+    "bytes": 391120,
+    "src_bytes": 5020137,
+    "src_size": [
+      2720,
+      1536
+    ]
+  },
+  {
+    "file": "room_dawn.jpg",
+    "src": "src/room_dawn.png",
+    "prompt": "图1 is the same room in warm sunset light. Keep the identical camera position, identical framing, identical walls, window, table, radio, notebook and tin, and identical object placement. Change only the lighting to early morning: cool pale blue-white daylight now comes through the window, a pale blue sky is visible outside, the light falling on the wall and table is soft and cool, and the sun shafts are gone. The radio's horizontal tuning window is a plain amber-lit glass panel showing only simple straight graduation tick lines and one pointer line, and it still glows warm amber as a small warm accent in the cool room. Quiet, still, nostalgic morning atmosphere, photorealistic, soft cinematic light, calm colour grade. The room is empty of people. Every surface in frame is blank: the wall calendar, the photograph, the notebook cover, the tin and the radio dial carry no writing of any kind, with no text, no letters, no numbers, no logos and no symbols anywhere in the image.",
+    "node_id": "471433004393467",
+    "width": 2560,
+    "height": 1446,
+    "bytes": 407000,
+    "src_bytes": 5125974,
+    "src_size": [
+      2720,
+      1536
+    ]
+  },
+  {
+    "file": "radio_front.jpg",
+    "src": "src/radio_front.png",
+    "prompt": "Studio product photograph of a vintage 1980s wooden-cased tabletop radio, straight-on front view, centered and filling the frame. The upper half holds one horizontal illuminated tuning scale window glowing warm amber, showing only plain graduation tick marks and a thin sliding pointer. Below it, a small round knob on the left and a larger round knob with a brass rim on the right. A small rectangular cassette compartment door sits along the bottom edge, and a tiny round indicator lamp glows softly in the upper right corner. Warm polished walnut wood grain, brass trim, warm side lighting from the left, neutral soft studio backdrop, clean catalogue photography, sharp detail, photorealistic. The dial window shows only blank tick marks with no text, no letters, no numbers, no logos and no brand mark anywhere on the radio.",
+    "node_id": "471429715362096",
+    "width": 2368,
+    "height": 1760,
+    "bytes": 690878,
+    "src_bytes": 5970131,
+    "src_size": [
+      2368,
+      1760
+    ]
+  },
+  {
+    "file": "radio_back.jpg",
+    "src": "src/radio_back.png",
+    "prompt": "Studio photograph of the back of a vintage 1980s wooden-cased tabletop radio: the rectangular walnut radio cabinet stands upright on the table facing away from the camera, and its flat wooden back panel is hinged open on the right side like a door, revealing the chassis inside. Inside the open chassis, on the left, an old-fashioned completely unprinted green circuit board with cylindrical capacitors, solder joints and coloured wires; on the right, a mechanical magnetic tape linkage: a reel of magnetic tape divided into several visible segments around a hub, a slim polished metal lever arm fixed to the reel hub that runs across and connects to the metal shaft of a brass tuning knob mounted on the wooden back panel. Handcrafted mechanical detail, clean and tidy rather than dirty, warm side lighting from the left, neutral soft studio backdrop, photorealistic close detail. The circuit board and every other surface are plain and unprinted, with no silkscreen markings, no component codes, no labels, no text, no letters, no numbers and no logos anywhere in the image.",
+    "node_id": "471433004393412",
+    "width": 2368,
+    "height": 1760,
+    "bytes": 639367,
+    "src_bytes": 5583177,
+    "src_size": [
+      2368,
+      1760
+    ]
+  },
+  {
+    "file": "parts_box.jpg",
+    "src": "src/parts_box.png",
+    "prompt": "Overhead top-down photograph of an open round tin biscuit box resting on a clean, smooth wooden table. The table surface is plain warm wood with only soft natural grain, no scratches, no ink marks, no stains and no grime. Inside the tin lie a few vintage electronic components: three small cylindrical capacitors, a handful of loose screws, a small screwdriver with a wooden handle, a pair of metal tweezers, and a few small blank cream paper slips. Warm directional light from the upper left, soft shadows, shallow depth of field, photorealistic product still life, warm brown and brass palette, clean and tidy. The scene is empty of people. Every surface is blank: the paper slips, the tin and all components carry no printing, with no text, no letters, no numbers, no logos and no symbols anywhere in the image.",
+    "node_id": "471433042735169",
+    "width": 2368,
+    "height": 1760,
+    "bytes": 560116,
+    "src_bytes": 5451480,
+    "src_size": [
+      2368,
+      1760
+    ]
+  },
+  {
+    "file": "window_dusk.jpg",
+    "src": "src/window_dusk.png",
+    "prompt": "View through an old wooden-painted window at dusk: a low sun hanging near the horizon flooding the sky with warm orange, the sky graduating from deep orange at the bottom to soft pale violet at the top. The window frame in the foreground has intact, smoothly worn painted wood with clean edges, no peeling, no flaking, no grime and no damage. In the middle distance, silhouettes of old low-rise residential apartment blocks and the shadow of a large spreading tree, everything slightly hazy in the warm evening light. Calm, nostalgic, painterly photorealistic. The scene is empty of people and every building surface is blank, with no text, no letters, no numbers, no logos and no signs anywhere in the image.",
+    "node_id": "471432607973606",
+    "width": 2560,
+    "height": 1446,
+    "bytes": 598855,
+    "src_bytes": 5848384,
+    "src_size": [
+      2720,
+      1536
+    ]
+  },
+  {
+    "file": "window_dawn.jpg",
+    "src": "src/window_dawn.png",
+    "prompt": "图1 is the same window view at sunset. Keep the identical camera position, identical window frame, identical framing and identical foreground. Change only the view and the light to early morning: cool pale blue-white morning light, a pale blue sky with a soft gradient, the sun no longer visible, distant old rooftops and the same tree in cool morning haze. The window frame stays intact with smooth worn painted wood, no peeling, no flaking and no grime. Calm, still, nostalgic morning atmosphere, painterly photorealistic. The scene is empty of people and every building surface is blank, with no text, no letters, no numbers, no logos and no signs anywhere in the image.",
+    "node_id": "471433015083634",
+    "width": 2560,
+    "height": 1446,
+    "bytes": 506761,
+    "src_bytes": 5680069,
+    "src_size": [
+      2720,
+      1536
+    ]
+  },
+  {
+    "file": "radio_keyart.jpg",
+    "src": "src/radio_keyart.png",
+    "prompt": "Vertical 3:4 cinematic key art for a nostalgic story chapter. Close to a wooden table beside a window at dusk: a vintage wooden-cased tabletop radio stands on the table, its horizontal tuning window is a plain amber-lit glass panel whose face carries nothing but a row of simple straight graduation tick lines and one slightly taller pointer line, and it casts a soft amber pool of light. Next to it, a plain round tin biscuit box with a metal lid and a closed notebook with a blank cover. Fine dust motes float in the slanting warm golden window light. Warm, quiet, tender, nostalgic 1980s Chinese home, shallow depth of field, soft film grain, photorealistic cinematic rendering, rich amber and wood-brown palette. The scene is empty of people. Every surface is blank: the notebook cover, the tin and the radio dial carry no writing, with no text, no letters, no numbers, no logos and no symbols anywhere in the image.",
+    "node_id": "471432758333676",
+    "width": 1189,
+    "height": 1600,
+    "bytes": 377831,
+    "src_bytes": 6985262,
+    "src_size": [
+      1760,
+      2368
+    ]
+  },
+  {
+    "file": "texture_wood.jpg",
+    "src": "src/texture_wood.png",
+    "prompt": "Seamless tileable texture of warm aged walnut wood grain, the grain running horizontally from left to right, rich warm brown tones with gentle darker grain lines, soft satin finish, fine and smooth, no knots, no stains, no dirt, no varnish gloss. Flat even studio lighting, straight-on orthographic view, the material swatch completely filling the entire square frame with edges that match seamlessly. Photorealistic, high detail. Pure material texture only, with no objects and no props. No text, no letters, no numbers, no logos, no symbols and no watermarks anywhere in the image.",
+    "node_id": "471432010305955",
+    "width": 2048,
+    "height": 2048,
+    "bytes": 1385828,
+    "src_bytes": 9108118,
+    "src_size": [
+      2048,
+      2048
+    ]
+  },
+  {
+    "file": "texture_wall.jpg",
+    "src": "src/texture_wall.png",
+    "prompt": "Seamless tileable texture of a smooth warm grey lime-plaster wall, fine sandy grain and gentle trowel marks, an even matte surface that is clean and intact with no stains, no cracks, no mold, no damp patches and no peeling. Flat even studio lighting, straight-on orthographic view, the material swatch completely filling the entire square frame with edges that match seamlessly. Photorealistic, high detail. Pure material texture only, with no objects and no props. No text, no letters, no numbers, no logos, no symbols and no watermarks anywhere in the image.",
+    "node_id": "471432190128846",
+    "width": 2048,
+    "height": 2048,
+    "bytes": 1989131,
+    "src_bytes": 10879811,
+    "src_size": [
+      2048,
+      2048
+    ]
+  },
+  {
+    "file": "notebook_page.jpg",
+    "src": "src/notebook_page.png",
+    "prompt": "Flat straight-on scan of a completely blank notebook page. Cream-coloured paper with a faint fibre texture and very faint ruled horizontal line spacing, edges slightly worn and softly yellowed but clean and intact, gentle even lighting, no shadows, no perspective distortion, photorealistic. The page is entirely empty: there is no writing of any kind, with no text, no letters, no numbers, no logos, no symbols, no handwriting, no drawings and no marks anywhere on the page.",
+    "node_id": "471431957021242",
+    "width": 1522,
+    "height": 2048,
+    "bytes": 622853,
+    "src_bytes": 6572159,
+    "src_size": [
+      1760,
+      2368
+    ]
+  },
+  {
+    "file": "tape_label.jpg",
+    "src": "src/tape_label.png",
+    "prompt": "A single blank magnetic tape label strip lying flat on a neutral surface. Cream-coloured paper strip with fine paper texture, slightly soft worn edges but clean, and one small rounded notch cut into the left end. Flat even lighting, straight-on view, photorealistic. The strip is entirely empty: there is no writing of any kind, with no text, no letters, no numbers, no logos, no symbols and no marks on the paper.",
+    "node_id": "471432190288417",
+    "width": 1448,
+    "height": 483,
+    "bytes": 99978,
+    "src_bytes": 5264269,
+    "src_size": [
+      3552,
+      1184
+    ]
+  }
+]

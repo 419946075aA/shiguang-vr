@@ -1,0 +1,11 @@
+{
+  "requests": [
+    {
+      "prompt": "Vertical cinematic composition, camera slightly off-center and closer to the desk. A dark, empty night-shift office. A long desk with three softly glowing monitors in a row seen at a slight angle, their screens completely blank and empty, casting cool cyan light across the desk. One small warm amber desk lamp at the far right is the only warm light. A window high in the background, small and heavily out of focus, showing distant blurred city lights that are only warm amber and pale white points, absolutely no red lights and no green lights. Quiet and tense but not scary, minimalist, moody low-key lighting, deep shadows, shallow depth of field, near-black warm grey palette with only two accents: cool cyan and warm amber. Every screen and every surface is completely blank: no text, no letters, no numbers, no logos, no interface labels, no watermark, no neon. No people, no blood, no horror elements, no cyberpunk.",
+      "aspect_ratio": "3:4",
+      "area": "2K",
+      "output_format": "png",
+      "output_file": "cover_ch01_v2.png"
+    }
+  ]
+}

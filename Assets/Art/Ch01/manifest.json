@@ -1,0 +1,190 @@
+[
+  {
+    "file": "art/room_hero.jpg",
+    "purpose": "值班室全景概念图（主视觉场景参考）",
+    "aspect_ratio": "16:9",
+    "prompt": "Interior of a small night-shift office booth at night, dark matte blue-grey walls, a curved dark desk, three floating holographic monitors glowing cold cyan, a warm amber desk lamp on the left, a window on the right showing a distant city night skyline, empty office chair, no people, cinematic, moody but calm, soft volumetric light, minimal, no text, no logos, 3D render style. The monitors show only abstract glow and blank shapes, with no letters, numbers, icons or symbols. No writing, signage, watermarks or brand marks anywhere in the image.",
+    "node_id": "471414857699952",
+    "source_file": "art/src/room_hero.png",
+    "source_width": 5472,
+    "source_height": 3072,
+    "bytes": 196755
+  },
+  {
+    "file": "art/room_back.jpg",
+    "purpose": "房间后方视角（案件板背墙），玩家转身所见",
+    "aspect_ratio": "16:9",
+    "prompt": "View of the back wall of a dark night-shift office booth, a large empty cork board with wooden frame mounted on a matte blue-grey wall, dark carpet floor, dim cyan ambient light from behind the viewer, no people, minimal, cinematic, no text, no logos, no writing, no pins, no notes, no signage, no watermark.",
+    "node_id": "471415226319330",
+    "source_file": "art/src/room_back.png",
+    "source_width": 5472,
+    "source_height": 3072,
+    "bytes": 536761
+  },
+  {
+    "file": "art/window_night.jpg",
+    "purpose": "窗外城市夜景（可作窗外贴图）",
+    "aspect_ratio": "16:9",
+    "prompt": "Distant city night skyline seen through a window, deep blue night sky, sparse warm and cool lit windows in far buildings, light haze, calm, no text, no logos, no people, flat photographic style. No billboards, signs or lettering on the buildings.",
+    "node_id": "471415073841504",
+    "source_file": "art/src/window_night.png",
+    "source_width": 5472,
+    "source_height": 3072,
+    "bytes": 274923
+  },
+  {
+    "file": "art/desk_props.jpg",
+    "purpose": "桌面陈设特写（台灯／保温杯／座机／便签／键盘）",
+    "aspect_ratio": "16:9",
+    "prompt": "Close-up of a dark matte office desk at night, a warm amber desk lamp, a stainless thermos cup, a small office desk phone, blank sticky notes, a keyboard, cold cyan light from monitors in the background, shallow depth of field, no people, no text, no logos. The sticky notes are blank, and the phone and keyboard carry no writing, labels or logos.",
+    "node_id": "471415115690959",
+    "source_file": "art/src/desk_props.png",
+    "source_width": 5472,
+    "source_height": 3072,
+    "bytes": 289035
+  },
+  {
+    "file": "art/cork_board.png",
+    "purpose": "案件板（软木）空板材质",
+    "aspect_ratio": "4:3",
+    "prompt": "Empty cork board with a wooden frame, dark brown cork texture, front view, flat lighting, no pins, no notes, no text, seamless texture look. No writing, marks or lettering on the cork surface or the frame.",
+    "node_id": "471414408053752",
+    "source_file": "art/src/cork_board.png",
+    "source_width": 4736,
+    "source_height": 3552,
+    "bytes": 4623271
+  },
+  {
+    "file": "art/news_tunnel.jpg",
+    "purpose": "新闻配图：青屿隧道洞口外景",
+    "aspect_ratio": "16:9",
+    "prompt": "Exterior of a mountain tunnel entrance in a misty valley at dawn, construction site fencing, concrete portal, green hills, no people, no vehicles, documentary photo style, no text. No signs, banners or lettering on the fencing or the portal.",
+    "node_id": "471414857662573",
+    "source_file": "art/src/news_tunnel.png",
+    "source_width": 5472,
+    "source_height": 3072,
+    "bytes": 349094
+  },
+  {
+    "file": "art/photo_forecast.jpg",
+    "purpose": "超前地质预报数据图纸（工程文件感）",
+    "aspect_ratio": "4:3",
+    "prompt": "Engineering geological forecast chart on a computer screen, blue line graphs, contour lines, waveform data, technical drawing, dark background with cyan lines, no readable text, abstract data visualization. Only abstract lines, grids and graphs, with no letters, numbers, labels, legends or readable characters.",
+    "node_id": "471415048495671",
+    "source_file": "art/src/photo_forecast.png",
+    "source_width": 4736,
+    "source_height": 3552,
+    "bytes": 192449
+  },
+  {
+    "file": "art/photo_site_office.jpg",
+    "purpose": "隧道项目部值班室旧景照片",
+    "aspect_ratio": "4:3",
+    "prompt": "Old site office of a tunnel construction project, a worn desk with rolled blueprints, a yellow safety helmet hanging on the wall, fluorescent tube light, dusty, no people, documentary photo, no text. No writing, posters, notices or signage on the walls, and the blueprints show only abstract lines.",
+    "node_id": "471415038734637",
+    "source_file": "art/src/photo_site_office.png",
+    "source_width": 4736,
+    "source_height": 3552,
+    "bytes": 331284
+  },
+  {
+    "file": "art/photo_helmet_duck.jpg",
+    "purpose": "关键情感道具：安全帽里的小黄鸭",
+    "aspect_ratio": "4:3",
+    "prompt": "A yellow construction hard hat with a front brim and a ribbed crown, placed upside down on a wooden desk covered with rolled engineering blueprints. A small yellow rubber duck sits inside the upturned hard hat. Warm soft desk-lamp light, shallow depth of field, tender nostalgic mood, photographic, no people, no text, no letters.",
+    "node_id": "471421120057636",
+    "note": "首版把安全帽画成了塑料盆，已重做",
+    "source_file": "art/src/photo_helmet_duck.png",
+    "source_width": 4736,
+    "source_height": 3552,
+    "bytes": 176825
+  },
+  {
+    "file": "art/photo_work_badge.jpg",
+    "purpose": "工程人员工作证（空白，用于比对/取证道具）",
+    "aspect_ratio": "4:3",
+    "prompt": "A blank employee ID badge in a plastic holder with a lanyard lying on a dark desk, the photo area is an empty grey silhouette, no readable text, no name, soft warm light, close-up. The badge is completely blank, with no letters, numbers, logo or printed content of any kind.",
+    "node_id": "471415073841532",
+    "source_file": "art/src/photo_work_badge.png",
+    "source_width": 4736,
+    "source_height": 3552,
+    "bytes": 120462
+  },
+  {
+    "file": "art/ending_dawn.jpg",
+    "purpose": "结局清晨窗景（窗外贴图）",
+    "aspect_ratio": "16:9",
+    "prompt": "City skyline seen through a window at dawn, sky turning from deep blue to soft warm orange, calm, hopeful, light haze, no text, no people. No signs, billboards or lettering in the city view.",
+    "node_id": "471415457477596",
+    "source_file": "art/src/ending_dawn.png",
+    "source_width": 5472,
+    "source_height": 3072,
+    "bytes": 282222
+  },
+  {
+    "file": "art/keyart.jpg",
+    "purpose": "宣传主视觉（底部留白，不含文字）",
+    "aspect_ratio": "16:9",
+    "prompt": "Key art of a dark office booth at night, three floating monitors glowing cold cyan in the foreground, a fourth monitor glowing faint red far behind in the darkness, warm amber desk lamp, cinematic composition with empty space at the bottom, minimal, no text, no logos, no writing, no signage. Every screen is filled only with large abstract geometric graphics and blank glowing color fields: concentric circles, sine waves, node networks, contour rings and simple line graphs, with absolutely no letters, no numbers, no words, no paragraphs, no list rows, no interface labels, no glyphs and no readable characters of any kind on any screen.",
+    "node_id": "471418405650542",
+    "source_file": "art/src/keyart.png",
+    "source_width": 5472,
+    "source_height": 3072,
+    "bytes": 548338
+  },
+  {
+    "file": "art/texture_wall.png",
+    "purpose": "墙面平铺材质",
+    "aspect_ratio": "1:1",
+    "prompt": "Seamless texture of matte dark blue-grey painted wall, subtle noise, flat lighting, no text. No marks, objects or features, uniform surface only, tileable.",
+    "node_id": "471415703769617",
+    "source_file": "art/src/texture_wall.png",
+    "source_width": 4096,
+    "source_height": 4096,
+    "bytes": 1502831
+  },
+  {
+    "file": "art/texture_floor.png",
+    "purpose": "地毯平铺材质",
+    "aspect_ratio": "1:1",
+    "prompt": "Seamless texture of dark charcoal carpet, fine fibers, flat lighting, no text. No marks, objects or features, uniform surface only, tileable.",
+    "node_id": "471415115690982",
+    "source_file": "art/src/texture_floor.png",
+    "source_width": 4096,
+    "source_height": 4096,
+    "bytes": 2608933
+  },
+  {
+    "file": "art/texture_desk.png",
+    "purpose": "桌面平铺材质",
+    "aspect_ratio": "1:1",
+    "prompt": "Seamless texture of matte dark slate desk surface, subtle grain, flat lighting, no text. No marks, objects or features, uniform surface only, tileable.",
+    "node_id": "471415115690990",
+    "source_file": "art/src/texture_desk.png",
+    "source_width": 4096,
+    "source_height": 4096,
+    "bytes": 1793020
+  },
+  {
+    "file": "art/window_night_clean.jpg",
+    "purpose": "窗外城市夜景贴图（无窗框、满幅 4:3，直接贴 1.6×1.2 m 无框窗）",
+    "aspect_ratio": "4:3",
+    "prompt": "Full-bleed night view of a dense modern Chinese city skyline seen from a high floor, the entire frame filled edge to edge with sky and buildings only. Deep navy sky gradient from #0C1626 at the top to #152238 near the horizon, a few faint stars, a thin crescent moon in the upper right. Mid-rise and high-rise residential and office towers with scattered lit windows in warm #FFC98A and cool #7FB4FF, light atmospheric haze at the base, a few tiny car lights on a distant elevated road. Straight-on flat perspective, photorealistic, calm and quiet mood, no text or signage, no people.",
+    "node_id": "471439786328586",
+    "source_file": "art/src/window_night_clean.png",
+    "source_width": 2368,
+    "source_height": 1760,
+    "bytes": 401377
+  },
+  {
+    "file": "art/ending_dawn_clean.jpg",
+    "purpose": "结局清晨窗景贴图（无窗框、满幅 4:3，与夜景同视角同楼群）",
+    "aspect_ratio": "4:3",
+    "prompt": "Same city skyline and same camera viewpoint as 图1, now at dawn: the sky turns from deep blue at the top through soft pink to warm orange near the horizon, thin morning mist drifts between the towers, the building facades become cool grey-blue in the early light, most lit windows have gone dark with only a few remaining, a faint sun glow just below the horizon. The entire frame is still filled edge to edge with sky and buildings only. Keep the building arrangement and framing unchanged. Photorealistic, quiet hopeful mood, no text or signage, no people.",
+    "node_id": "471439837717475",
+    "source_file": "art/src/ending_dawn_clean.png",
+    "source_width": 2368,
+    "source_height": 1760,
+    "bytes": 281159
+  }
+]

@@ -1,0 +1,79 @@
+[
+  {
+    "file": "hall_hero.jpg",
+    "src": "src/hall_hero.png",
+    "prompt": "Interior of a minimalist circular rotunda hall, cinematic wide shot from eye level at the center of the room. Dark polished stone floor inlaid with three thin concentric brass rings and twelve thin radial lines like a fine measuring dial. Twelve slender vertical monolith panels stand evenly in a circle around the room; two of them glow softly, one cool cyan and one warm amber, the remaining ten are thin delicate wireframe outlines. A thin circular ring of light hangs suspended overhead. Warm ink-colored fog fades into darkness toward the edges of the frame. Soft low-key architectural lighting, calm, quiet, museum-like, extremely clean, minimal, empty space. Every surface is completely blank and unmarked: no text, no letters, no numbers, no logos, no labels, no signage, no watermark, no neon. No people.",
+    "node_id": "471427790610863",
+    "width": 2560,
+    "height": 1446,
+    "bytes": 455705
+  },
+  {
+    "file": "cover_ch01.jpg",
+    "src": "src/cover_ch01.png",
+    "prompt": "Vertical cinematic composition, camera slightly off-center and closer to the desk. A dark, empty night-shift office. A long desk with three softly glowing monitors in a row seen at a slight angle, their screens completely blank and empty, casting cool cyan light across the desk. One small warm amber desk lamp at the far right is the only warm light. A window high in the background, small and heavily out of focus, showing distant blurred city lights that are only warm amber and pale white points, absolutely no red lights and no green lights. Quiet and tense but not scary, minimalist, moody low-key lighting, deep shadows, shallow depth of field, near-black warm grey palette with only two accents: cool cyan and warm amber. Every screen and every surface is completely blank: no text, no letters, no numbers, no logos, no interface labels, no watermark, no neon. No people, no blood, no horror elements, no cyberpunk.",
+    "node_id": "471428384793567",
+    "width": 1189,
+    "height": 1600,
+    "bytes": 144092
+  },
+  {
+    "file": "cover_ch02.jpg",
+    "src": "src/cover_ch02.png",
+    "prompt": "Vertical cinematic composition. An old wooden tabletop radio from the 1980s sits on a worn wooden table beside a window at dusk, its small tuning dial softly glowing warm amber, the dial face completely blank and unmarked. Next to it are a small tin biscuit box and a small closed notebook with a plain blank cover. Fine dust motes drift in the last light. Warm, nostalgic, tender mood, soft natural window light, deep shadows, shallow depth of field, near-black warm grey palette with a single warm amber accent. Every surface is completely blank: no text, no letters, no numbers, no logos, no labels, no watermark. No people.",
+    "node_id": "471427738493229",
+    "width": 1189,
+    "height": 1600,
+    "bytes": 190590
+  },
+  {
+    "file": "hall_topdown.png",
+    "src": null,
+    "purpose": "目录厅俯视布局图（12 道放射线、3 圈同心环、12 根光柱、中央目录台）",
+    "prompt": "本项目自制矢量图，由 shell/tools/make_art.py 程序绘制（非 AI 生成，无 node_id）。",
+    "node_id": "本项目自制（矢量）",
+    "width": null,
+    "height": null,
+    "bytes": 320206
+  },
+  {
+    "file": "floor_ring.png",
+    "src": null,
+    "purpose": "地面贴图：同心环与放射线（2048×2048，可平铺到半径 6.5 m 地面）",
+    "prompt": "本项目自制矢量图，由 shell/tools/make_art.py 程序绘制（非 AI 生成，无 node_id）。",
+    "node_id": "本项目自制（矢量）",
+    "width": null,
+    "height": null,
+    "bytes": 189463
+  },
+  {
+    "file": "pillar_unreleased.png",
+    "src": null,
+    "purpose": "未上架章节光柱书脊（占位）",
+    "prompt": "本项目自制矢量图，由 shell/tools/make_art.py 程序绘制（非 AI 生成，无 node_id）。",
+    "node_id": "本项目自制（矢量）",
+    "width": null,
+    "height": null,
+    "bytes": 6859
+  },
+  {
+    "file": "pillar_ch01.png",
+    "src": null,
+    "purpose": "CH.01 光柱书脊",
+    "prompt": "本项目自制矢量图，由 shell/tools/make_art.py 程序绘制（非 AI 生成，无 node_id）。",
+    "node_id": "本项目自制（矢量）",
+    "width": null,
+    "height": null,
+    "bytes": 21252
+  },
+  {
+    "file": "pillar_ch02.png",
+    "src": null,
+    "purpose": "CH.02 光柱书脊",
+    "prompt": "本项目自制矢量图，由 shell/tools/make_art.py 程序绘制（非 AI 生成，无 node_id）。",
+    "node_id": "本项目自制（矢量）",
+    "width": null,
+    "height": null,
+    "bytes": 33920
+  }
+]

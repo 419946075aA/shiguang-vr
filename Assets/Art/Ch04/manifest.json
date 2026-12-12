@@ -1,0 +1,134 @@
+[
+  {
+    "file": "keyart.jpg",
+    "purpose": "主视觉／章节封面：深夜工位、两块亮着的显示器、左手边模型上的院子被玻璃盒压住、窗外红色航空障碍灯；含标题「第七版」与副标题「有些名字，不是用来占地方的。」",
+    "aspect_ratio": "16:9",
+    "area": "2K",
+    "mode": "text-to-image",
+    "node_id": "471822756573385",
+    "width": 2720,
+    "height": 1536,
+    "bytes": 761839
+  },
+  {
+    "file": "ending_bg.jpg",
+    "purpose": "结局卡背景：雨停后的窗、模型上的院子、两把椅子",
+    "aspect_ratio": "16:9",
+    "area": "2K",
+    "mode": "text-to-image",
+    "node_id": "471822467187158",
+    "width": 2720,
+    "height": 1536,
+    "bytes": 818707
+  },
+  {
+    "file": "plan_1998_scan.jpg",
+    "purpose": "资料画面 D04-01 内页：1998 年手绘总平面（泛黄描图纸、铅笔线、毛石院墙、朴树、右下角橘猫、图签「周启明 1998」），同时是 sketch_courtyard_photo 的参考图",
+    "aspect_ratio": "4:3",
+    "area": "2K",
+    "mode": "text-to-image",
+    "node_id": "471821868012156",
+    "width": 2368,
+    "height": 1760,
+    "bytes": 1288968
+  },
+  {
+    "file": "sketch_courtyard_photo.jpg",
+    "purpose": "M04-02 周启明发来的照片：同一张手绘草图在夜间书桌上的手机照片",
+    "aspect_ratio": "4:3",
+    "area": "2K",
+    "mode": "reference: plan_1998_scan.jpg",
+    "node_id": "471822834811861",
+    "width": 2368,
+    "height": 1760,
+    "bytes": 1051952
+  },
+  {
+    "file": "sketch_1998_signed.jpg",
+    "purpose": "E04-A 周启明发来的图片：同一张草图，图签上多了铅笔字「林可、周启明」",
+    "aspect_ratio": "4:3",
+    "area": "2K",
+    "mode": "reference: sketch_courtyard_photo.jpg",
+    "node_id": "471823271338437",
+    "width": 2368,
+    "height": 1760,
+    "bytes": 1100198
+  },
+  {
+    "file": "photo_1998_zhou.jpg",
+    "purpose": "资料画面 D04-01 内页 4：1998 年黑白现场照片，年轻周启明站在朴树下（侧后方视角）",
+    "aspect_ratio": "4:3",
+    "area": "2K",
+    "mode": "text-to-image",
+    "node_id": "471822324383859",
+    "width": 2368,
+    "height": 1760,
+    "bytes": 2159863
+  },
+  {
+    "file": "site_baisha_01.jpg",
+    "purpose": "资料画面：白沙场地照片之一，海边旧巷",
+    "aspect_ratio": "4:3",
+    "area": "2K",
+    "mode": "text-to-image",
+    "node_id": "471822393299558",
+    "width": 2368,
+    "height": 1760,
+    "bytes": 1829280
+  },
+  {
+    "file": "site_baisha_02.jpg",
+    "purpose": "资料画面：白沙场地照片之二，被砍掉的树坑",
+    "aspect_ratio": "4:3",
+    "area": "2K",
+    "mode": "text-to-image",
+    "node_id": "471822824780035",
+    "width": 2368,
+    "height": 1760,
+    "bytes": 2207535
+  },
+  {
+    "file": "site_baisha_03.jpg",
+    "purpose": "资料画面：白沙场地照片之三，海边水泥空地",
+    "aspect_ratio": "4:3",
+    "area": "2K",
+    "mode": "text-to-image",
+    "node_id": "471822113264180",
+    "width": 2368,
+    "height": 1760,
+    "bytes": 1413172
+  },
+  {
+    "file": "interview_notes.jpg",
+    "purpose": "资料画面：居民访谈打印页（空白行 + 手写批注 + 录音波形截图），正文文字由 Unity 叠加",
+    "aspect_ratio": "3:4",
+    "area": "2K",
+    "mode": "text-to-image",
+    "node_id": "471822324383861",
+    "width": 1760,
+    "height": 2368,
+    "bytes": 1085910
+  },
+  {
+    "file": "model_day.jpg",
+    "purpose": "资料画面：1:50 白色卡纸模型白天照片，用于结局卡；同时是 model_night 的参考图",
+    "aspect_ratio": "4:3",
+    "area": "2K",
+    "mode": "text-to-image",
+    "node_id": "471822664876564",
+    "width": 2368,
+    "height": 1760,
+    "bytes": 884612
+  },
+  {
+    "file": "model_night.jpg",
+    "purpose": "资料画面：同一座模型在台灯下的夜晚照片",
+    "aspect_ratio": "4:3",
+    "area": "2K",
+    "mode": "reference: model_day.jpg",
+    "node_id": "471823271338435",
+    "width": 2368,
+    "height": 1760,
+    "bytes": 788518
+  }
+]

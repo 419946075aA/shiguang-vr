@@ -1,0 +1,11 @@
+{
+  "requests": [
+    {
+      "prompt": "A yellow construction hard hat with a front brim and a ribbed crown, placed upside down on a wooden desk covered with rolled engineering blueprints. A small yellow rubber duck sits inside the upturned hard hat. Warm soft desk-lamp light, shallow depth of field, tender nostalgic mood, photographic, no people, no text, no letters.",
+      "aspect_ratio": "4:3",
+      "area": "2K",
+      "output_format": "png",
+      "output_file": "photo_helmet_duck_v2.png"
+    }
+  ]
+}
