@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>H05 收集 · 拾光集</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="shell-extra.css">
+</head>
+<body>
+<div class="stage">
+  <div class="dial" id="dial"></div>
+  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+  <div class="frame">
+    <div class="hall-head">
+      <span class="kicker">COLLECTION · 收集</span>
+      <span class="rule"></span>
+    </div>
+    <div class="lib-head" style="margin-top:34px;">
+      <div class="t64">结局图鉴</div>
+      <div class="body dim">每个故事都有不止一种结束。</div>
+    </div>
+
+    <div style="margin-top:52px;">
+      <div class="end-head">
+        <span class="no">CH.01</span>
+        <span class="t">回声客服</span>
+      </div>
+      <div class="end-grid">
+        <div class="ending got">
+          <div>
+            <div class="t">交付</div>
+            <div class="time">1 月 18 日 07:00</div>
+          </div>
+          <div class="sum">回声不会说谎。<br>说谎的，是舍不得的人。</div>
+        </div>
+        <div class="ending got">
+          <div>
+            <div class="t">冻结</div>
+            <div class="time">1 月 19 日 16:01</div>
+          </div>
+          <div class="sum">你按流程做完了每一件事。<br>然后一切照旧。</div>
+        </div>
+        <div class="ending locked">
+          <div><div class="t">替身</div></div>
+          <div class="lock">尚未解锁</div>
+        </div>
+        <div class="ending locked">
+          <div><div class="t">误判</div></div>
+          <div class="lock">尚未解锁</div>
+        </div>
+        <div class="ending locked">
+          <div><div class="t">超时</div></div>
+          <div class="lock">尚未解锁</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="end-cols">
+      <div class="end-col">
+        <div class="end-head">
+          <span class="no">CH.02</span>
+          <span class="t">外婆的收音机</span>
+        </div>
+        <div class="end-grid">
+          <div class="ending locked">
+            <div><div class="t">听见</div></div>
+            <div class="lock">尚未解锁</div>
+          </div>
+          <div class="ending locked">
+            <div><div class="t">留白</div></div>
+            <div class="lock">尚未解锁</div>
+          </div>
+          <div class="ending locked">
+            <div><div class="t">完整</div></div>
+            <div class="lock">尚未解锁</div>
+          </div>
+        </div>
+      </div>
+      <div class="end-col">
+        <div class="end-head">
+          <span class="no">CH.03</span>
+          <span class="t">周五 17:55</span>
+        </div>
+        <div class="end-grid">
+          <div class="ending locked">
+            <div><div class="t">准点</div></div>
+            <div class="lock">尚未解锁</div>
+          </div>
+          <div class="ending locked">
+            <div><div class="t">灯还亮着</div></div>
+            <div class="lock">尚未解锁</div>
+          </div>
+          <div class="ending locked">
+            <div><div class="t">会有办法的</div></div>
+            <div class="lock">尚未解锁</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame-foot">
+      <div class="rail">
+        <span class="item"><span class="idx">01</span>大厅</span>
+        <span class="item"><span class="idx">02</span>章节库</span>
+        <span class="item on"><span class="idx">03</span>收集</span>
+        <span class="item"><span class="idx">04</span>设置</span>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  (function(){
+    var el=document.getElementById('dial'); if(!el) return;
+    var cx=1770,cy=900,r=230,s='<svg width="1920" height="1080" viewBox="0 0 1920 1080">';
+    s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#221E19" stroke-width="1"/>';
+    for(var i=0;i<36;i++){var a=i*10*Math.PI/180,c=Math.cos(a),t=Math.sin(a),L=(i%3===0)?20:10;
+      s+='<line x1="'+(cx+c*r).toFixed(1)+'" y1="'+(cy+t*r).toFixed(1)+'" x2="'+(cx+c*(r-L)).toFixed(1)+'" y2="'+(cy+t*(r-L)).toFixed(1)+'" stroke="#221E19" stroke-width="1"/>';}
+    s+='</svg>'; el.innerHTML=s;
+  })();
+</script>
+</body>
+</html>

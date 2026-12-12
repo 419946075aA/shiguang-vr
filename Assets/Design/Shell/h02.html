@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>H02 大厅主面板 · 拾光集</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="shell-extra.css">
+</head>
+<body>
+<div class="stage hall">
+  <div class="dial" id="dial"></div>
+  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+  <div class="frame">
+    <div class="hall-head">
+      <span class="kicker">HALL · 目录厅</span>
+      <span class="rule"></span>
+    </div>
+    <div class="t64" style="margin-top:40px;">今晚想听哪个故事？</div>
+    <div class="hall-body">
+      <div class="resume">
+        <div class="card">
+          <div class="tag">继续上次</div>
+          <div class="name">CH.01 回声客服</div>
+          <div class="state">第三幕 · 62%</div>
+          <div class="progress ch01 bar"><i style="width:62%"></i></div>
+          <div class="btn-row act"><span class="btn primary">继续</span></div>
+        </div>
+      </div>
+      <div class="ring">
+        <div class="ring-head"><span class="t">章节环</span><span class="s">12 个位置 · 3 个已上架</span></div>
+        <div class="ring-grid">
+          <div class="slot live ch01 cur"><span class="no">01</span></div>
+          <div class="slot live ch02"><span class="no">02</span></div>
+          <div class="slot live ch03"><span class="no">03</span></div>
+          <div class="slot empty"><span class="no">04</span></div>
+          <div class="slot empty"><span class="no">05</span></div>
+          <div class="slot empty"><span class="no">06</span></div>
+          <div class="slot empty"><span class="no">07</span></div>
+          <div class="slot empty"><span class="no">08</span></div>
+          <div class="slot empty"><span class="no">09</span></div>
+          <div class="slot empty"><span class="no">10</span></div>
+          <div class="slot empty"><span class="no">11</span></div>
+          <div class="slot empty"><span class="no">12</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="frame-foot">
+      <div class="rail">
+        <span class="item on"><span class="idx">01</span>大厅</span>
+        <span class="item"><span class="idx">02</span>章节库</span>
+        <span class="item"><span class="idx">03</span>收集</span>
+        <span class="item"><span class="idx">04</span>设置</span>
+      </div>
+      <span class="rule"></span>
+      <span class="mono low">SHIGUANG · VR STORY COLLECTION</span>
+    </div>
+  </div>
+</div>
+  <script>
+  (function(){
+    var el=document.getElementById('dial'); if(!el) return;
+    function ticks(cx,cy,r,n,step,color,long){var s='';for(var i=0;i<n;i++){var a=i*step*Math.PI/180,c=Math.cos(a),t=Math.sin(a);
+      var L=(i%long===0)?22:10;
+      s+='<line x1="'+(cx+c*r).toFixed(1)+'" y1="'+(cy+t*r).toFixed(1)+'" x2="'+(cx+c*(r-L)).toFixed(1)+'" y2="'+(cy+t*(r-L)).toFixed(1)+'" stroke="'+color+'" stroke-width="1"/>';}return s;}
+    var cx=960,cy=540,r=520;
+    el.innerHTML='<svg width="1920" height="1080" viewBox="0 0 1920 1080">'
+      +'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#26221E" stroke-width="1"/>'
+      +'<circle cx="'+cx+'" cy="'+cy+'" r="'+476+'" fill="none" stroke="#211D19" stroke-width="1"/>'
+      +ticks(cx,cy,r,72,5,'#252019',6)
+      +'</svg>';
+  })();
+  </script>
+</body>
+</html>

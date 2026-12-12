@@ -1,0 +1,190 @@
+/* 《拾光集》软件外壳设计系统 base.css —— 外壳所有界面视觉稿共用
+   规范来源：shell/01-软件外壳规范.md　画布：1920x1080（VR 窗口纹理基准）
+   设计原则：墨与纸、细线与刻度、唯一强调色（拾光金）、章节色只引用不滥用。 */
+
+@font-face { font-family: "SgSans"; src: url("../assets/fonts/NotoSansSC-Regular.ttf") format("truetype"); font-weight: 400; }
+@font-face { font-family: "SgSans"; src: url("../assets/fonts/NotoSansSC-Medium.ttf") format("truetype"); font-weight: 500; }
+@font-face { font-family: "SgSans"; src: url("../assets/fonts/NotoSansSC-Bold.ttf") format("truetype"); font-weight: 700; }
+@font-face { font-family: "SgSerif"; src: url("../assets/fonts/NotoSerifSC-SemiBold.ttf") format("truetype"); font-weight: 600; }
+@font-face { font-family: "SgMono"; src: url("../assets/fonts/JetBrainsMono-Regular.ttf") format("truetype"); font-weight: 400; }
+
+:root {
+  /* 墨 */
+  --ink-0: #0C0B0A;
+  --ink-1: #141210;
+  --ink-2: #1C1916;
+  --ink-3: #26221E;
+  --line: #332D27;
+  --line-strong: #4A423A;
+  /* 纸 */
+  --paper: #F3EDE1;
+  --paper-dim: #BDB4A3;
+  --paper-low: #857C6E;
+  /* 强调 */
+  --gold: #D9A441;
+  --gold-dim: #8C6A2C;
+  --ok: #6FA37A;
+  --warn: #C97B4A;
+  /* 章节色（只引用） */
+  --ch01: #45C4D6;
+  --ch02: #E08A4B;
+  /* 字体 */
+  --sans: "SgSans", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
+  --serif: "SgSerif", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+  --mono: "SgMono", "JetBrains Mono", Consolas, monospace;
+  /* 版式常量 */
+  --margin: 72px;
+  --rail-h: 72px;
+  --gap: 32px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ink-0); }
+body { font-family: var(--sans); font-weight: 400; font-size: 26px; line-height: 1.5; color: var(--paper); -webkit-font-smoothing: antialiased; }
+
+/* ── 画布 ───────────────────────────────────────── */
+.stage { position: relative; width: 1920px; height: 1080px; overflow: hidden;
+  background:
+    radial-gradient(1100px 620px at 50% 46%, #1A1714 0%, var(--ink-1) 55%, var(--ink-0) 100%); }
+.stage.hall { background:
+    radial-gradient(900px 520px at 50% 100%, #211D19 0%, var(--ink-1) 48%, var(--ink-0) 100%); }
+
+/* ── 字号阶梯 ───────────────────────────────────── */
+.display   { font-family: var(--serif); font-weight: 600; font-size: 88px; line-height: 1.2; letter-spacing: 0.04em; }
+.display-s { font-family: var(--serif); font-weight: 600; font-size: 64px; line-height: 1.25; letter-spacing: 0.02em; }
+.h1 { font-family: var(--serif); font-weight: 600; font-size: 48px; line-height: 1.3; }
+.h2 { font-weight: 700; font-size: 34px; line-height: 1.35; }
+.h3 { font-weight: 500; font-size: 28px; line-height: 1.4; }
+.body { font-weight: 400; font-size: 26px; }
+.body-s { font-weight: 400; font-size: 24px; }
+.caption { font-weight: 400; font-size: 22px; color: var(--paper-low); }
+.mono { font-family: var(--mono); font-weight: 400; font-size: 22px; letter-spacing: 0.08em; }
+.eyebrow { font-family: var(--mono); font-size: 22px; letter-spacing: 0.3em; color: var(--paper-low); text-transform: uppercase; }
+.dim { color: var(--paper-dim); }
+.low { color: var(--paper-low); }
+.gold { color: var(--gold); }
+.ch01 { color: var(--ch01); }
+.ch02 { color: var(--ch02); }
+
+/* ── 结构线 ─────────────────────────────────────── */
+.hairline { height: 1px; background: var(--line); }
+.hairline.strong { background: var(--line-strong); }
+.vline { width: 1px; background: var(--line); }
+.rule-gold { height: 2px; background: var(--gold); }
+
+/* 四角定位标（外壳的识别符号） */
+.corner { position: absolute; width: 28px; height: 28px; border: 0 solid var(--line-strong); }
+.corner.tl { top: 40px; left: 40px; border-top-width: 1px; border-left-width: 1px; }
+.corner.tr { top: 40px; right: 40px; border-top-width: 1px; border-right-width: 1px; }
+.corner.bl { bottom: 40px; left: 40px; border-bottom-width: 1px; border-left-width: 1px; }
+.corner.br { bottom: 40px; right: 40px; border-bottom-width: 1px; border-right-width: 1px; }
+
+/* ── 面板骨架 ───────────────────────────────────── */
+.frame { position: absolute; inset: 0; padding: var(--margin); display: flex; flex-direction: column; }
+.frame-head { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.frame-body { flex: 1; display: flex; gap: 48px; padding-top: 40px; min-height: 0; }
+.frame-foot { height: var(--rail-h); display: flex; align-items: center; gap: 48px; border-top: 1px solid var(--line); }
+
+/* ── 轨道条 ─────────────────────────────────────── */
+.rail { display: flex; align-items: center; gap: 56px; }
+.rail .item { font-size: 26px; color: var(--paper-low); padding: 8px 0; position: relative; }
+.rail .item.on { color: var(--paper); }
+.rail .item.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--gold); }
+.rail .idx { font-family: var(--mono); font-size: 22px; color: var(--paper-low); margin-right: 12px; }
+
+/* ── 按钮 ───────────────────────────────────────── */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  height: 72px; padding: 0 36px; border: 1px solid var(--line-strong); background: transparent;
+  color: var(--paper); font-family: var(--sans); font-size: 26px; font-weight: 500; border-radius: 2px; }
+.btn.primary { border-color: var(--gold); color: var(--gold); }
+.btn.ghost { border-color: transparent; color: var(--paper-dim); padding: 0 20px; }
+.btn.danger { border-color: var(--warn); color: var(--warn); }
+.btn.sm { height: 56px; padding: 0 24px; font-size: 24px; }
+.btn-row { display: flex; gap: 20px; align-items: center; }
+
+/* ── 卡片 ───────────────────────────────────────── */
+.card { background: var(--ink-2); border: 1px solid var(--line); border-radius: 2px; padding: 32px; position: relative; }
+.card .idx { font-family: var(--mono); font-size: 22px; color: var(--paper-low); letter-spacing: 0.12em; }
+.card.sel { border-color: var(--gold); }
+.card.ch01 { border-top: 2px solid var(--ch01); }
+.card.ch02 { border-top: 2px solid var(--ch02); }
+
+/* ── 章节环缩略（12 格） ────────────────────────── */
+.ring-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
+.slot { position: relative; height: 148px; border: 1px solid var(--line); display: flex; flex-direction: column;
+  justify-content: space-between; padding: 16px 18px; }
+.slot .no { font-family: var(--mono); font-size: 22px; color: var(--paper-low); letter-spacing: 0.1em; }
+.slot .name { font-family: var(--serif); font-size: 26px; font-weight: 600; color: var(--paper); }
+.slot.live { background: var(--ink-2); }
+.slot.live.ch01 { border-color: var(--ch01); box-shadow: inset 0 2px 0 var(--ch01); }
+.slot.live.ch02 { border-color: var(--ch02); box-shadow: inset 0 2px 0 var(--ch02); }
+.slot.empty { border-style: dashed; border-color: var(--line); }
+.slot.empty .name { color: var(--paper-low); font-family: var(--sans); font-weight: 400; font-size: 22px; }
+.slot.cur::after { content: ""; position: absolute; top: 14px; right: 16px; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); }
+
+/* ── 进度 ───────────────────────────────────────── */
+.progress { position: relative; height: 6px; background: var(--ink-3); border-radius: 0; }
+.progress > i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--gold); display: block; }
+.progress.ch01 > i { background: var(--ch01); }
+.progress.ch02 > i { background: var(--ch02); }
+.progress-row { display: flex; align-items: center; gap: 20px; }
+.progress-row .val { font-family: var(--mono); font-size: 22px; color: var(--paper-dim); min-width: 72px; text-align: right; }
+
+/* ── 标签 ───────────────────────────────────────── */
+.chips { display: flex; gap: 12px; flex-wrap: wrap; }
+.chip { height: 44px; padding: 0 18px; display: inline-flex; align-items: center; border: 1px solid var(--line-strong);
+  font-size: 22px; color: var(--paper-dim); border-radius: 2px; }
+.chip.on { border-color: var(--gold); color: var(--gold); }
+
+/* ── 列表行 ─────────────────────────────────────── */
+.row { display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 20px;
+  border-bottom: 1px solid var(--line); font-size: 26px; color: var(--paper-dim); }
+.row:last-child { border-bottom: none; }
+.row.on { color: var(--paper); background: var(--ink-3); }
+.row .mark { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); margin-right: 16px; display: inline-block; }
+
+/* ── 滑杆 / 开关 ───────────────────────────────── */
+.slider { display: flex; align-items: center; gap: 24px; }
+.slider .track { position: relative; width: 420px; height: 2px; background: var(--line-strong); }
+.slider .track > i { position: absolute; left: 0; top: 0; height: 2px; background: var(--gold); display: block; }
+.slider .knob { position: absolute; top: -9px; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--gold); background: var(--ink-1); }
+.slider .num { font-family: var(--mono); font-size: 24px; color: var(--paper); min-width: 56px; }
+.toggle { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 2px; }
+.toggle > span { height: 52px; padding: 0 26px; display: inline-flex; align-items: center; font-size: 24px; color: var(--paper-low); }
+.toggle > span.on { color: var(--gold); background: var(--ink-3); }
+
+/* ── 浮层（确认框） ─────────────────────────────── */
+.overlay { position: absolute; inset: 0; background: rgba(12, 11, 10, 0.72); display: flex; align-items: center; justify-content: center; }
+.dialog { width: 880px; background: var(--ink-2); border: 1px solid var(--line-strong); padding: 48px 56px; }
+.dialog .q { font-size: 30px; line-height: 1.5; margin: 20px 0 40px; }
+
+/* ── 章节封面 ───────────────────────────────────── */
+.cover { position: relative; overflow: hidden; border: 1px solid var(--line-strong); background: var(--ink-2); }
+.cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cover .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 20px 24px;
+  background: linear-gradient(180deg, rgba(12,11,10,0) 0%, rgba(12,11,10,0.86) 70%); }
+
+/* ── 结局槽 ─────────────────────────────────────── */
+.ending { height: 132px; border: 1px solid var(--line); padding: 20px 24px; display: flex; flex-direction: column; justify-content: space-between; }
+.ending .t { font-family: var(--serif); font-size: 28px; font-weight: 600; }
+.ending.locked { border-style: dashed; }
+.ending.locked .t { color: var(--paper-low); font-family: var(--sans); font-weight: 400; font-size: 24px; }
+.ending.got { border-color: var(--ok); box-shadow: inset 0 2px 0 var(--ok); }
+
+/* ── 竖排文字（光柱书脊） ───────────────────────── */
+.vertical { writing-mode: vertical-rl; text-orientation: upright; letter-spacing: 0.18em; }
+
+/* ── 动效（仅有限动画，保证截图稳定） ───────────── */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes wipeIn { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.anim-up { animation: fadeUp 0.5s ease both; }
+.anim-wipe { animation: wipeIn 0.45s ease both; }
+.d1 { animation-delay: 0.10s; } .d2 { animation-delay: 0.20s; } .d3 { animation-delay: 0.30s; } .d4 { animation-delay: 0.40s; }
+
+/* ── 通用工具 ───────────────────────────────────── */
+.abs { position: absolute; }
+.col { display: flex; flex-direction: column; }
+.between { justify-content: space-between; }
+.center { align-items: center; }
+.grow { flex: 1; min-width: 0; }
+.nowrap { white-space: nowrap; }

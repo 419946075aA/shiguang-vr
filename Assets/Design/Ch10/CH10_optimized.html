@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CH.10 旧手机 · 手机独立版（VR 素材）</title>
+<style>
+/* =========================================================
+   拾光集 CH.10 · 旧手机
+   手机部分（#phone 内部）可直接作为 VR 实机素材：
+   独立文件见 CH10_手机独立版.html（390x844，无房间）
+   图标：Remix Icon 4.9.1（Apache-2.0），已内联，离线可用
+   ========================================================= */
+:root{--lamp:1;--night:0;--rain:1;--phoneGlow:.5}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#06070a;overflow:hidden;
+  font-family:-apple-system,"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  -webkit-font-smoothing:antialiased;user-select:none;-webkit-tap-highlight-color:transparent}
+#fit{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:1280px;height:720px;flex:none;overflow:hidden;background:#14161b;border-radius:6px}
+
+/* ---------- 房间 ---------- */
+#room,#room svg{position:absolute;inset:0;width:100%;height:100%}
+.ovl{position:absolute;inset:0;pointer-events:none;transition:opacity 1.8s ease}
+#lampGlow{background:radial-gradient(460px 520px at 470px 330px,rgba(255,206,140,.50),rgba(255,180,100,.14) 48%,transparent 74%);opacity:var(--lamp)}
+#nightLayer{background:radial-gradient(1200px 700px at 55% 50%,#0b0e15,#04050a);opacity:var(--night)}
+#rainLayer{opacity:var(--rain)}
+#phoneGlow{background:radial-gradient(420px 560px at 200px 380px,rgba(205,220,255,.18),transparent 70%);opacity:var(--phoneGlow)}
+
+/* ---------- 时间轴 ---------- */
+#tl{position:absolute;left:420px;top:18px;display:flex;gap:6px;align-items:center}
+#tl .seg{font-size:12px;color:#7c8494;padding:5px 13px;border-radius:14px;border:1px solid rgba(255,255,255,.08);
+  background:rgba(16,18,24,.55);transition:all .5s}
+#tl .seg b{font-weight:600;margin-right:5px}
+#tl .seg span{font-size:10px;opacity:.7}
+#tl .seg.cur{color:#fff;border-color:rgba(255,207,143,.55);background:rgba(60,44,24,.6)}
+#tl .seg.done{color:#9fb0a0;border-color:rgba(120,180,140,.3)}
+#tl .seg.done b::after{content:" ✓"}
+
+/* ---------- 新手机（只读） ---------- */
+#newPhone{position:absolute;right:96px;top:186px;width:212px;height:410px;border-radius:26px;background:#0d0f14;
+  box-shadow:0 0 0 2px #24272f,0 22px 44px rgba(0,0,0,.55);padding:9px}
+#newScreen{width:100%;height:100%;border-radius:19px;background:linear-gradient(180deg,#121826,#0b0f18);color:#dfe6f5;
+  padding:14px 13px;display:flex;flex-direction:column;overflow:hidden}
+#newScreen h4{margin:0 0 3px;font-size:13px;font-weight:600;letter-spacing:1px}
+#newScreen .sub{font-size:10px;color:#7f8aa3;margin-bottom:11px}
+#newList{flex:1;display:flex;flex-direction:column;gap:6px}
+#newList .it{display:flex;align-items:center;gap:8px;padding:8px 9px;border-radius:9px;background:rgba(255,255,255,.04);font-size:11px;color:#aab4c8}
+#newList .it .dot{width:14px;height:14px;border-radius:50%;border:1.5px solid #4a556c;flex:none;transition:all .4s}
+#newList .it.on{color:#fff;background:rgba(120,150,255,.12)}
+#newList .it.on .dot{border-color:#8fa8ff}
+#newList .it.ok .dot{background:#5fbf7f;border-color:#5fbf7f}
+#newList .it.ok{color:#9fc9ad}
+#newList .it .nm{flex:1}
+#newList .it .ct{font-size:9px;color:#6f7a92}
+#newBar{height:4px;border-radius:2px;background:rgba(255,255,255,.1);margin-top:10px;overflow:hidden}
+#newBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6f8cff,#9fb4ff);transition:width .8s}
+#newFoot{font-size:9px;color:#6f7a92;margin-top:7px;text-align:center}
+
+/* =========================================================
+   手机
+   ========================================================= */
+#phone{position:absolute;left:26px;top:14px;width:346px;height:692px;border-radius:44px;
+  background:linear-gradient(145deg,#1c1e25,#0a0b0e);
+  box-shadow:0 0 0 1.5px #2d3039,0 0 0 4px #0c0d11,0 34px 70px rgba(0,0,0,.65);padding:10px;
+  --bg:#F2F3F7;--card:#fff;--line:#E8EAEF;--t1:#111827;--t2:#6B7280;--t3:#9CA3AF;
+  --wx:#07C160;--qq:#12B7F5;--blue:#0A84FF;--orange:#FF8A3D;--red:#FF3B30}
+#screen{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:var(--bg);color:var(--t1);
+  display:flex;flex-direction:column}
+#status{height:34px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 20px 0 24px;
+  font-size:13px;font-weight:600;position:relative;z-index:6;transition:color .2s}
+#status .r{display:flex;align-items:center;gap:5px}
+#status svg{width:16px;height:16px}
+#status .bat{width:24px;height:12px;border-radius:3.5px;border:1.2px solid currentColor;opacity:.9;position:relative}
+#status .bat::after{content:"";position:absolute;right:-3px;top:3px;width:2px;height:5px;border-radius:0 2px 2px 0;background:currentColor}
+#status .bat i{position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:70%;border-radius:2px;background:currentColor}
+#view{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
+#homebar{height:16px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--bg);transition:background .2s}
+#homebar i{width:118px;height:4px;border-radius:2px;background:rgba(17,24,39,.26)}
+#screen.dark{background:#000;color:#fff}
+#screen.dark #status{color:#fff}
+#screen.dark #homebar{background:#000}
+#screen.dark #homebar i{background:rgba(255,255,255,.4)}
+#screen.wall{background:transparent}
+#screen.wall #status{position:absolute;left:0;right:0;top:0}
+#screen.wall #homebar{position:absolute;left:0;right:0;bottom:0;background:transparent}
+#screen.wall #homeWrap{padding-top:52px}
+
+@keyframes pushIn{from{transform:translateX(26px);opacity:.2}to{transform:none;opacity:1}}
+@keyframes popIn{from{transform:translateX(-26px);opacity:.2}to{transform:none;opacity:1}}
+@keyframes appIn{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+#view.anim-push{animation:pushIn .24s cubic-bezier(.22,.8,.2,1)}
+#view.anim-pop{animation:popIn .24s cubic-bezier(.22,.8,.2,1)}
+#view.anim-app{animation:appIn .2s cubic-bezier(.22,.8,.2,1)}
+
+svg.ic{width:20px;height:20px;fill:currentColor;flex:none;display:block}
+.scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.scroll::-webkit-scrollbar{width:0}
+
+/* 通用导航栏 */
+.nav{flex:none;height:48px;display:flex;align-items:center;gap:6px;padding:0 12px 0 6px;position:relative;
+  background:rgba(242,243,247,.86);backdrop-filter:saturate(180%) blur(18px);border-bottom:.5px solid rgba(0,0,0,.08);z-index:4}
+.nav h2{margin:0;font-size:16px;font-weight:600;letter-spacing:.2px}
+.nav .sp{flex:1}
+.nav .sub{font-size:11px;color:var(--t3);font-weight:400}
+.nb{width:34px;height:34px;border-radius:10px;border:0;background:transparent;color:var(--blue);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.nb:active{background:rgba(10,132,255,.12)}
+.pill{border:0;background:rgba(10,132,255,.1);color:var(--blue);font-size:12px;font-weight:500;padding:6px 12px;border-radius:14px;cursor:pointer;display:flex;align-items:center;gap:4px}
+.pill:active{transform:scale(.96)}
+
+/* ---------- 桌面 ---------- */
+#homeWrap{flex:1;display:flex;flex-direction:column;padding:18px 20px 0;position:relative;overflow:hidden;
+  background:
+   radial-gradient(120% 80% at 8% 0%,#9CC0FF 0%,rgba(156,192,255,0) 58%),
+   radial-gradient(100% 70% at 100% 8%,#FFD0B5 0%,rgba(255,208,181,0) 55%),
+   radial-gradient(90% 90% at 50% 105%,#C3B2FF 0%,rgba(195,178,255,0) 62%),
+   linear-gradient(180deg,#DEE8FF,#EEE7FF)}
+#homeClock{font-size:52px;font-weight:200;letter-spacing:-1px;color:#0F172A;line-height:1}
+#homeDate{font-size:13px;color:#334155;margin-top:6px;font-weight:500}
+#homeWx{margin-top:16px;display:flex;align-items:center;gap:7px;font-size:12px;color:#334155;background:rgba(255,255,255,.5);
+  padding:7px 12px;border-radius:14px;align-self:flex-start;backdrop-filter:blur(8px)}
+#homeWx svg{width:16px;height:16px}
+#apps{margin-top:26px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px 6px}
+.app{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;border:0;background:none;padding:0;position:relative}
+.app .ico{width:56px;height:56px;border-radius:17px;display:flex;align-items:center;justify-content:center;color:#fff;position:relative;
+  box-shadow:0 8px 16px rgba(15,23,42,.18),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .12s}
+.app:active .ico{transform:scale(.9)}
+.app .ico svg{width:28px;height:28px}
+.app span{font-size:11px;color:#0F172A;font-weight:500;text-shadow:0 1px 2px rgba(255,255,255,.5)}
+.app .bdg{position:absolute;right:-4px;top:-5px;min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;
+  font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center;padding:0 5px;box-shadow:0 2px 6px rgba(255,59,48,.4)}
+#dock{margin:auto 8px 10px;padding:12px 10px;border-radius:26px;background:rgba(255,255,255,.42);backdrop-filter:saturate(180%) blur(20px);
+  display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#dock .app span{display:none}
+#homeNote{position:absolute;left:0;right:0;bottom:96px;text-align:center;font-size:11px;color:#475569;line-height:1.7}
+.widget{margin:18px 2px 0;padding:10px;border-radius:20px;background:rgba(255,255,255,.62);backdrop-filter:saturate(180%) blur(16px);
+  display:flex;gap:12px;align-items:center;cursor:pointer;box-shadow:0 8px 20px rgba(15,23,42,.10);transition:transform .12s}
+.widget:active{transform:scale(.98)}
+.widget .wimg{width:74px;height:74px;border-radius:14px;overflow:hidden;flex:none}
+.widget .wimg svg{width:100%;height:100%;display:block}
+.widget b{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:#0F172A}
+.widget b svg{width:14px;height:14px;color:#F59E0B}
+.widget span{display:block;font-size:11px;color:#475569;margin-top:3px}
+.widget em{display:block;font-style:normal;font-size:11.5px;color:#64748B;margin-top:4px;line-height:1.5}
+
+/* ---------- 迁移 App ---------- */
+.mig{flex:1;display:flex;flex-direction:column;background:var(--bg);min-height:0}
+.mig .hero{padding:16px 18px 18px;color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(140deg,#4A6CF7 0%,#6E5BF0 55%,#8B5CF6 100%)}
+.mig .hero h3{margin:0;font-size:20px;font-weight:600;letter-spacing:.3px}
+.mig .hero p{margin:5px 0 0;font-size:12px;opacity:.88;line-height:1.6}
+.mig .ring{position:absolute;right:16px;top:14px;width:58px;height:58px}
+.mig .ring text{font-size:15px;font-weight:600;fill:#fff}
+.mig .card{background:var(--card);border-radius:18px;margin:10px 12px;padding:14px 15px;box-shadow:0 1px 2px rgba(16,24,40,.05),0 8px 20px rgba(16,24,40,.04)}
+.mig .card h5{margin:0 0 10px;font-size:12px;color:var(--t3);font-weight:600;letter-spacing:.6px}
+.mig .task{display:flex;align-items:flex-start;gap:10px;padding:9px 0;font-size:13px;line-height:1.5;border-bottom:.5px solid var(--line)}
+.mig .task:last-child{border-bottom:0}
+.mig .task .ck{width:20px;height:20px;border-radius:50%;border:1.6px solid #C9CED8;flex:none;margin-top:0;position:relative;transition:all .25s}
+.mig .task.ok .ck{background:#34C759;border-color:#34C759;animation:pop .32s cubic-bezier(.3,1.6,.5,1)}
+.mig .task.ok .ck::after{content:"";position:absolute;left:6px;top:3px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+@keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.mig .task .tx{flex:1;color:var(--t1)}
+.mig .task.ok .tx{color:var(--t3)}
+.mig .task .go{border:0;background:rgba(10,132,255,.1);color:var(--blue);font-size:12px;font-weight:500;padding:5px 11px;border-radius:13px;cursor:pointer;flex:none}
+.mig .task .go:active{transform:scale(.95)}
+.mig .q{font-size:13px;line-height:1.65;margin:2px 0 8px;color:var(--t1)}
+.mig .opt{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1.4px solid var(--line);border-radius:13px;margin-top:7px;cursor:pointer;font-size:13px;transition:all .16s}
+.mig .opt i{width:19px;height:19px;border-radius:50%;border:1.5px solid #C9CED8;flex:none;position:relative;transition:all .16s}
+.mig .opt.on{border-color:var(--blue);background:rgba(10,132,255,.06)}
+.mig .opt.on i{border-color:var(--blue)}
+.mig .opt.on i::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--blue)}
+.mig .opt:active{transform:scale(.99)}
+.mig .btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:14px;padding:13px;border-radius:14px;border:0;
+  background:linear-gradient(140deg,#4A6CF7,#6E5BF0);color:#fff;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 8px 18px rgba(74,108,247,.3);transition:transform .12s,filter .2s}
+.mig .btn:active{transform:scale(.98)}
+.mig .btn[disabled]{background:#D8DBE3;box-shadow:none;cursor:default;color:#fff}
+.mig .note{font-size:11px;color:var(--t3);margin-top:9px;line-height:1.7}
+.mig .era{display:flex;align-items:center;gap:12px;padding:13px 15px;border-bottom:.5px solid var(--line);cursor:pointer;background:#fff;transition:background .15s}
+.mig .era:active{background:#F7F8FA}
+.mig .era .n{width:44px;height:44px;border-radius:14px;background:linear-gradient(140deg,#EEF2FF,#E0E7FF);color:#4A6CF7;font-size:12px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;flex:none}
+.mig .era.done .n{background:linear-gradient(140deg,#E8F8EE,#D3F1DE);color:#1E9E52}
+.mig .era .t{flex:1;min-width:0}
+.mig .era .t b{display:block;font-size:14px;font-weight:600}
+.mig .era .t span{font-size:11px;color:var(--t3)}
+.mig .era .st{font-size:11px;color:var(--t3);display:flex;align-items:center;gap:4px}
+.mig .era.done .st{color:#1E9E52}
+.mig .bar2{height:3px;border-radius:2px;background:#EEF0F4;margin-top:6px;overflow:hidden}
+.mig .bar2 i{display:block;height:100%;background:#4A6CF7;transition:width .4s}
+
+/* ---------- QQ 空间 ---------- */
+.qqhero{padding:14px 16px 0;color:#fff;background:linear-gradient(140deg,#2BB8F5,#12B7F5 60%,#0E9FD8)}
+.qqhero .me{display:flex;align-items:center;gap:12px}
+.qqhero .ava{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;
+  font-size:22px;font-weight:700;border:2px solid rgba(255,255,255,.6)}
+.qqhero .nm{font-size:17px;font-weight:600;display:flex;align-items:center;gap:7px}
+.qqhero .lv{display:flex;gap:3px;align-items:center}
+.qqhero .lv svg{width:14px;height:14px;color:#FFD666}
+.qqhero .sg{font-size:11px;opacity:.92;margin-top:4px;line-height:1.5}
+.qqtabs{display:flex;margin-top:12px}
+.qqtabs button{flex:1;padding:10px 0 11px;border:0;background:none;color:rgba(255,255,255,.82);font-size:13px;cursor:pointer;position:relative}
+.qqtabs button.on{color:#fff;font-weight:600}
+.qqtabs button.on::after{content:"";position:absolute;left:26%;right:26%;bottom:0;height:3px;border-radius:2px;background:#fff}
+.visitors{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#fff;border-bottom:.5px solid var(--line);font-size:11px;color:var(--t3)}
+.visitors .v{display:flex;flex-direction:column;align-items:center;gap:3px}
+.visitors .v b{width:30px;height:30px;border-radius:9px;background:#E5F4FB;color:#0E9FD8;display:flex;align-items:center;justify-content:center;font-size:13px}
+.visitors .v em{font-style:normal;font-size:9px}
+.bd{padding:10px 12px;background:var(--bg)}
+.card2{background:#fff;border-radius:14px;padding:12px 13px;margin-bottom:9px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.card2 .who{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.card2 .who .av{width:32px;height:32px;border-radius:9px;background:#E5F4FB;color:#0E9FD8;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;cursor:pointer}
+.card2 .who b{font-size:13px;font-weight:600}
+.card2 .who em{font-style:normal;font-size:10px;color:var(--t3);margin-left:auto}
+.card2 .txt{font-size:13.5px;line-height:1.7;color:#1F2937;white-space:pre-wrap}
+.card2 .foot{margin-top:8px;display:flex;gap:14px;font-size:11px;color:var(--t3);align-items:center}
+.card2 .foot span{display:flex;align-items:center;gap:3px;cursor:pointer}
+.card2 .foot svg{width:14px;height:14px}
+.card2 .foot .lk{color:#E0703A}
+.card2 .rep{margin-top:8px;padding:8px 10px;background:#F6F7F9;border-radius:9px;font-size:12px;color:#4B5563;line-height:1.6}
+.card2.key{box-shadow:0 0 0 1.4px #FFD9A8,0 1px 2px rgba(16,24,40,.04)}
+.logt{font-size:15px;font-weight:600;margin:0 0 6px}
+.logm{font-size:10.5px;color:var(--t3);margin-bottom:8px;display:flex;gap:10px}
+.prof{padding:22px 18px;text-align:center;background:#fff;flex:1}
+.prof .big{width:72px;height:72px;border-radius:20px;background:linear-gradient(140deg,#2BB8F5,#0E9FD8);color:#fff;font-size:28px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;margin:0 auto 12px;box-shadow:0 10px 22px rgba(18,183,245,.3)}
+.prof h3{margin:0;font-size:19px;font-weight:600}
+.prof .sg2{font-size:12px;color:var(--t3);margin-top:5px;line-height:1.6}
+.prof .kv{display:flex;justify-content:space-between;font-size:13px;padding:10px 0;border-bottom:.5px solid var(--line);text-align:left;margin-top:6px}
+.prof .kv span:first-child{color:var(--t3)}
+.prof .hl{color:#D9480F;font-weight:600}
+
+/* ---------- 微信 ---------- */
+.wxl .it{display:flex;gap:11px;padding:12px 15px;border-bottom:.5px solid var(--line);cursor:pointer;background:#fff;transition:background .15s}
+.wxl .it:active{background:#F5F6F8}
+.wxl .av{width:46px;height:46px;border-radius:9px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;font-weight:600}
+.wxl .tx{flex:1;min-width:0}
+.wxl .nm{font-size:15px;display:flex;justify-content:space-between;align-items:baseline}
+.wxl .nm em{font-style:normal;font-size:11px;color:var(--t3)}
+.wxl .ms{font-size:12.5px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}
+.wxl .un{background:var(--red);color:#fff;font-size:10px;border-radius:9px;padding:1px 6px;align-self:center;font-weight:600}
+.chat{background:#EDEDED;padding:12px 11px;display:flex;flex-direction:column;gap:10px}
+.chat .sys{align-self:center;font-size:10.5px;color:#8E8E93;background:rgba(0,0,0,.05);padding:3px 9px;border-radius:5px;max-width:86%;text-align:center;line-height:1.5}
+.chat .tm{align-self:center;font-size:10.5px;color:#AEAEB2;margin:2px 0}
+.chat .m{display:flex;gap:8px;max-width:84%;align-items:flex-start}
+.chat .m.me{align-self:flex-end;flex-direction:row-reverse}
+.chat .m .a{width:36px;height:36px;border-radius:7px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:600}
+.chat .m .b{padding:9px 11px;border-radius:8px;font-size:14px;line-height:1.6;background:#fff;word-break:break-word;position:relative;
+  box-shadow:0 1px 1px rgba(0,0,0,.04)}
+.chat .m.me .b{background:#95EC69}
+.chat .m .b .tr{font-size:10px;color:#9A9AA0;margin-top:5px;line-height:1.5}
+.chat .m .b.key{cursor:pointer;box-shadow:0 0 0 1.4px #FFD9A8}
+.chat .voice{display:flex;align-items:center;gap:8px;cursor:pointer;min-width:118px}
+.chat .voice .bars{display:flex;align-items:center;gap:2px;height:16px}
+.chat .voice .bars i{width:2.5px;border-radius:2px;background:#3A3A3C;opacity:.75;transition:height .2s}
+.chat .voice.playing .bars i{animation:wave .6s ease-in-out infinite alternate}
+.chat .voice.playing .bars i:nth-child(2n){animation-delay:.12s}
+.chat .voice.playing .bars i:nth-child(3n){animation-delay:.24s}
+@keyframes wave{from{height:4px}to{height:16px}}
+.chat .voice .len{font-size:11px;color:#8E8E93}
+.chat .tr2{font-size:12.5px;color:#4B5563;background:#F6F7F9;border-radius:8px;padding:7px 9px;margin-top:7px;line-height:1.6}
+.chat .imgmsg{width:126px;border-radius:10px;overflow:hidden;cursor:pointer;display:block}
+.chat .imgmsg svg{width:100%;display:block}
+.tfcard{width:186px;border-radius:9px;overflow:hidden;cursor:pointer;box-shadow:0 2px 8px rgba(255,138,61,.25)}
+.tfcard .top{background:linear-gradient(135deg,#FFA24D,#FF7A2E);color:#fff;padding:11px 12px}
+.tfcard .top b{display:block;font-size:15px;font-weight:600}
+.tfcard .top span{font-size:10.5px;opacity:.9}
+.tfcard .bot{background:#fff;padding:6px 12px;font-size:10.5px;color:#8E8E93}
+.inbar{flex:none;height:50px;background:#F7F7F8;border-top:.5px solid rgba(0,0,0,.08);display:flex;align-items:center;padding:0 10px;gap:8px;color:#5B5B60}
+.inbar .fake{flex:1;height:32px;border-radius:7px;background:#fff;border:.5px solid #E2E2E6}
+.inbar svg{width:22px;height:22px}
+.statcard{margin:12px;background:#fff;border-radius:18px;padding:16px}
+.statcard h5{margin:0 0 12px;font-size:12px;color:var(--t3);font-weight:600;letter-spacing:.5px}
+.statcard .big{font-size:36px;font-weight:200;letter-spacing:-.5px;margin-bottom:10px}
+.statcard .row{display:flex;justify-content:space-between;font-size:13px;padding:9px 0;border-bottom:.5px solid var(--line)}
+.statcard .row b{font-weight:600}
+.statcard .tail{margin-top:14px;font-size:12.5px;color:#6B7280;line-height:1.9}
+
+/* ---------- 相册 ---------- */
+.seg{display:flex;gap:4px;padding:8px 12px;background:var(--bg)}
+.seg button{flex:1;padding:7px;border:0;border-radius:9px;background:#E7E9EE;font-size:12.5px;color:#4B5563;cursor:pointer;font-weight:500}
+.seg button.on{background:#fff;color:var(--t1);box-shadow:0 1px 3px rgba(16,24,40,.12)}
+.ycard{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:11px;margin:0 12px 9px;cursor:pointer;box-shadow:0 1px 2px rgba(16,24,40,.04);transition:transform .12s}
+.ycard:active{transform:scale(.985)}
+.ycard .cv{width:62px;height:62px;border-radius:11px;overflow:hidden;flex:none}
+.ycard .cv svg{width:100%;height:100%}
+.ycard b{font-size:15px;font-weight:600;display:block}
+.ycard span{font-size:11.5px;color:var(--t3)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:2px;background:#fff}
+.grid .ph{aspect-ratio:1/1;background:#ddd;cursor:pointer;overflow:hidden;position:relative}
+.grid .ph svg{width:100%;height:100%;display:block;transition:transform .2s}
+.grid .ph:active svg{transform:scale(.95)}
+.grid .ph .loc{position:absolute;left:4px;bottom:3px;font-size:8px;color:rgba(255,255,255,.9);text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.albEnd{text-align:center;font-size:11.5px;color:var(--t3);padding:16px 0 22px}
+.viewer{background:#000;flex:1;display:flex;flex-direction:column;position:relative}
+.viewer .pic{flex:1;display:flex;align-items:center;justify-content:center;padding:10px;transition:transform .25s}
+.viewer .pic svg{width:100%;max-height:360px;border-radius:6px}
+.viewer .cap{padding:12px 16px 20px;color:#E6E6EA;font-size:12.5px;line-height:1.8}
+.viewer .cap b{display:block;font-size:11px;color:#8A8A90;font-weight:400;margin-bottom:4px}
+.viewer .arrow{position:absolute;top:42%;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);border:0;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.viewer .arrow.l{left:8px}.viewer .arrow.r{right:8px}
+.viewer .idx{position:absolute;top:10px;left:0;right:0;text-align:center;font-size:11px;color:rgba(255,255,255,.55)}
+
+/* ---------- 短信 ---------- */
+.smsl .it{padding:13px 15px;border-bottom:.5px solid var(--line);background:#fff;cursor:pointer;display:flex;gap:11px;align-items:center}
+.smsl .it:active{background:#F5F6F8}
+.smsl .av{width:42px;height:42px;border-radius:50%;background:#E8EAEE;color:#4B5563;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;flex:none}
+.smsl .tx{flex:1;min-width:0}
+.smsl b{font-size:14.5px;font-weight:600;display:flex;justify-content:space-between}
+.smsl b em{font-style:normal;font-size:11px;color:var(--t3);font-weight:400}
+.smsl span{display:block;font-size:12.5px;color:var(--t3);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.smswrap{background:#fff;padding:14px 12px;display:flex;flex-direction:column;gap:9px}
+.smsbubble{align-self:flex-start;background:#E9E9EB;border-radius:16px;padding:9px 13px;font-size:13.5px;max-width:82%;line-height:1.6;color:#1F2937}
+.smsbubble.me{align-self:flex-end;background:#0A84FF;color:#fff}
+.smsbubble .tr{font-size:10px;opacity:.6;margin-top:5px}
+
+/* ---------- 备忘录 ---------- */
+.memolist .it{padding:14px 16px;border-bottom:.5px solid var(--line);background:#fff;cursor:pointer}
+.memolist .it:active{background:#F5F6F8}
+.memolist b{font-size:15px;display:block;font-weight:600}
+.memolist span{font-size:11.5px;color:var(--t3);display:block;margin-top:3px}
+.memolist p{margin:4px 0 0;font-size:12.5px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.memo{background:#FFFDF5;padding:20px 18px;flex:1}
+.memo .tag{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;color:#B48700;background:#FFF3C4;border-radius:10px;padding:2px 9px;margin-bottom:10px}
+.memo .tag svg{width:12px;height:12px}
+.memo h3{margin:0 0 14px;font-size:20px;font-weight:600}
+.memo .body{font-size:15.5px;line-height:2;white-space:pre-wrap;color:#2A2A2A}
+.memo .hint{font-size:11.5px;color:#A09A86;margin-top:14px;line-height:1.8}
+
+/* ---------- 邮件 ---------- */
+.maill .it{padding:14px 16px;border-bottom:.5px solid var(--line);background:#fff;cursor:pointer;display:flex;gap:10px}
+.maill .it:active{background:#F5F6F8}
+.maill .dot{width:8px;height:8px;border-radius:50%;background:var(--blue);margin-top:6px;flex:none}
+.maill .dot.read{background:transparent}
+.maill .tx{flex:1;min-width:0}
+.maill .tp{display:flex;justify-content:space-between;font-size:12px;color:var(--t3)}
+.maill b{display:block;font-size:14.5px;font-weight:600;margin:2px 0 3px}
+.maill p{margin:0;font-size:12.5px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mailbody{background:#fff;padding:18px 16px;flex:1}
+.mailbody h3{margin:0 0 10px;font-size:17px;font-weight:600;line-height:1.4}
+.mailbody .meta{font-size:11.5px;color:var(--t3);line-height:1.8;padding-bottom:12px;border-bottom:.5px solid var(--line);margin-bottom:14px}
+.mailbody .txt{font-size:14px;line-height:2;color:#2A2A2A;white-space:pre-wrap}
+
+/* ---------- 旁白 / 提示 / 按钮 ---------- */
+#narr{position:absolute;left:420px;right:60px;bottom:24px;text-align:center;font-size:17px;line-height:1.7;color:#f1ede4;
+  text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 26px rgba(0,0,0,.8);opacity:0;transition:opacity .7s;pointer-events:none;letter-spacing:.5px}
+#narr.on{opacity:1}
+#hint{position:absolute;left:420px;top:60px;font-size:12px;color:#cfd4e0;background:rgba(18,20,26,.72);border:1px solid rgba(255,255,255,.1);
+  padding:6px 14px;border-radius:16px;opacity:0;transition:opacity .5s}
+#hint.on{opacity:1}
+#hint b{color:#ffcf8f;font-weight:600}
+#top{position:absolute;right:18px;top:16px;display:flex;gap:8px}
+#top button{border:1px solid rgba(255,255,255,.16);background:rgba(18,20,26,.6);color:#cfd4e0;font-size:11px;padding:6px 11px;border-radius:14px;cursor:pointer}
+.veil{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  background:radial-gradient(900px 600px at 50% 45%,#191b22,#06060a);color:#ece8df;z-index:20;padding:0 90px}
+.veil h1{margin:0;font-size:44px;font-weight:300;letter-spacing:8px}
+.veil h2{margin:10px 0 0;font-size:15px;font-weight:400;color:#9a9aa2;letter-spacing:4px}
+.veil p{margin:24px 0 0;font-size:14px;line-height:2;color:#b9b6ae;max-width:660px}
+.veil button{margin-top:32px;border:1px solid rgba(255,255,255,.28);background:transparent;color:#f1ede4;font-size:15px;
+  padding:12px 44px;border-radius:26px;cursor:pointer;letter-spacing:6px}
+.veil button:hover{background:rgba(255,255,255,.08)}
+.veil .small{margin-top:18px;font-size:11px;color:#6f6f78;letter-spacing:2px}
+#endVeil{display:none;background:radial-gradient(900px 600px at 50% 45%,#161a22,#05060a)}
+#endVeil h1{font-size:32px;letter-spacing:6px}
+#endVeil .ep{max-width:680px;text-align:left;margin-top:24px}
+#endVeil .ep p{margin:0 0 12px;font-size:13px;line-height:1.95;color:#d6d2ca}
+#endVeil .dec{margin-top:6px;font-size:12px;color:#8d8d96;line-height:2;border-top:1px solid rgba(255,255,255,.1);padding-top:12px;max-width:680px;text-align:left}
+#endVeil .dec b{color:#c9c5bd;font-weight:400}
+
+/* ---------- 独立版（VR 素材） ---------- */
+body.solo{background:#0b0c10}
+body.solo #room,body.solo .ovl,body.solo #tl,body.solo #newPhone,body.solo #hint,body.solo #top,body.solo #narr,body.solo #startVeil{display:none!important}
+body.solo #stage{width:410px;height:864px;background:transparent;border-radius:0}
+body.solo #phone{left:0;top:0;width:410px;height:864px;border-radius:52px;padding:10px}
+body.solo #screen{border-radius:42px}
+body.solo #endVeil{padding:0 26px}
+</style>
+</head>
+<body class="solo">
+<div id="fit"><div id="stage">
+
+  <div id="room">
+    <svg viewBox="0 0 1280 720" preserveAspectRatio="none">
+      <rect width="1280" height="470" fill="#3d4350"/>
+      <rect x="470" y="60" width="620" height="330" fill="#151b26"/>
+      <rect x="470" y="60" width="620" height="330" fill="none" stroke="#2a2f3a" stroke-width="10"/>
+      <line x1="780" y1="60" x2="780" y2="390" stroke="#2a2f3a" stroke-width="8"/>
+      <g fill="#1e2633">
+        <rect x="500" y="210" width="70" height="180"/><rect x="585" y="250" width="56" height="140"/>
+        <rect x="660" y="180" width="80" height="210"/><rect x="820" y="230" width="64" height="160"/>
+        <rect x="900" y="200" width="90" height="190"/><rect x="1000" y="260" width="60" height="130"/>
+      </g>
+      <g fill="#e8c97a" opacity=".75">
+        <rect x="520" y="250" width="10" height="12"/><rect x="545" y="290" width="10" height="12"/>
+        <rect x="600" y="280" width="9" height="11"/><rect x="690" y="220" width="10" height="12"/>
+        <rect x="715" y="300" width="10" height="12"/><rect x="840" y="260" width="10" height="12"/>
+        <rect x="930" y="240" width="10" height="12"/><rect x="955" y="320" width="10" height="12"/>
+        <rect x="1020" y="290" width="9" height="11"/>
+      </g>
+      <rect y="470" width="1280" height="250" fill="#4a3f36"/>
+      <rect y="470" width="1280" height="10" fill="#5b4e43"/>
+      <rect x="466" y="300" width="8" height="170" fill="#23201d"/>
+      <ellipse cx="470" cy="470" rx="36" ry="8" fill="#23201d"/>
+      <path d="M420 300 L520 300 L500 236 L440 236 Z" fill="#f2d9a6"/>
+      <rect x="1010" y="430" width="150" height="56" rx="6" fill="#e9e6e0"/>
+      <rect x="1010" y="430" width="150" height="10" rx="4" fill="#f5f3ee"/>
+      <rect x="640" y="420" width="52" height="62" rx="8" fill="#d8d2c8"/>
+      <rect x="640" y="420" width="52" height="12" rx="6" fill="#c4bdb1"/>
+      <path d="M380 560 q120 40 240 -6" stroke="#22242a" stroke-width="5" fill="none"/>
+    </svg>
+  </div>
+  <div class="ovl" id="rainLayer">
+    <svg viewBox="0 0 1280 720" preserveAspectRatio="none" width="100%" height="100%">
+      <g stroke="rgba(170,190,230,.20)" stroke-width="1.5">
+        <line x1="500" y1="70" x2="494" y2="130"/><line x1="560" y1="140" x2="554" y2="200"/>
+        <line x1="620" y1="90" x2="614" y2="150"/><line x1="700" y1="200" x2="694" y2="260"/>
+        <line x1="760" y1="110" x2="754" y2="170"/><line x1="850" y1="150" x2="844" y2="210"/>
+        <line x1="920" y1="80" x2="914" y2="140"/><line x1="1000" y1="180" x2="994" y2="240"/>
+        <line x1="1050" y1="100" x2="1044" y2="160"/><line x1="530" y1="260" x2="524" y2="320"/>
+        <line x1="680" y1="300" x2="674" y2="360"/><line x1="880" y1="290" x2="874" y2="350"/>
+      </g>
+    </svg>
+  </div>
+  <div class="ovl" id="lampGlow"></div>
+  <div class="ovl" id="nightLayer"></div>
+  <div class="ovl" id="phoneGlow"></div>
+
+  <div id="tl">
+    <div class="seg" data-e="0"><b>小学</b><span>2008—2013</span></div>
+    <div class="seg" data-e="1"><b>初中</b><span>2013—2016</span></div>
+    <div class="seg" data-e="2"><b>高中</b><span>2016—2019</span></div>
+    <div class="seg" data-e="3"><b>大学</b><span>2019—2023</span></div>
+    <div class="seg" data-e="4"><b>工作</b><span>2023—2026</span></div>
+  </div>
+
+  <div id="newPhone"><div id="newScreen">
+    <h4>新手机</h4><div class="sub">正在从旧手机迁移</div>
+    <div id="newList"></div><div id="newBar"><i></i></div><div id="newFoot">0 / 5 段</div>
+  </div></div>
+
+  <!-- ============ 手机 ============ -->
+  <div id="phone"><div id="screen">
+    <div id="status">
+      <span id="stTime">21:00</span>
+      <span class="r">
+        <svg class="ic" viewBox="0 0 24 24" id="stSig"></svg>
+        <svg class="ic" viewBox="0 0 24 24" id="stWifi"></svg>
+        <span class="bat"><i></i></span>
+      </span>
+    </div>
+    <div id="view"></div>
+    <div id="homebar"><i></i></div>
+  </div></div>
+
+  <div id="hint"></div>
+  <div id="top">
+    <button data-act="hintBtn">提示</button>
+    <button data-act="mute" id="muteBtn">声音：开</button>
+  </div>
+  <div id="narr"></div>
+
+  <div class="veil" id="startVeil">
+    <h1>旧手机</h1>
+    <h2>拾光集 · CH.10</h2>
+    <p>用了六年的手机，屏幕右上角碎了，电池也不行了。<br>新手机刚拆封，迁移软件问你：这些东西，哪些要带到新手机里。<br>从小学开始，一直迁到今天。</p>
+    <button data-act="start">开 始</button>
+    <div class="small">建议打开声音 · 全程坐着不用走动</div>
+  </div>
+
+  <div class="veil" id="endVeil">
+    <h1 id="endTitle">结局</h1>
+    <div class="ep" id="endEp"></div>
+    <div class="dec" id="endDec"></div>
+    <button data-act="restart">再走一遍</button>
+  </div>
+
+</div></div>
+
+<script>
+const ICONS={"wechat-fill": "<path d=\"M18.5753 13.7114C19.0742 13.7114 19.4733 13.2873 19.4733 12.8134C19.4733 12.3145 19.0742 11.9155 18.5753 11.9155C18.0765 11.9155 17.6774 12.3145 17.6774 12.8134C17.6774 13.3123 18.0765 13.7114 18.5753 13.7114ZM14.1497 13.7114C14.6485 13.7114 15.0476 13.2873 15.0476 12.8134C15.0476 12.3145 14.6485 11.9155 14.1497 11.9155C13.6508 11.9155 13.2517 12.3145 13.2517 12.8134C13.2517 13.3123 13.6508 13.7114 14.1497 13.7114ZM20.717 18.7516C20.5942 18.8253 20.5205 18.9482 20.5451 19.1202C20.5451 19.1693 20.5451 19.2185 20.5696 19.2676C20.6679 19.6854 20.8643 20.349 20.8643 20.3736C20.8643 20.4473 20.8889 20.4964 20.8889 20.5456C20.8889 20.6685 20.7907 20.7668 20.6679 20.7668C20.6187 20.7668 20.5942 20.7422 20.5451 20.7176L19.0961 19.882C18.9978 19.8329 18.875 19.7837 18.7522 19.7837C18.6786 19.7837 18.6049 19.7837 18.5558 19.8083C17.8681 20.0049 17.1559 20.1032 16.3946 20.1032C12.7352 20.1032 9.78815 17.6456 9.78815 14.5983C9.78815 11.5509 12.7352 9.09329 16.3946 9.09329C20.0539 9.09329 23.001 11.5509 23.001 14.5983C23.001 16.2448 22.1168 17.7439 20.717 18.7516ZM16.6737 8.09757C16.581 8.09473 16.488 8.09329 16.3946 8.09329C12.2199 8.09329 8.78815 10.9536 8.78815 14.5983C8.78815 15.1519 8.86733 15.6874 9.01626 16.1975H8.92711C8.04096 16.1975 7.15481 16.0503 6.3425 15.8296C6.26866 15.805 6.19481 15.805 6.12097 15.805C5.97327 15.805 5.82558 15.8541 5.7025 15.9277L3.95482 16.9334C3.90559 16.958 3.85635 16.9825 3.80712 16.9825C3.65943 16.9825 3.53636 16.8599 3.53636 16.7127C3.53636 16.6391 3.56097 16.59 3.58559 16.5164C3.6102 16.4919 3.83174 15.6824 3.95482 15.1918C3.95482 15.1427 3.97943 15.0691 3.97943 15.0201C3.97943 14.8238 3.88097 14.6766 3.75789 14.5785C2.05944 13.3765 1.00098 11.5858 1.00098 9.59876C1.00098 5.94369 4.5702 3 8.95173 3C12.7157 3 15.8802 5.16856 16.6737 8.09757ZM11.5199 8.51604C12.0927 8.51604 12.5462 8.03871 12.5462 7.4898C12.5462 6.91701 12.0927 6.46356 11.5199 6.46356C10.9471 6.46356 10.4937 6.91701 10.4937 7.4898C10.4937 8.06258 10.9471 8.51604 11.5199 8.51604ZM6.26045 8.51604C6.83324 8.51604 7.28669 8.03871 7.28669 7.4898C7.28669 6.91701 6.83324 6.46356 6.26045 6.46356C5.68767 6.46356 5.23421 6.91701 5.23421 7.4898C5.23421 8.06258 5.68767 8.51604 6.26045 8.51604Z\"/>", "image-fill": "<path d=\"M20 5H4V19L13.2923 9.70649C13.6828 9.31595 14.3159 9.31591 14.7065 9.70641L20 15.0104V5ZM2 3.9934C2 3.44476 2.45531 3 2.9918 3H21.0082C21.556 3 22 3.44495 22 3.9934V20.0066C22 20.5552 21.5447 21 21.0082 21H2.9918C2.44405 21 2 20.5551 2 20.0066V3.9934ZM8 11C6.89543 11 6 10.1046 6 9C6 7.89543 6.89543 7 8 7C9.10457 7 10 7.89543 10 9C10 10.1046 9.10457 11 8 11Z\"/>", "chat-3-fill": "<path d=\"M7.29117 20.8242L2 22L3.17581 16.7088C2.42544 15.3056 2 13.7025 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C10.2975 22 8.6944 21.5746 7.29117 20.8242Z\"/>", "message-3-fill": "<path d=\"M2 8.99374C2 5.68349 4.67654 3 8.00066 3H15.9993C19.3134 3 22 5.69478 22 8.99374V21H8.00066C4.68659 21 2 18.3052 2 15.0063V8.99374ZM14 11V13H16V11H14ZM8 11V13H10V11H8Z\"/>", "sticky-note-fill": "<path d=\"M15 14L14.8834 14.0067C14.4243 14.0601 14.0601 14.4243 14.0067 14.8834L14 15V21H3.99826C3.44694 21 3 20.5551 3 20.0066V3.9934C3 3.44476 3.44495 3 3.9934 3H20.0066C20.5552 3 21 3.44749 21 3.9985V14H15ZM21 16L16 20.997V16H21Z\"/>", "file-paper-2-fill": "<path d=\"M20 2C21.6569 2 23 3.34315 23 5V7H21V19C21 20.6569 19.6569 22 18 22H4C2.34315 22 1 20.6569 1 19V17H17V19C17 19.5128 17.386 19.9355 17.8834 19.9933L18 20C18.5128 20 18.9355 19.614 18.9933 19.1166L19 19V15H3V5C3 3.34315 4.34315 2 6 2H20Z\"/>", "mail-fill": "<path d=\"M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM12.0606 11.6829L5.64722 6.2377L4.35278 7.7623L12.0731 14.3171L19.6544 7.75616L18.3456 6.24384L12.0606 11.6829Z\"/>", "arrow-left-s-line": "<path d=\"M10.8284 12.0007L15.7782 16.9504L14.364 18.3646L8 12.0007L14.364 5.63672L15.7782 7.05093L10.8284 12.0007Z\"/>", "arrow-right-s-line": "<path d=\"M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z\"/>", "more-fill": "<path d=\"M5 10C3.9 10 3 10.9 3 12C3 13.1 3.9 14 5 14C6.1 14 7 13.1 7 12C7 10.9 6.1 10 5 10ZM19 10C17.9 10 17 10.9 17 12C17 13.1 17.9 14 19 14C20.1 14 21 13.1 21 12C21 10.9 20.1 10 19 10ZM12 10C10.9 10 10 10.9 10 12C10 13.1 10.9 14 12 14C13.1 14 14 13.1 14 12C14 10.9 13.1 10 12 10Z\"/>", "more-2-fill": "<path d=\"M12 3C10.9 3 10 3.9 10 5C10 6.1 10.9 7 12 7C13.1 7 14 6.1 14 5C14 3.9 13.1 3 12 3ZM12 17C10.9 17 10 17.9 10 19C10 20.1 10.9 21 12 21C13.1 21 14 20.1 14 19C14 17.9 13.1 17 12 17ZM12 10C10.9 10 10 10.9 10 12C10 13.1 10.9 14 12 14C13.1 14 14 13.1 14 12C14 10.9 13.1 10 12 10Z\"/>", "search-line": "<path d=\"M18.031 16.6168L22.3137 20.8995L20.8995 22.3137L16.6168 18.031C15.0769 19.263 13.124 20 11 20C6.032 20 2 15.968 2 11C2 6.032 6.032 2 11 2C15.968 2 20 6.032 20 11C20 13.124 19.263 15.0769 18.031 16.6168ZM16.0247 15.8748C17.2475 14.6146 18 12.8956 18 11C18 7.1325 14.8675 4 11 4C7.1325 4 4 7.1325 4 11C4 14.8675 7.1325 18 11 18C12.8956 18 14.6146 17.2475 15.8748 16.0247L16.0247 15.8748Z\"/>", "add-line": "<path d=\"M11 11V5H13V11H19V13H13V19H11V13H5V11H11Z\"/>", "send-plane-fill": "<path d=\"M1.94607 9.31543C1.42353 9.14125 1.4194 8.86022 1.95682 8.68108L21.043 2.31901C21.5715 2.14285 21.8746 2.43866 21.7265 2.95694L16.2733 22.0432C16.1223 22.5716 15.8177 22.59 15.5944 22.0876L11.9999 14L17.9999 6.00005L9.99992 12L1.94607 9.31543Z\"/>", "mic-line": "<path d=\"M11.9998 3C10.3429 3 8.99976 4.34315 8.99976 6V10C8.99976 11.6569 10.3429 13 11.9998 13C13.6566 13 14.9998 11.6569 14.9998 10V6C14.9998 4.34315 13.6566 3 11.9998 3ZM11.9998 1C14.7612 1 16.9998 3.23858 16.9998 6V10C16.9998 12.7614 14.7612 15 11.9998 15C9.23833 15 6.99976 12.7614 6.99976 10V6C6.99976 3.23858 9.23833 1 11.9998 1ZM3.05469 11H5.07065C5.55588 14.3923 8.47329 17 11.9998 17C15.5262 17 18.4436 14.3923 18.9289 11H20.9448C20.4837 15.1716 17.1714 18.4839 12.9998 18.9451V23H10.9998V18.9451C6.82814 18.4839 3.51584 15.1716 3.05469 11Z\"/>", "emotion-line": "<path d=\"M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM8 13H16C16 15.2091 14.2091 17 12 17C9.79086 17 8 15.2091 8 13ZM8 11C7.17157 11 6.5 10.3284 6.5 9.5C6.5 8.67157 7.17157 8 8 8C8.82843 8 9.5 8.67157 9.5 9.5C9.5 10.3284 8.82843 11 8 11ZM16 11C15.1716 11 14.5 10.3284 14.5 9.5C14.5 8.67157 15.1716 8 16 8C16.8284 8 17.5 8.67157 17.5 9.5C17.5 10.3284 16.8284 11 16 11Z\"/>", "image-line": "<path d=\"M2.9918 21C2.44405 21 2 20.5551 2 20.0066V3.9934C2 3.44476 2.45531 3 2.9918 3H21.0082C21.556 3 22 3.44495 22 3.9934V20.0066C22 20.5552 21.5447 21 21.0082 21H2.9918ZM20 15V5H4V19L14 9L20 15ZM20 17.8284L14 11.8284L6.82843 19H20V17.8284ZM8 11C6.89543 11 6 10.1046 6 9C6 7.89543 6.89543 7 8 7C9.10457 7 10 7.89543 10 9C10 10.1046 9.10457 11 8 11Z\"/>", "camera-line": "<path d=\"M9.82843 5L7.82843 7H4V19H20V7H16.1716L14.1716 5H9.82843ZM9 3H15L17 5H21C21.5523 5 22 5.44772 22 6V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V6C2 5.44772 2.44772 5 3 5H7L9 3ZM12 18C8.96243 18 6.5 15.5376 6.5 12.5C6.5 9.46243 8.96243 7 12 7C15.0376 7 17.5 9.46243 17.5 12.5C17.5 15.5376 15.0376 18 12 18ZM12 16C13.933 16 15.5 14.433 15.5 12.5C15.5 10.567 13.933 9 12 9C10.067 9 8.5 10.567 8.5 12.5C8.5 14.433 10.067 16 12 16Z\"/>", "phone-fill": "<path d=\"M21 16.42V19.9561C21 20.4811 20.5941 20.9167 20.0705 20.9537C19.6331 20.9846 19.2763 21 19 21C10.1634 21 3 13.8366 3 5C3 4.72371 3.01545 4.36687 3.04635 3.9295C3.08337 3.40588 3.51894 3 4.04386 3H7.5801C7.83678 3 8.05176 3.19442 8.07753 3.4498C8.10067 3.67907 8.12218 3.86314 8.14207 4.00202C8.34435 5.41472 8.75753 6.75936 9.3487 8.00303C9.44359 8.20265 9.38171 8.44159 9.20185 8.57006L7.04355 10.1118C8.35752 13.1811 10.8189 15.6425 13.8882 16.9565L15.4271 14.8019C15.5572 14.6199 15.799 14.5573 16.001 14.6532C17.2446 15.2439 18.5891 15.6566 20.0016 15.8584C20.1396 15.8782 20.3225 15.8995 20.5502 15.9225C20.8056 15.9483 21 16.1633 21 16.42Z\"/>", "check-line": "<path d=\"M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z\"/>", "checkbox-circle-fill": "<path d=\"M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22ZM17.4571 9.45711L11 15.9142L6.79289 11.7071L8.20711 10.2929L11 13.0858L16.0429 8.04289L17.4571 9.45711Z\"/>", "checkbox-circle-line": "<path d=\"M4 12C4 7.58172 7.58172 4 12 4C16.4183 4 20 7.58172 20 12C20 16.4183 16.4183 20 12 20C7.58172 20 4 16.4183 4 12ZM12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2ZM17.4571 9.45711L16.0429 8.04289L11 13.0858L8.20711 10.2929L6.79289 11.7071L11 15.9142L17.4571 9.45711Z\"/>", "heart-3-fill": "<path d=\"M16.5 3C19.5376 3 22 5.5 22 9C22 16 14.5 20 12 21.5C9.5 20 2 16 2 9C2 5.5 4.5 3 7.5 3C9.35997 3 11 4 12 5C13 4 14.64 3 16.5 3Z\"/>", "thumb-up-fill": "<path d=\"M2 8.99997H5V21H2C1.44772 21 1 20.5523 1 20V9.99997C1 9.44769 1.44772 8.99997 2 8.99997ZM7.29289 7.70708L13.6934 1.30661C13.8693 1.13066 14.1479 1.11087 14.3469 1.26016L15.1995 1.8996C15.6842 2.26312 15.9026 2.88253 15.7531 3.46966L14.5998 7.99997H21C22.1046 7.99997 23 8.8954 23 9.99997V12.1043C23 12.3656 22.9488 12.6243 22.8494 12.8658L19.755 20.3807C19.6007 20.7554 19.2355 21 18.8303 21H8C7.44772 21 7 20.5523 7 20V8.41419C7 8.14897 7.10536 7.89462 7.29289 7.70708Z\"/>", "chat-1-line": "<path d=\"M10 3H14C18.4183 3 22 6.58172 22 11C22 15.4183 18.4183 19 14 19V22.5C9 20.5 2 17.5 2 11C2 6.58172 5.58172 3 10 3ZM12 17H14C17.3137 17 20 14.3137 20 11C20 7.68629 17.3137 5 14 5H10C6.68629 5 4 7.68629 4 11C4 14.61 6.46208 16.9656 12 19.4798V17Z\"/>", "eye-line": "<path d=\"M12.0003 3C17.3924 3 21.8784 6.87976 22.8189 12C21.8784 17.1202 17.3924 21 12.0003 21C6.60812 21 2.12215 17.1202 1.18164 12C2.12215 6.87976 6.60812 3 12.0003 3ZM12.0003 19C16.2359 19 19.8603 16.052 20.7777 12C19.8603 7.94803 16.2359 5 12.0003 5C7.7646 5 4.14022 7.94803 3.22278 12C4.14022 16.052 7.7646 19 12.0003 19ZM12.0003 16.5C9.51498 16.5 7.50026 14.4853 7.50026 12C7.50026 9.51472 9.51498 7.5 12.0003 7.5C14.4855 7.5 16.5003 9.51472 16.5003 12C16.5003 14.4853 14.4855 16.5 12.0003 16.5ZM12.0003 14.5C13.381 14.5 14.5003 13.3807 14.5003 12C14.5003 10.6193 13.381 9.5 12.0003 9.5C10.6196 9.5 9.50026 10.6193 9.50026 12C9.50026 13.3807 10.6196 14.5 12.0003 14.5Z\"/>", "star-fill": "<path d=\"M12.0006 18.26L4.94715 22.2082L6.52248 14.2799L0.587891 8.7918L8.61493 7.84006L12.0006 0.5L15.3862 7.84006L23.4132 8.7918L17.4787 14.2799L19.054 22.2082L12.0006 18.26Z\"/>", "sun-fill": "<path d=\"M12 18C8.68629 18 6 15.3137 6 12C6 8.68629 8.68629 6 12 6C15.3137 6 18 8.68629 18 12C18 15.3137 15.3137 18 12 18ZM11 1H13V4H11V1ZM11 20H13V23H11V20ZM3.51472 4.92893L4.92893 3.51472L7.05025 5.63604L5.63604 7.05025L3.51472 4.92893ZM16.9497 18.364L18.364 16.9497L20.4853 19.0711L19.0711 20.4853L16.9497 18.364ZM19.0711 3.51472L20.4853 4.92893L18.364 7.05025L16.9497 5.63604L19.0711 3.51472ZM5.63604 16.9497L7.05025 18.364L4.92893 20.4853L3.51472 19.0711L5.63604 16.9497ZM23 11V13H20V11H23ZM4 11V13H1V11H4Z\"/>", "moon-fill": "<path d=\"M11.3807 2.01886C9.91573 3.38768 9 5.3369 9 7.49999C9 11.6421 12.3579 15 16.5 15C18.6631 15 20.6123 14.0843 21.9811 12.6193C21.6613 17.8537 17.3149 22 12 22C6.47715 22 2 17.5228 2 12C2 6.68514 6.14629 2.33869 11.3807 2.01886Z\"/>", "pushpin-2-fill": "<path d=\"M18 3V5H17V11L19 14V16H13V23H11V16H5V14L7 11V5H6V3H18Z\"/>", "delete-bin-line": "<path d=\"M17 6H22V8H20V21C20 21.5523 19.5523 22 19 22H5C4.44772 22 4 21.5523 4 21V8H2V6H7V3C7 2.44772 7.44772 2 8 2H16C16.5523 2 17 2.44772 17 3V6ZM18 8H6V20H18V8ZM9 11H11V17H9V11ZM13 11H15V17H13V11ZM9 4V6H15V4H9Z\"/>", "pencil-line": "<path d=\"M15.7279 9.57627L14.3137 8.16206L5 17.4758V18.89H6.41421L15.7279 9.57627ZM17.1421 8.16206L18.5563 6.74785L17.1421 5.33363L15.7279 6.74785L17.1421 8.16206ZM7.24264 20.89H3V16.6473L16.435 3.21231C16.8256 2.82179 17.4587 2.82179 17.8492 3.21231L20.6777 6.04074C21.0682 6.43126 21.0682 7.06443 20.6777 7.45495L7.24264 20.89Z\"/>", "time-line": "<path d=\"M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM13 12H17V14H11V7H13V12Z\"/>", "lock-line": "<path d=\"M19 10H20C20.5523 10 21 10.4477 21 11V21C21 21.5523 20.5523 22 20 22H4C3.44772 22 3 21.5523 3 21V11C3 10.4477 3.44772 10 4 10H5V9C5 5.13401 8.13401 2 12 2C15.866 2 19 5.13401 19 9V10ZM5 12V20H19V12H5ZM11 14H13V18H11V14ZM17 10V9C17 6.23858 14.7614 4 12 4C9.23858 4 7 6.23858 7 9V10H17Z\"/>", "play-fill": "<path d=\"M19.376 12.4161L8.77735 19.4818C8.54759 19.635 8.23715 19.5729 8.08397 19.3432C8.02922 19.261 8 19.1645 8 19.0658V4.93433C8 4.65818 8.22386 4.43433 8.5 4.43433C8.59871 4.43433 8.69522 4.46355 8.77735 4.5183L19.376 11.584C19.6057 11.7372 19.6678 12.0477 19.5146 12.2774C19.478 12.3323 19.4309 12.3795 19.376 12.4161Z\"/>", "pause-fill": "<path d=\"M6 5H8V19H6V5ZM16 5H18V19H16V5Z\"/>", "volume-up-fill": "<path d=\"M2 16.0001H5.88889L11.1834 20.3319C11.2727 20.405 11.3846 20.4449 11.5 20.4449C11.7761 20.4449 12 20.2211 12 19.9449V4.05519C12 3.93977 11.9601 3.8279 11.887 3.73857C11.7121 3.52485 11.3971 3.49335 11.1834 3.66821L5.88889 8.00007H2C1.44772 8.00007 1 8.44778 1 9.00007V15.0001C1 15.5524 1.44772 16.0001 2 16.0001ZM23 12C23 15.292 21.5539 18.2463 19.2622 20.2622L17.8445 18.8444C19.7758 17.1937 21 14.7398 21 12C21 9.26016 19.7758 6.80629 17.8445 5.15557L19.2622 3.73779C21.5539 5.75368 23 8.70795 23 12ZM18 12C18 10.0883 17.106 8.38548 15.7133 7.28673L14.2842 8.71584C15.3213 9.43855 16 10.64 16 12C16 13.36 15.3213 14.5614 14.2842 15.2841L15.7133 16.7132C17.106 15.6145 18 13.9116 18 12Z\"/>", "user-3-fill": "<path d=\"M20 22H4V20C4 17.2386 6.23858 15 9 15H15C17.7614 15 20 17.2386 20 20V22ZM12 13C8.68629 13 6 10.3137 6 7C6 3.68629 8.68629 1 12 1C15.3137 1 18 3.68629 18 7C18 10.3137 15.3137 13 12 13Z\"/>", "settings-3-line": "<path d=\"M3.33946 17.0002C2.90721 16.2515 2.58277 15.4702 2.36133 14.6741C3.3338 14.1779 3.99972 13.1668 3.99972 12.0002C3.99972 10.8345 3.3348 9.824 2.36353 9.32741C2.81025 7.71651 3.65857 6.21627 4.86474 4.99001C5.7807 5.58416 6.98935 5.65534 7.99972 5.072C9.01009 4.48866 9.55277 3.40635 9.4962 2.31604C11.1613 1.8846 12.8847 1.90004 14.5031 2.31862C14.4475 3.40806 14.9901 4.48912 15.9997 5.072C17.0101 5.65532 18.2187 5.58416 19.1346 4.99007C19.7133 5.57986 20.2277 6.25151 20.66 7.00021C21.0922 7.7489 21.4167 8.53025 21.6381 9.32628C20.6656 9.82247 19.9997 10.8336 19.9997 12.0002C19.9997 13.166 20.6646 14.1764 21.6359 14.673C21.1892 16.2839 20.3409 17.7841 19.1347 19.0104C18.2187 18.4163 17.0101 18.3451 15.9997 18.9284C14.9893 19.5117 14.4467 20.5941 14.5032 21.6844C12.8382 22.1158 11.1148 22.1004 9.49633 21.6818C9.55191 20.5923 9.00929 19.5113 7.99972 18.9284C6.98938 18.3451 5.78079 18.4162 4.86484 19.0103C4.28617 18.4205 3.77172 17.7489 3.33946 17.0002ZM8.99972 17.1964C10.0911 17.8265 10.8749 18.8227 11.2503 19.9659C11.7486 20.0133 12.2502 20.014 12.7486 19.9675C13.1238 18.8237 13.9078 17.8268 14.9997 17.1964C16.0916 16.5659 17.347 16.3855 18.5252 16.6324C18.8146 16.224 19.0648 15.7892 19.2729 15.334C18.4706 14.4373 17.9997 13.2604 17.9997 12.0002C17.9997 10.74 18.4706 9.5632 19.2729 8.6665C19.1688 8.4405 19.0538 8.21822 18.9279 8.00021C18.802 7.78219 18.667 7.57148 18.5233 7.36842C17.3457 7.61476 16.0911 7.43414 14.9997 6.80405C13.9083 6.17395 13.1246 5.17768 12.7491 4.03455C12.2509 3.98714 11.7492 3.98646 11.2509 4.03292C10.8756 5.17671 10.0916 6.17364 8.99972 6.80405C7.9078 7.43447 6.65245 7.61494 5.47428 7.36803C5.18485 7.77641 4.93463 8.21117 4.72656 8.66637C5.52881 9.56311 5.99972 10.74 5.99972 12.0002C5.99972 13.2604 5.52883 14.4372 4.72656 15.3339C4.83067 15.5599 4.94564 15.7822 5.07152 16.0002C5.19739 16.2182 5.3324 16.4289 5.47612 16.632C6.65377 16.3857 7.90838 16.5663 8.99972 17.1964ZM11.9997 15.0002C10.3429 15.0002 8.99972 13.6571 8.99972 12.0002C8.99972 10.3434 10.3429 9.00021 11.9997 9.00021C13.6566 9.00021 14.9997 10.3434 14.9997 12.0002C14.9997 13.6571 13.6566 15.0002 11.9997 15.0002ZM11.9997 13.0002C12.552 13.0002 12.9997 12.5525 12.9997 12.0002C12.9997 11.4479 12.552 11.0002 11.9997 11.0002C11.4474 11.0002 10.9997 11.4479 10.9997 12.0002C10.9997 12.5525 11.4474 13.0002 11.9997 13.0002Z\"/>", "close-line": "<path d=\"M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z\"/>", "refresh-line": "<path d=\"M5.46257 4.43262C7.21556 2.91688 9.5007 2 12 2C17.5228 2 22 6.47715 22 12C22 14.1361 21.3302 16.1158 20.1892 17.7406L17 12H20C20 7.58172 16.4183 4 12 4C9.84982 4 7.89777 4.84827 6.46023 6.22842L5.46257 4.43262ZM18.5374 19.5674C16.7844 21.0831 14.4993 22 12 22C6.47715 22 2 17.5228 2 12C2 9.86386 2.66979 7.88416 3.8108 6.25944L7 12H4C4 16.4183 7.58172 20 12 20C14.1502 20 16.1022 19.1517 17.5398 17.7716L18.5374 19.5674Z\"/>", "cloud-line": "<path d=\"M12 2C15.866 2 19 5.13401 19 9C19 9.11351 18.9973 9.22639 18.992 9.33857C21.3265 10.16 23 12.3846 23 15C23 18.3137 20.3137 21 17 21H7C3.68629 21 1 18.3137 1 15C1 12.3846 2.67346 10.16 5.00804 9.33857C5.0027 9.22639 5 9.11351 5 9C5 5.13401 8.13401 2 12 2ZM12 4C9.23858 4 7 6.23858 7 9C7 9.08147 7.00193 9.16263 7.00578 9.24344L7.07662 10.7309L5.67183 11.2252C4.0844 11.7837 3 13.2889 3 15C3 17.2091 4.79086 19 7 19H17C19.2091 19 21 17.2091 21 15C21 12.79 19.21 11 17 11C15.233 11 13.7337 12.1457 13.2042 13.7347L11.3064 13.1021C12.1005 10.7185 14.35 9 17 9C17 6.23858 14.7614 4 12 4Z\"/>", "folder-3-fill": "<path d=\"M22 8V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V7H21C21.5523 7 22 7.44772 22 8ZM12.4142 5H2V4C2 3.44772 2.44772 3 3 3H10.4142L12.4142 5Z\"/>", "calendar-line": "<path d=\"M9 1V3H15V1H17V3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3H7V1H9ZM20 11H4V19H20V11ZM7 5H4V9H20V5H17V7H15V5H9V7H7V5Z\"/>", "money-cny-circle-fill": "<path d=\"M12.0049 22.0027C6.48204 22.0027 2.00488 17.5256 2.00488 12.0027C2.00488 6.4799 6.48204 2.00275 12.0049 2.00275C17.5277 2.00275 22.0049 6.4799 22.0049 12.0027C22.0049 17.5256 17.5277 22.0027 12.0049 22.0027ZM13.0049 13.0027V12.0027H16.0049V10.0027H13.4191L15.5404 7.88143L14.1262 6.46721L12.0049 8.58853L9.88356 6.46721L8.46935 7.88143L10.5907 10.0027H8.00488V12.0027H11.0049V13.0027H8.00488V15.0027H11.0049V17.0027H13.0049V15.0027H16.0049V13.0027H13.0049Z\"/>", "red-packet-fill": "<path d=\"M21.0049 5.94028C19.2657 7.91075 16.8895 9.30566 14.1986 9.80276C13.7739 9.02805 12.9507 8.50281 12.0049 8.50281C11.0591 8.50281 10.2359 9.02805 9.8112 9.80276C7.12025 9.30566 4.74405 7.91075 3.00488 5.94028V3.00281C3.00488 2.45052 3.4526 2.00281 4.00488 2.00281H20.0049C20.5572 2.00281 21.0049 2.45052 21.0049 3.00281V5.94028ZM21.0049 8.72704V21.0028C21.0049 21.5551 20.5572 22.0028 20.0049 22.0028H4.00488C3.4526 22.0028 3.00488 21.5551 3.00488 21.0028V8.72704C4.86501 10.2897 7.13757 11.3774 9.63575 11.8032C9.96947 12.7914 10.9041 13.5028 12.0049 13.5028C13.1057 13.5028 14.0403 12.7914 14.374 11.8032C16.8722 11.3774 19.1448 10.2897 21.0049 8.72704Z\"/>", "arrow-left-right-line": "<path d=\"M16.0503 12.0498L21 16.9996L16.0503 21.9493L14.636 20.5351L17.172 17.9988L4 17.9996V15.9996L17.172 15.9988L14.636 13.464L16.0503 12.0498ZM7.94975 2.0498L9.36396 3.46402L6.828 5.9988L20 5.99955V7.99955L6.828 7.9988L9.36396 10.5351L7.94975 11.9493L3 6.99955L7.94975 2.0498Z\"/>", "qr-code-line": "<path d=\"M16 17V16H13V13H16V15H18V17H17V19H15V21H13V18H15V17H16ZM21 21H17V19H19V17H21V21ZM3 3H11V11H3V3ZM5 5V9H9V5H5ZM13 3H21V11H13V3ZM15 5V9H19V5H15ZM3 13H11V21H3V13ZM5 15V19H9V15H5ZM18 13H21V15H18V13ZM6 6H8V8H6V6ZM6 16H8V18H6V16ZM16 6H18V8H16V6Z\"/>", "scan-line": "<path d=\"M5.67127 4.25705L13.4142 12L12 13.4142L5.68014 7.09436C4.62708 8.44904 4 10.1513 4 12C4 16.4183 7.58172 20 12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C11.0848 4 10.2054 4.15369 9.38641 4.43667L7.84921 2.89947C9.11354 2.32187 10.5192 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 8.87842 3.43029 6.09091 5.67127 4.25705Z\"/>", "map-pin-line": "<path d=\"M12 20.8995L16.9497 15.9497C19.6834 13.2161 19.6834 8.78392 16.9497 6.05025C14.2161 3.31658 9.78392 3.31658 7.05025 6.05025C4.31658 8.78392 4.31658 13.2161 7.05025 15.9497L12 20.8995ZM12 23.7279L5.63604 17.364C2.12132 13.8492 2.12132 8.15076 5.63604 4.63604C9.15076 1.12132 14.8492 1.12132 18.364 4.63604C21.8787 8.15076 21.8787 13.8492 18.364 17.364L12 23.7279ZM12 13C13.1046 13 14 12.1046 14 11C14 9.89543 13.1046 9 12 9C10.8954 9 10 9.89543 10 11C10 12.1046 10.8954 13 12 13ZM12 15C9.79086 15 8 13.2091 8 11C8 8.79086 9.79086 7 12 7C14.2091 7 16 8.79086 16 11C16 13.2091 14.2091 15 12 15Z\"/>", "earth-line": "<path d=\"M6.23509 6.45329C4.85101 7.89148 4 9.84636 4 12C4 16.4183 7.58172 20 12 20C13.0808 20 14.1116 19.7857 15.0521 19.3972C15.1671 18.6467 14.9148 17.9266 14.8116 17.6746C14.582 17.115 13.8241 16.1582 12.5589 14.8308C12.2212 14.4758 12.2429 14.2035 12.3636 13.3943L12.3775 13.3029C12.4595 12.7486 12.5971 12.4209 14.4622 12.1248C15.4097 11.9746 15.6589 12.3533 16.0043 12.8777C16.0425 12.9358 16.0807 12.9928 16.1198 13.0499C16.4479 13.5297 16.691 13.6394 17.0582 13.8064C17.2227 13.881 17.428 13.9751 17.7031 14.1314C18.3551 14.504 18.3551 14.9247 18.3551 15.8472V15.9518C18.3551 16.3434 18.3168 16.6872 18.2566 16.9859C19.3478 15.6185 20 13.8854 20 12C20 8.70089 18.003 5.8682 15.1519 4.64482C14.5987 5.01813 13.8398 5.54726 13.575 5.91C13.4396 6.09538 13.2482 7.04166 12.6257 7.11976C12.4626 7.14023 12.2438 7.12589 12.012 7.11097C11.3905 7.07058 10.5402 7.01606 10.268 7.75495C10.0952 8.2232 10.0648 9.49445 10.6239 10.1543C10.7134 10.2597 10.7307 10.4547 10.6699 10.6735C10.59 10.9608 10.4286 11.1356 10.3783 11.1717C10.2819 11.1163 10.0896 10.8931 9.95938 10.7412C9.64554 10.3765 9.25405 9.92233 8.74797 9.78176C8.56395 9.73083 8.36166 9.68867 8.16548 9.64736C7.6164 9.53227 6.99443 9.40134 6.84992 9.09302C6.74442 8.8672 6.74488 8.55621 6.74529 8.22764C6.74529 7.8112 6.74529 7.34029 6.54129 6.88256C6.46246 6.70541 6.35689 6.56446 6.23509 6.45329ZM12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22Z\"/>", "camera-lens-fill": "<path d=\"M9.82726 21.7633L14.3094 14L17.8413 20.1175C16.198 21.3021 14.1805 22 12 22C11.2538 22 10.5268 21.9183 9.82726 21.7633ZM7.88985 21.119C5.3115 19.955 3.31516 17.7297 2.4578 15H11.4226L7.88985 21.119ZM2.04938 13C2.01672 12.6711 2 12.3375 2 12C2 9.39284 2.99773 7.0187 4.6322 5.23859L9.11325 13H2.04938ZM6.15866 3.88251C7.80198 2.6979 9.81949 2 12 2C12.7462 2 13.4732 2.08172 14.1727 2.2367L9.6906 10L6.15866 3.88251ZM16.1101 2.88101C18.6885 4.04495 20.6848 6.27028 21.5422 9H12.5774L16.1101 2.88101ZM21.9506 11C21.9833 11.3289 22 11.6625 22 12C22 14.6072 21.0023 16.9813 19.3678 18.7614L14.8868 11H21.9506Z\"/>", "smartphone-line": "<path d=\"M7 4V20H17V4H7ZM6 2H18C18.5523 2 19 2.44772 19 3V21C19 21.5523 18.5523 22 18 22H6C5.44772 22 5 21.5523 5 21V3C5 2.44772 5.44772 2 6 2ZM12 17C12.5523 17 13 17.4477 13 18C13 18.5523 12.5523 19 12 19C11.4477 19 11 18.5523 11 18C11 17.4477 11.4477 17 12 17Z\"/>", "cloud-off-line": "<path d=\"M3.51472 2.10051L22.6066 21.1924L21.1924 22.6066L19.1782 20.5924C18.503 20.8556 17.7684 21 17 21H7C3.68629 21 1 18.3137 1 15C1 12.3846 2.67346 10.16 5.00804 9.33857C5.0027 9.22639 5 9.11351 5 9C5 8.22228 5.12683 7.47418 5.36094 6.77527L2.10051 3.51472L3.51472 2.10051ZM7 9C7 9.08147 7.00193 9.16263 7.00578 9.24344L7.07662 10.7309L5.67183 11.2252C4.0844 11.7837 3 13.2889 3 15C3 17.2091 4.79086 19 7 19H17C17.1858 19 17.3687 18.9873 17.5478 18.9628L7.03043 8.44519C7.01032 8.62736 7 8.81247 7 9ZM12 2C15.866 2 19 5.13401 19 9C19 9.11351 18.9973 9.22639 18.992 9.33857C21.3265 10.16 23 12.3846 23 15C23 16.0883 22.7103 17.1089 22.2037 17.9889L20.7111 16.4955C20.8974 16.0335 21 15.5287 21 15C21 12.79 19.21 11 17 11C16.4711 11 15.9661 11.1027 15.5039 11.2892L14.0111 9.7964C14.8912 9.28978 15.9118 9 17 9C17 6.23858 14.7614 4 12 4C10.9295 4 9.93766 4.33639 9.12428 4.90922L7.69418 3.48056C8.88169 2.55284 10.3763 2 12 2Z\"/>", "arrow-up-line": "<path d=\"M13.0001 7.82843V20H11.0001V7.82843L5.63614 13.1924L4.22192 11.7782L12.0001 4L19.7783 11.7782L18.3641 13.1924L13.0001 7.82843Z\"/>", "arrow-down-line": "<path d=\"M13.0001 16.1716L18.3641 10.8076L19.7783 12.2218L12.0001 20L4.22192 12.2218L5.63614 10.8076L11.0001 16.1716V4H13.0001V16.1716Z\"/>", "attachment-line": "<path d=\"M14 13.5V8C14 5.79086 12.2091 4 10 4C7.79086 4 6 5.79086 6 8V13.5C6 17.0899 8.91015 20 12.5 20C16.0899 20 19 17.0899 19 13.5V4H21V13.5C21 18.1944 17.1944 22 12.5 22C7.80558 22 4 18.1944 4 13.5V8C4 4.68629 6.68629 2 10 2C13.3137 2 16 4.68629 16 8V13.5C16 15.433 14.433 17 12.5 17C10.567 17 9 15.433 9 13.5V8H11V13.5C11 14.3284 11.6716 15 12.5 15C13.3284 15 14 14.3284 14 13.5Z\"/>", "bookmark-line": "<path d=\"M5 2H19C19.5523 2 20 2.44772 20 3V22.1433C20 22.4194 19.7761 22.6434 19.5 22.6434C19.4061 22.6434 19.314 22.6168 19.2344 22.5669L12 18.0313L4.76559 22.5669C4.53163 22.7136 4.22306 22.6429 4.07637 22.4089C4.02647 22.3293 4 22.2373 4 22.1433V3C4 2.44772 4.44772 2 5 2ZM18 4H6V19.4324L12 15.6707L18 19.4324V4Z\"/>", "notification-3-line": "<path d=\"M20 17H22V19H2V17H4V10C4 5.58172 7.58172 2 12 2C16.4183 2 20 5.58172 20 10V17ZM18 17V10C18 6.68629 15.3137 4 12 4C8.68629 4 6 6.68629 6 10V17H18ZM9 21H15V23H9V21Z\"/>", "signal-tower-fill": "<path d=\"M6.11629 20.0868C3.62137 18.2684 2 15.3236 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 15.3236 20.3786 18.2684 17.8837 20.0868L16.8692 18.348C18.7729 16.8856 20 14.5861 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 14.5861 5.2271 16.8856 7.1308 18.348L6.11629 20.0868ZM8.14965 16.6018C6.83562 15.5012 6 13.8482 6 12C6 8.68629 8.68629 6 12 6C15.3137 6 18 8.68629 18 12C18 13.8482 17.1644 15.5012 15.8503 16.6018L14.8203 14.8365C15.549 14.112 16 13.1087 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 13.1087 8.45105 14.112 9.17965 14.8365L8.14965 16.6018ZM11 13H13L14 22H10L11 13Z\"/>", "wifi-line": "<path d=\"M0.689453 6.99659C3.78027 4.49704 7.71526 3 11.9999 3C16.2845 3 20.2195 4.49704 23.3104 6.99659L22.0536 8.55252C19.3062 6.3307 15.8085 5 11.9999 5C8.19133 5 4.69356 6.3307 1.94617 8.55252L0.689453 6.99659ZM3.83124 10.8864C6.0635 9.08119 8.90544 8 11.9999 8C15.0944 8 17.9363 9.08119 20.1686 10.8864L18.9118 12.4424C17.023 10.9149 14.6183 10 11.9999 10C9.38151 10 6.97679 10.9149 5.08796 12.4424L3.83124 10.8864ZM6.97304 14.7763C8.34673 13.6653 10.0956 13 11.9999 13C13.9042 13 15.6531 13.6653 17.0268 14.7763L15.7701 16.3322C14.7398 15.499 13.4281 15 11.9999 15C10.5717 15 9.26002 15.499 8.22975 16.3322L6.97304 14.7763ZM10.1148 18.6661C10.63 18.2495 11.2858 18 11.9999 18C12.714 18 13.3698 18.2495 13.885 18.6661L11.9999 21L10.1148 18.6661Z\"/>", "battery-2-charge-line": "<path d=\"M13 12H16L11 19V14H8L13 7V12ZM11 6H7V20H17V6H13V4H11V6ZM9 4V3C9 2.44772 9.44772 2 10 2H14C14.5523 2 15 2.44772 15 3V4H18C18.5523 4 19 4.44772 19 5V21C19 21.5523 18.5523 22 18 22H6C5.44772 22 5 21.5523 5 21V5C5 4.44772 5.44772 4 6 4H9Z\"/>", "moon-clear-line": "<path d=\"M10 6C10 10.4183 13.5817 14 18 14C19.4386 14 20.7885 13.6203 21.9549 12.9556C21.4738 18.0302 17.2005 22 12 22C6.47715 22 2 17.5228 2 12C2 6.79948 5.9698 2.52616 11.0444 2.04507C10.3797 3.21152 10 4.56142 10 6ZM4 12C4 16.4183 7.58172 20 12 20C14.9654 20 17.5757 18.3788 18.9571 15.9546C18.6407 15.9848 18.3214 16 18 16C12.4772 16 8 11.5228 8 6C8 5.67863 8.01524 5.35933 8.04536 5.04293C5.62119 6.42426 4 9.03458 4 12ZM18.1642 2.29104L19 2.5V3.5L18.1642 3.70896C17.4476 3.8881 16.8881 4.4476 16.709 5.16417L16.5 6H15.5L15.291 5.16417C15.1119 4.4476 14.5524 3.8881 13.8358 3.70896L13 3.5V2.5L13.8358 2.29104C14.5524 2.1119 15.1119 1.5524 15.291 0.835829L15.5 0H16.5L16.709 0.835829C16.8881 1.5524 17.4476 2.1119 18.1642 2.29104ZM23.1642 7.29104L24 7.5V8.5L23.1642 8.70896C22.4476 8.8881 21.8881 9.4476 21.709 10.1642L21.5 11H20.5L20.291 10.1642C20.1119 9.4476 19.5524 8.8881 18.8358 8.70896L18 8.5V7.5L18.8358 7.29104C19.5524 7.1119 20.1119 6.5524 20.291 5.83583L20.5 5H21.5L21.709 5.83583C21.8881 6.5524 22.4476 7.1119 23.1642 7.29104Z\"/>", "account-circle-fill": "<path d=\"M12 2C17.52 2 22 6.48 22 12C22 17.52 17.52 22 12 22C6.48 22 2 17.52 2 12C2 6.48 6.48 2 12 2ZM6.02332 15.4163C7.49083 17.6069 9.69511 19 12.1597 19C14.6243 19 16.8286 17.6069 18.2961 15.4163C16.6885 13.9172 14.5312 13 12.1597 13C9.78821 13 7.63095 13.9172 6.02332 15.4163ZM12 11C13.6569 11 15 9.65685 15 8C15 6.34315 13.6569 5 12 5C10.3431 5 9 6.34315 9 8C9 9.65685 10.3431 11 12 11Z\"/>", "group-fill": "<path d=\"M2 22C2 17.5817 5.58172 14 10 14C14.4183 14 18 17.5817 18 22H2ZM10 13C6.685 13 4 10.315 4 7C4 3.685 6.685 1 10 1C13.315 1 16 3.685 16 7C16 10.315 13.315 13 10 13ZM17.3628 15.2332C20.4482 16.0217 22.7679 18.7235 22.9836 22H20C20 19.3902 19.0002 17.0139 17.3628 15.2332ZM15.3401 12.9569C16.9728 11.4922 18 9.36607 18 7C18 5.58266 17.6314 4.25141 16.9849 3.09687C19.2753 3.55397 21 5.57465 21 8C21 10.7625 18.7625 13 16 13C15.7763 13 15.556 12.9853 15.3401 12.9569Z\"/>", "question-line": "<path d=\"M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM11 15H13V17H11V15ZM13 13.3551V14H11V12.5C11 11.9477 11.4477 11.5 12 11.5C12.8284 11.5 13.5 10.8284 13.5 10C13.5 9.17157 12.8284 8.5 12 8.5C11.2723 8.5 10.6656 9.01823 10.5288 9.70577L8.56731 9.31346C8.88637 7.70919 10.302 6.5 12 6.5C13.933 6.5 15.5 8.067 15.5 10C15.5 11.5855 14.4457 12.9248 13 13.3551Z\"/>", "information-line": "<path d=\"M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM11 7H13V9H11V7ZM11 11H13V17H11V11Z\"/>", "shield-check-line": "<path d=\"M12 1L20.2169 2.82598C20.6745 2.92766 21 3.33347 21 3.80217V13.7889C21 15.795 19.9974 17.6684 18.3282 18.7812L12 23L5.6718 18.7812C4.00261 17.6684 3 15.795 3 13.7889V3.80217C3 3.33347 3.32553 2.92766 3.78307 2.82598L12 1ZM12 3.04879L5 4.60434V13.7889C5 15.1263 5.6684 16.3752 6.7812 17.1171L12 20.5963L17.2188 17.1171C18.3316 16.3752 19 15.1263 19 13.7889V4.60434L12 3.04879ZM16.4524 8.22183L17.8666 9.63604L11.5026 16L7.25999 11.7574L8.67421 10.3431L11.5019 13.1709L16.4524 8.22183Z\"/>", "download-2-line": "<path d=\"M13 10H18L12 16L6 10H11V3H13V10ZM4 19H20V12H22V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V12H4V19Z\"/>", "upload-2-line": "<path d=\"M4 19H20V12H22V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V12H4V19ZM13 9V16H11V9H6L12 3L18 9H13Z\"/>", "link": "<path d=\"M18.3638 15.5355L16.9496 14.1213L18.3638 12.7071C20.3164 10.7545 20.3164 7.58866 18.3638 5.63604C16.4112 3.68341 13.2453 3.68341 11.2927 5.63604L9.87849 7.05025L8.46428 5.63604L9.87849 4.22182C12.6122 1.48815 17.0443 1.48815 19.778 4.22182C22.5117 6.95549 22.5117 11.3876 19.778 14.1213L18.3638 15.5355ZM15.5353 18.364L14.1211 19.7782C11.3875 22.5118 6.95531 22.5118 4.22164 19.7782C1.48797 17.0445 1.48797 12.6123 4.22164 9.87868L5.63585 8.46446L7.05007 9.87868L5.63585 11.2929C3.68323 13.2455 3.68323 16.4113 5.63585 18.364C7.58847 20.3166 10.7543 20.3166 12.7069 18.364L14.1211 16.9497L15.5353 18.364ZM14.8282 7.75736L16.2425 9.17157L9.17139 16.2426L7.75717 14.8284L14.8282 7.75736Z\"/>", "share-forward-fill": "<path d=\"M13 14H11C7.54202 14 4.53953 15.9502 3.03239 18.8107C3.01093 18.5433 3 18.2729 3 18C3 12.4772 7.47715 8 13 8V3L23 11L13 19V14Z\"/>", "screenshot-2-line": "<path d=\"M3 3H5V5H3V3ZM7 3H9V5H7V3ZM11 3H13V5H11V3ZM15 3H17V5H15V3ZM19 3H21V5H19V3ZM19 7H21V9H19V7ZM3 19H5V21H3V19ZM3 15H5V17H3V15ZM3 11H5V13H3V11ZM3 7H5V9H3V7ZM10.6667 11L11.7031 9.4453C11.8886 9.1671 12.2008 9 12.5352 9H15.4648C15.7992 9 16.1114 9.1671 16.2969 9.4453L17.3333 11H20C20.5523 11 21 11.4477 21 12V20C21 20.5523 20.5523 21 20 21H8C7.44772 21 7 20.5523 7 20V12C7 11.4477 7.44772 11 8 11H10.6667ZM9 19H19V13H16.263L14.9296 11H13.0704L11.737 13H9V19ZM14 18C12.8954 18 12 17.1046 12 16C12 14.8954 12.8954 14 14 14C15.1046 14 16 14.8954 16 16C16 17.1046 15.1046 18 14 18Z\"/>", "keyboard-line": "<path d=\"M3 17H21V19H3V17ZM3 11H6V14H3V11ZM8 11H11V14H8V11ZM3 5H6V8H3V5ZM13 5H16V8H13V5ZM18 5H21V8H18V5ZM13 11H16V14H13V11ZM18 11H21V14H18V11ZM8 5H11V8H8V5Z\"/>", "translate-2": "<path d=\"M18.5 10L22.9 21H20.745L19.544 18H15.454L14.255 21H12.101L16.5 10H18.5ZM10 2V4H16V6L14.0322 6.0006C13.2425 8.36616 11.9988 10.5057 10.4115 12.301C11.1344 12.9457 11.917 13.5176 12.7475 14.0079L11.9969 15.8855C10.9237 15.2781 9.91944 14.5524 8.99961 13.7249C7.21403 15.332 5.10914 16.5553 2.79891 17.2734L2.26257 15.3442C4.2385 14.7203 6.04543 13.6737 7.59042 12.3021C6.46277 11.0281 5.50873 9.57985 4.76742 8.00028L7.00684 8.00037C7.57018 9.03885 8.23979 10.0033 8.99967 10.877C10.2283 9.46508 11.2205 7.81616 11.9095 6.00101L2 6V4H8V2H10ZM17.5 12.8852L16.253 16H18.745L17.5 12.8852Z\"/>", "sparkling-2-fill": "<path d=\"M17.0007 1.20825 18.3195 3.68108 20.7923 4.99992 18.3195 6.31876 17.0007 8.79159 15.6818 6.31876 13.209 4.99992 15.6818 3.68108 17.0007 1.20825ZM8.00065 4.33325 10.6673 9.33325 15.6673 11.9999 10.6673 14.6666 8.00065 19.6666 5.33398 14.6666.333984 11.9999 5.33398 9.33325 8.00065 4.33325ZM19.6673 16.3333 18.0007 13.2083 16.334 16.3333 13.209 17.9999 16.334 19.6666 18.0007 22.7916 19.6673 19.6666 22.7923 17.9999 19.6673 16.3333Z\"/>", "rainy-line": "<path d=\"M16 18V16H17C19.2091 16 21 14.2091 21 12C21 9.79086 19.2091 8 17 8C16.2057 8 15.4654 8.23153 14.8431 8.63079C14.2236 5.97685 11.8427 4 9 4C5.68629 4 3 6.68629 3 10C3 12.973 5.16229 15.441 8 15.917V17.9381C4.05369 17.446 1 14.0796 1 10C1 5.58172 4.58172 2 9 2C11.9967 2 14.6086 3.64768 15.9791 6.08651C16.3109 6.02963 16.652 6 17 6C20.3137 6 23 8.68629 23 12C23 15.3137 20.3137 18 17 18H16ZM10.2322 18.7322L12 16.9645L13.7678 18.7322C14.7441 19.7085 14.7441 21.2915 13.7678 22.2678C12.7915 23.2441 11.2085 23.2441 10.2322 22.2678C9.25592 21.2915 9.25592 19.7085 10.2322 18.7322Z\"/>", "cloudy-line": "<path d=\"M9.5 6C5.91015 6 3 8.91015 3 12.5C3 16.0899 5.91015 19 9.5 19H16.5C18.9853 19 21 16.9853 21 14.5C21 12.0147 18.9853 10 16.5 10C16.1717 10 15.8516 10.0352 15.5433 10.1019C14.589 7.69894 12.2429 6 9.5 6ZM16.5 21H9.5C4.80558 21 1 17.1944 1 12.5C1 7.80558 4.80558 4 9.5 4C12.5433 4 15.2131 5.59939 16.7146 8.00348C20.2051 8.11671 23 10.982 23 14.5C23 18.0899 20.0899 21 16.5 21Z\"/>", "temp-cold-line": "<path d=\"M8 5C8 2.79086 9.79086 1 12 1C14.2091 1 16 2.79086 16 5V10.2547C17.8135 11.5196 19 13.6213 19 16C19 19.866 15.866 23 12 23C8.13401 23 5 19.866 5 16C5 13.6213 6.18652 11.5196 8 10.2547V5ZM9.1442 11.8951C7.80943 12.8261 7 14.3432 7 16C7 18.7614 9.23858 21 12 21C14.7614 21 17 18.7614 17 16C17 14.3432 16.1906 12.8261 14.8558 11.8951L14 11.2981V5C14 3.89543 13.1046 3 12 3C10.8954 3 10 3.89543 10 5V11.2981L9.1442 11.8951ZM8 16H16C16 18.2091 14.2091 20 12 20C9.79086 20 8 18.2091 8 16Z\"/>", "home-5-line": "<path d=\"M13 19H19V9.97815L12 4.53371L5 9.97815V19H11V13H13V19ZM21 20C21 20.5523 20.5523 21 20 21H4C3.44772 21 3 20.5523 3 20V9.48907C3 9.18048 3.14247 8.88917 3.38606 8.69972L11.3861 2.47749C11.7472 2.19663 12.2528 2.19663 12.6139 2.47749L20.6139 8.69972C20.8575 8.88917 21 9.18048 21 9.48907V20Z\"/>", "apps-2-line": "<path d=\"M7 11.5C4.51472 11.5 2.5 9.48528 2.5 7C2.5 4.51472 4.51472 2.5 7 2.5C9.48528 2.5 11.5 4.51472 11.5 7C11.5 9.48528 9.48528 11.5 7 11.5ZM7 21.5C4.51472 21.5 2.5 19.4853 2.5 17C2.5 14.5147 4.51472 12.5 7 12.5C9.48528 12.5 11.5 14.5147 11.5 17C11.5 19.4853 9.48528 21.5 7 21.5ZM17 11.5C14.5147 11.5 12.5 9.48528 12.5 7C12.5 4.51472 14.5147 2.5 17 2.5C19.4853 2.5 21.5 4.51472 21.5 7C21.5 9.48528 19.4853 11.5 17 11.5ZM17 21.5C14.5147 21.5 12.5 19.4853 12.5 17C12.5 14.5147 14.5147 12.5 17 12.5C19.4853 12.5 21.5 14.5147 21.5 17C21.5 19.4853 19.4853 21.5 17 21.5ZM7 9.5C8.38071 9.5 9.5 8.38071 9.5 7C9.5 5.61929 8.38071 4.5 7 4.5C5.61929 4.5 4.5 5.61929 4.5 7C4.5 8.38071 5.61929 9.5 7 9.5ZM7 19.5C8.38071 19.5 9.5 18.3807 9.5 17C9.5 15.6193 8.38071 14.5 7 14.5C5.61929 14.5 4.5 15.6193 4.5 17C4.5 18.3807 5.61929 19.5 7 19.5ZM17 9.5C18.3807 9.5 19.5 8.38071 19.5 7C19.5 5.61929 18.3807 4.5 17 4.5C15.6193 4.5 14.5 5.61929 14.5 7C14.5 8.38071 15.6193 9.5 17 9.5ZM17 19.5C18.3807 19.5 19.5 18.3807 19.5 17C19.5 15.6193 18.3807 14.5 17 14.5C15.6193 14.5 14.5 15.6193 14.5 17C14.5 18.3807 15.6193 19.5 17 19.5Z\"/>", "function-line": "<path d=\"M3 4C3 3.44772 3.44772 3 4 3H10C10.5523 3 11 3.44772 11 4V10C11 10.5523 10.5523 11 10 11H4C3.44772 11 3 10.5523 3 10V4ZM3 14C3 13.4477 3.44772 13 4 13H10C10.5523 13 11 13.4477 11 14V20C11 20.5523 10.5523 21 10 21H4C3.44772 21 3 20.5523 3 20V14ZM13 4C13 3.44772 13.4477 3 14 3H20C20.5523 3 21 3.44772 21 4V10C21 10.5523 20.5523 11 20 11H14C13.4477 11 13 10.5523 13 10V4ZM13 14C13 13.4477 13.4477 13 14 13H20C20.5523 13 21 13.4477 21 14V20C21 20.5523 20.5523 21 20 21H14C13.4477 21 13 20.5523 13 20V14ZM15 5V9H19V5H15ZM15 15V19H19V15H15ZM5 5V9H9V5H5ZM5 15V19H9V15H5Z\"/>", "mail-open-line": "<path d=\"M2.24283 6.85435L11.4895 1.3086C11.8062 1.11865 12.2019 1.11872 12.5185 1.30878L21.7573 6.85433C21.9079 6.9447 22 7.10743 22 7.28303V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V7.28315C2 7.10748 2.09218 6.94471 2.24283 6.85435ZM4 8.13261V19H20V8.13214L12.0037 3.33237L4 8.13261ZM12.0597 13.6983L17.3556 9.23532L18.6444 10.7647L12.074 16.3017L5.36401 10.7717L6.63599 9.2283L12.0597 13.6983Z\"/>", "inbox-line": "<path d=\"M21 3C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3H21ZM7.41604 14H4V19H20V14H16.584C15.8124 15.7659 14.0503 17 12 17C9.94968 17 8.1876 15.7659 7.41604 14ZM20 5H4V12H9C9 13.6569 10.3431 15 12 15C13.6569 15 15 13.6569 15 12H20V5Z\"/>", "archive-line": "<path d=\"M3 10H2V4.00293C2 3.44903 2.45531 3 2.9918 3H21.0082C21.556 3 22 3.43788 22 4.00293V10H21V20.0015C21 20.553 20.5551 21 20.0066 21H3.9934C3.44476 21 3 20.5525 3 20.0015V10ZM19 10H5V19H19V10ZM4 5V8H20V5H4ZM9 12H15V14H9V12Z\"/>", "draft-line": "<path d=\"M20 2C20.5523 2 21 2.44772 21 3V6.757L19 8.757V4H5V20H19V17.242L21 15.242V21C21 21.5523 20.5523 22 20 22H4C3.44772 22 3 21.5523 3 21V3C3 2.44772 3.44772 2 4 2H20ZM21.7782 8.80761L23.1924 10.2218L15.4142 18L13.9979 17.9979L14 16.5858L21.7782 8.80761ZM13 12V14H8V12H13ZM16 8V10H8V8H16Z\"/>", "send-plane-line": "<path d=\"M21.7267 2.95694L16.2734 22.0432C16.1225 22.5716 15.7979 22.5956 15.5563 22.1126L11 13L1.9229 9.36919C1.41322 9.16532 1.41953 8.86022 1.95695 8.68108L21.0432 2.31901C21.5716 2.14285 21.8747 2.43866 21.7267 2.95694ZM19.0353 5.09647L6.81221 9.17085L12.4488 11.4255L15.4895 17.5068L19.0353 5.09647Z\"/>", "reply-line": "<path d=\"M11 20L1 12L11 4V9C16.5228 9 21 13.4772 21 19C21 19.2727 20.9891 19.5428 20.9677 19.81C19.5055 17.0364 16.6381 15.119 13.313 15.0053L13 15H10.9999L11 20ZM8.99986 13H10.9999L13.0341 13.0003L13.3814 13.0065C14.6657 13.0504 15.9053 13.3165 17.0568 13.7734C15.5898 12.0749 13.4204 11 11 11H9V8.16125L4.20156 12L8.99992 15.8387L8.99986 13Z\"/>", "star-line": "<path d=\"M12.0006 18.26L4.94715 22.2082L6.52248 14.2799L0.587891 8.7918L8.61493 7.84006L12.0006 0.5L15.3862 7.84006L23.4132 8.7918L17.4787 14.2799L19.054 22.2082L12.0006 18.26ZM12.0006 15.968L16.2473 18.3451L15.2988 13.5717L18.8719 10.2674L14.039 9.69434L12.0006 5.27502L9.96214 9.69434L5.12921 10.2674L8.70231 13.5717L7.75383 18.3451L12.0006 15.968Z\"/>", "heart-3-line": "<path d=\"M16.5 3C19.5376 3 22 5.5 22 9C22 16 14.5 20 12 21.5C9.5 20 2 16 2 9C2 5.5 4.5 3 7.5 3C9.35997 3 11 4 12 5C13 4 14.64 3 16.5 3ZM12.9339 18.6038C13.8155 18.0485 14.61 17.4955 15.3549 16.9029C18.3337 14.533 20 11.9435 20 9C20 6.64076 18.463 5 16.5 5C15.4241 5 14.2593 5.56911 13.4142 6.41421L12 7.82843L10.5858 6.41421C9.74068 5.56911 8.5759 5 7.5 5C5.55906 5 4 6.6565 4 9C4 11.9435 5.66627 14.533 8.64514 16.9029C9.39 17.4955 10.1845 18.0485 11.0661 18.6038C11.3646 18.7919 11.6611 18.9729 12 19.1752C12.3389 18.9729 12.6354 18.7919 12.9339 18.6038Z\"/>", "thumb-up-line": "<path d=\"M14.5998 8.00033H21C22.1046 8.00033 23 8.89576 23 10.0003V12.1047C23 12.3659 22.9488 12.6246 22.8494 12.8662L19.755 20.3811C19.6007 20.7558 19.2355 21.0003 18.8303 21.0003H2C1.44772 21.0003 1 20.5526 1 20.0003V10.0003C1 9.44804 1.44772 9.00033 2 9.00033H5.48184C5.80677 9.00033 6.11143 8.84246 6.29881 8.57701L11.7522 0.851355C11.8947 0.649486 12.1633 0.581978 12.3843 0.692483L14.1984 1.59951C15.25 2.12534 15.7931 3.31292 15.5031 4.45235L14.5998 8.00033ZM7 10.5878V19.0003H18.1606L21 12.1047V10.0003H14.5998C13.2951 10.0003 12.3398 8.77128 12.6616 7.50691L13.5649 3.95894C13.6229 3.73105 13.5143 3.49353 13.3039 3.38837L12.6428 3.0578L7.93275 9.73038C7.68285 10.0844 7.36341 10.3746 7 10.5878ZM5 11.0003H3V19.0003H5V11.0003Z\"/>", "eye-off-line": "<path d=\"M17.8827 19.2968C16.1814 20.3755 14.1638 21.0002 12.0003 21.0002C6.60812 21.0002 2.12215 17.1204 1.18164 12.0002C1.61832 9.62282 2.81932 7.5129 4.52047 5.93457L1.39366 2.80777L2.80788 1.39355L22.6069 21.1925L21.1927 22.6068L17.8827 19.2968ZM5.9356 7.3497C4.60673 8.56015 3.6378 10.1672 3.22278 12.0002C4.14022 16.0521 7.7646 19.0002 12.0003 19.0002C13.5997 19.0002 15.112 18.5798 16.4243 17.8384L14.396 15.8101C13.7023 16.2472 12.8808 16.5002 12.0003 16.5002C9.51498 16.5002 7.50026 14.4854 7.50026 12.0002C7.50026 11.1196 7.75317 10.2981 8.19031 9.60442L5.9356 7.3497ZM12.9139 14.328L9.67246 11.0866C9.5613 11.3696 9.50026 11.6777 9.50026 12.0002C9.50026 13.3809 10.6196 14.5002 12.0003 14.5002C12.3227 14.5002 12.6309 14.4391 12.9139 14.328ZM20.8068 16.5925L19.376 15.1617C20.0319 14.2268 20.5154 13.1586 20.7777 12.0002C19.8603 7.94818 16.2359 5.00016 12.0003 5.00016C11.1544 5.00016 10.3329 5.11773 9.55249 5.33818L7.97446 3.76015C9.22127 3.26959 10.5793 3.00016 12.0003 3.00016C17.3924 3.00016 21.8784 6.87992 22.8189 12.0002C22.5067 13.6998 21.8038 15.2628 20.8068 16.5925ZM11.7229 7.50857C11.8146 7.50299 11.9071 7.50016 12.0003 7.50016C14.4855 7.50016 16.5003 9.51488 16.5003 12.0002C16.5003 12.0933 16.4974 12.1858 16.4919 12.2775L11.7229 7.50857Z\"/>", "bar-chart-2-line": "<path d=\"M2 13H8V21H2V13ZM16 8H22V21H16V8ZM9 3H15V21H9V3ZM4 15V19H6V15H4ZM11 5V19H13V5H11ZM18 10V19H20V10H18Z\"/>", "bar-chart-line": "<path d=\"M3 12H5V21H3V12ZM19 8H21V21H19V8ZM11 2H13V21H11V2Z\"/>", "chat-smile-3-fill": "<path d=\"M12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22H2L4.92893 19.0711C3.11929 17.2614 2 14.7614 2 12C2 6.47715 6.47715 2 12 2ZM16 13H8C8 15.2091 9.79086 17 12 17C14.2091 17 16 15.2091 16 13Z\"/>"};
+(function(){
+"use strict";
+const SOLO = document.body.classList.contains('solo');
+const $ = id => document.getElementById(id);
+function rng(seed){ let s=seed%2147483647; if(s<=0)s+=2147483646; return function(){ s=(s*16807)%2147483647; return (s-1)/2147483646; }; }
+function pad(n){ return (n<10?'0':'')+n; }
+function fmtClock(m){ m=((m%1440)+1440)%1440; return pad(Math.floor(m/60))+':'+pad(m%60); }
+function esc(s){ return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+function ic(name, cls){ return `<svg class="ic ${cls||''}" viewBox="0 0 24 24">${ICONS[name]||''}</svg>`; }
+const AVA_G=[['#F08A6C','#D9603F'],['#6E9BFF','#4A6CF7'],['#5EE38B','#2FA85A'],['#B79CFF','#7A6AD8'],
+  ['#FFC46B','#F59E0B'],['#5FD0E8','#12A5C9'],['#FF9DB5','#E0567F'],['#8FB8A8','#4F8F76']];
+function avaBg(name){
+  let h=0; const s=String(name||'');
+  for(let i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))%997;
+  const p=AVA_G[h%AVA_G.length];
+  return `linear-gradient(140deg,${p[0]},${p[1]})`;
+}
+
+/* ================= 数据 ================= */
+const BOARD_KEY = {
+  0:{who:'陈晨', txt:'同桌，你去了别的学校，别忘了我。', t:'2013-06-21 20:14', key:'chen', rep:'王梓涵：常联系！'},
+  1:{who:'王梓涵', txt:'祝你天天开心！记得回踩！', t:'2013-06-18 19:02'},
+  4:{who:'妈妈', txt:'满满，QQ 妈妈不会用，你教妈妈。', t:'2013-05-12 21:40', key:'mom', rep:'（你没有回复）'},
+  8:{who:'妈妈', txt:'满满，妈给你买了个新书包。放门卫室了。', t:'2013-03-02 17:20', key:'mom2'},
+  10:{who:'陈晨', txt:'圣诞快乐！送你一个雪人。', t:'2012-12-25 08:30'},
+  15:{who:'班长', txt:'大家记得交作业。', t:'2012-09-01 07:50'},
+  20:{who:'妈妈', txt:'儿童节快乐。满满。', t:'2011-06-01 06:40'},
+  26:{who:'陈晨', txt:'今天你借我的橡皮还没还。', t:'2010-03-14 13:05'},
+  31:{who:'王梓涵', txt:'新年快乐！！！！', t:'2009-12-31 23:58'},
+  33:{who:'妈妈', txt:'新年快乐。满满。', t:'2009-01-01 00:06'},
+  36:{who:'陈晨', txt:'你好，我是你同桌。', t:'2008-10-06 20:11'},
+  37:{who:'妈妈', txt:'满满，这是妈妈给你申请的 QQ。密码是你的生日。', t:'2008-09-01 19:30'}
+};
+const BOARD_ANCHOR=[[0,'2013-06-21'],[4,'2013-05-12'],[10,'2012-12-25'],[15,'2012-09-01'],
+  [20,'2011-06-01'],[26,'2010-03-14'],[31,'2009-12-31'],[36,'2008-10-06'],[37,'2008-09-01']];
+const FILLER_NAME=['王梓涵','李佳','张宇','刘思','赵一鸣','孙悦','周舟','吴磊','郑好','班长','何苗','郭子'];
+const FILLER_TXT=['踩踩~~','路过！！','哈哈哈哈哈','节日快乐！','祝你天天开心','回踩回踩','来了来了',
+  '沙发！','好无聊啊','你空间好干净','我又来了','踩一踩','哈哈哈','你也在啊','新年快乐','生日快乐'];
+const BOARD=(function(){
+  const arr=[];
+  for(let i=0;i<38;i++){
+    if(BOARD_KEY[i]){ arr.push(Object.assign({i},BOARD_KEY[i])); continue; }
+    const r=rng(i*911+17);
+    const a=BOARD_ANCHOR.find(x=>x[0]>i)||BOARD_ANCHOR[BOARD_ANCHOR.length-1];
+    const tA=new Date(a[1]).getTime(), tB=new Date(BOARD_ANCHOR[BOARD_ANCHOR.length-1][1]).getTime();
+    const ms=tA+(tB-tA)*((i-a[0])/(38-a[0]))-r()*86400000*20;
+    const d=new Date(ms);
+    arr.push({i, who:FILLER_NAME[Math.floor(r()*FILLER_NAME.length)],
+      txt:FILLER_TXT[Math.floor(r()*FILLER_TXT.length)],
+      t:d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(8+Math.floor(r()*14))+':'+pad(Math.floor(r()*60))});
+  }
+  return arr;
+})();
+
+const SHUOSHUO=[
+  {t:'2013-09-01 20:40', txt:'新学校。新的开始。', like:['妈妈'], cmt:0},
+  {t:'2014-11-20 22:15', txt:'如果有一天我不见了，会有人找我吗。', like:['妈妈'], cmt:0},
+  {t:'2015-06-01 12:02', txt:'儿童节快乐。', like:[], cmt:0},
+  {t:'2016-06-20 20:31', txt:'我们就这样散了。', like:['妈妈'], cmt:1, rep:'王梓涵：常联系'}
+];
+const LOGS=[
+  {t:'2013-09-03 21:12', title:'新的学校 新的开始', txt:'新的学校，新的开始。\n要好好加油。\n\n——写给三年后的自己', like:'妈妈 赞了这条', read:3},
+  {t:'2014-05-20 22:40', title:'一个人的时候', txt:'一个人的时候，我会想起以前。\n以前的朋友，现在都不说话了。\n\n谁懂我。', like:'妈妈 赞了这条', read:3},
+  {t:'2015-03-09 23:05', title:'今天', txt:'今天她们没等我。\n没关系。\n我一个人也可以。', like:'妈妈 赞了这条', read:3},
+  {t:'2015-11-13 21:30', title:'如果', txt:'如果有一天我不见了，\n会有人找我吗。', like:'妈妈 赞了这条', read:3},
+  {t:'2016-01-01 00:12', title:'2016', txt:'2016，请对我好一点。', like:'妈妈 赞了这条', read:3},
+  {t:'2016-06-20 19:48', title:'毕业', txt:'我们就这样散了。', like:'妈妈 赞了这条', read:3}
+];
+const VISITORS=[{n:'妈妈',t:'2013-05-12 21:38'},{n:'陈晨',t:'昨天 21:14'},{n:'王梓涵',t:'2016-08-03'}];
+
+const SMS_MOM=(function(){
+  const arr=[];
+  const start=new Date(2016,8,1,18,20).getTime(), end=new Date(2019,5,6,17,40).getTime();
+  for(let i=0;i<365;i++){
+    const d=new Date(start+(end-start)*(i/364));
+    const t=(d.getMonth()+1)+'月'+d.getDate()+'日 '+pad(d.getHours())+':'+pad(d.getMinutes());
+    const r=rng(i*31+5);
+    const txt = i===0 ? '满满，到学校了吗' : (r()<0.72?'回来吃饭吗':(r()<0.5?'今天冷，多穿点':'作业写完了吗'));
+    arr.push({me:false,t,txt});
+    if(i===118) arr.push({me:true,t:'2018年1月1日 00:02',txt:'新年快乐。'});
+    if(i===364) arr.push({me:true,t:'2019年6月6日 17:42',txt:'回。'});
+  }
+  return arr;
+})();
+const SMS_BANK=[
+  {t:'2023-08-15 10:02',from:'XX银行',txt:'您尾号 4471 的储蓄卡 8 月 15 日 10:02 入账工资 8,650.00 元，余额 9,120.00 元。'},
+  {t:'2023-09-15 10:01',from:'XX银行',txt:'您尾号 4471 的储蓄卡 9 月 15 日 10:01 入账工资 8,650.00 元，余额 12,300.00 元。'},
+  {t:'2026-12-08 14:20',from:'XX商城',txt:'您申请的手机以旧换新已通过评估，旧机回收价 320 元。请在 7 日内寄出。'}
+];
+
+const WX_MOM=(function(){
+  const arr=[];
+  const uni=[
+    ['2019-09-01 20:12','v','满满，宿舍住得惯吗',58],
+    ['2019-09-01 20:40','me','妈我在上课'],
+    ['2019-09-08 21:05','v','今天吃了什么',41],
+    ['2019-09-08 22:30','me','吃了'],
+    ['2019-10-20 19:40','v','妈给你寄了被子，到了去拿',52],
+    ['2019-10-21 12:10','me','拿到了'],
+    ['2019-12-31 23:52','v','跨年了。妈一个人看春晚',46],
+    ['2020-01-01 00:40','me','妈新年快乐'],
+    ['2020-02-14 20:30','v','外面乱，别出门',36],
+    ['2020-02-14 21:02','me','知道了'],
+    ['2020-06-20 19:22','v','你生日，妈给你打了钱',44],
+    ['2020-06-20 23:10','me','收到，谢谢妈'],
+    ['2021-01-31 18:50','v','过年回不回来',49],
+    ['2021-02-11 23:40','me','不回了，妈'],
+    ['2021-02-12 00:30','v','好。妈给你留着饺子',38],
+    ['2021-09-15 20:15','v','你那个同学，人挺好的吧',47],
+    ['2021-09-15 22:02','me','嗯'],
+    ['2022-06-30 21:30','v','你最近不怎么说话',38],
+    ['2022-07-01 00:20','me','我没事'],
+    ['2023-06-20 18:10','v','毕业快乐',22],
+    ['2023-06-20 20:45','me','谢谢妈']
+  ];
+  uni.forEach(x=>{
+    if(x[1]==='v') arr.push({me:false,t:x[0],voice:true,len:x[3],txt:x[2]});
+    else arr.push({me:true,t:x[0],txt:x[2]});
+  });
+  arr.push({me:false,t:'2023-08-01 19:20',img:'food',cap:'家里的橘子。妈给你留着。'});
+  arr.push({me:true,t:'2023-08-15 10:20',txt:'妈，我发工资了。'});
+  arr.push({me:true,t:'2023-08-15 10:21',tf:'2,000.00',st:'已退还'});
+  arr.push({me:false,t:'2023-08-15 10:48',txt:'你自己留着花，妈不缺钱。'});
+  arr.push({me:false,t:'2023-08-15 10:49',tf:'2,000.00',st:'已退还',incoming:true});
+  arr.push({me:true,t:'2023-08-15 12:30',txt:'妈，你收下。'});
+  arr.push({me:false,t:'2023-08-15 12:55',txt:'妈真的不缺钱。你自己买点好的。'});
+  const s=new Date(2024,0,1,19,2).getTime();
+  for(let i=0;i<312;i++){
+    const d=new Date(s+i*86400000*1.062);
+    if(i===268) arr.push({me:false,t:'2025年10月8日 20:14',txt:'满满，你那个旧手机不用了吧？妈想用。',key:'want'});
+    arr.push({me:false,t:(d.getMonth()+1)+'月'+d.getDate()+'日 '+pad(d.getHours())+':'+pad(d.getMinutes()),txt:'吃饭了吗。',meal:i,key:i===0?'e5t3':''});
+  }
+  return arr;
+})();
+const WX_MOM_MEAL_FIRST=WX_MOM.findIndex(m=>m.meal===0);
+const WX_MOM_WORK_START=WX_MOM.findIndex(m=>m.t.indexOf('2023-08-15')===0);
+
+const WX_302=[
+  {me:false,who:'小鹿',t:'2020-02-13 21:40',txt:'封楼了，楼下超市还开着吗'},
+  {me:true,t:'2020-02-13 21:44',txt:'开着，我刚去买了泡面'},
+  {me:false,who:'阿宁',t:'2020-02-13 22:02',txt:'我买了火腿肠，回来分你'},
+  {me:false,who:'小鹿',t:'2020-02-14 12:05',txt:'我给你带了饭，在你桌上。',key:'e4t2'},
+  {me:true,t:'2020-02-14 12:08',txt:'？？？'},
+  {me:false,who:'阿宁',t:'2020-02-14 12:10',txt:'我也带了，两份'},
+  {me:true,t:'2020-02-14 12:12',txt:'你们怎么进来的'},
+  {me:false,who:'小鹿',t:'2020-02-14 12:15',txt:'宿管阿姨是我们老乡'},
+  {me:false,who:'小鹿',t:'2020-02-14 12:20',img:'dorm',cap:'你桌上的两份饭'},
+  {me:true,t:'2020-02-14 12:41',txt:'我爱你们'},
+  {me:false,who:'阿宁',t:'2023-06-20 09:30',txt:'今天散伙饭，都别迟到'},
+  {me:true,t:'2023-06-20 09:32',txt:'不迟到'}
+];
+const WX_EX=[
+  {me:false,who:'陈屿',t:'2021-09-12 20:10',txt:'你也在图书馆三楼？'},
+  {me:true,t:'2021-09-12 20:12',txt:'你怎么知道'},
+  {me:false,who:'陈屿',t:'2021-09-12 20:13',txt:'我看见你了'},
+  {me:true,t:'2021-09-12 20:20',txt:'那你怎么不打招呼'},
+  {me:false,who:'陈屿',t:'2021-09-12 20:22',txt:'我不敢'},
+  {me:false,who:'陈屿',t:'2021-12-24 21:05',txt:'平安夜快乐'},
+  {me:true,t:'2021-12-24 21:30',txt:'快乐'},
+  {me:false,who:'陈屿',t:'2022-06-28 23:10',txt:'我们是不是都太累了'},
+  {me:true,t:'2022-06-28 23:40',txt:'有点'},
+  {me:false,who:'陈屿',t:'2022-06-30 21:02',txt:'我们就这样吧。',key:'e4t3'},
+  {me:true,t:'2022-06-30 21:30',txt:'好。'}
+];
+const WX_LIST=[{id:'mom',nm:'妈妈',av:'妈',bg:'linear-gradient(140deg,#F08A6C,#D9603F)'},
+  {id:'302',nm:'302 永不散场',av:'302',bg:'linear-gradient(140deg,#6E9BFF,#4A6CF7)'},
+  {id:'ex',nm:'陈屿',av:'屿',bg:'linear-gradient(140deg,#9B8CFF,#7A6AD8)'}];
+
+const MEMOS=[
+  {id:'m1',t:'2018-05-20 23:41',title:'没发出去的话',pin:true,
+   body:'周雅：\n\n我喜欢你。\n从高一分班那天开始。\n\n我知道你可能不会回我。\n所以我只写在这里。\n\n——2018.5.20', hint:'这条从来没有发出去。'},
+  {id:'m2',t:'2023-06-20 22:10',title:'毕业了',
+   body:'毕业了。\n\n四年，1,203 张照片，302 的四个人。\n以后大概不会再有一起吃泡面的日子了。', hint:''},
+  {id:'m3',t:'2025-11-11 20:02',title:'给妈买件羽绒服',
+   body:'给妈买件羽绒服。\n\n（还没买）', hint:'写了三个月了。'},
+  {id:'m4',t:'2026-12-10 20:31',title:'迁移',
+   body:'迁移：\n1. 相册导过去\n2. 微信记录导过去\n3. 别的再说', hint:'今晚写的。'}
+];
+const MAILS=[
+  {id:'o1',t:'2023-07-03 10:22',from:'星野文化 · 人力资源',sub:'录用通知｜林小满',unread:false,
+   body:'林小满女士：\n\n欢迎加入星野文化，担任内容运营一职。\n报到时间：2023 年 7 月 10 日 9:30。\n\n这是你的第一份工作。\n\n——星野文化人力资源部'},
+  {id:'o2',t:'2026-12-08 14:20',from:'XX商城',sub:'手机以旧换新｜评估通过',unread:true,
+   body:'您提交的旧机评估已通过。\n回收价：320 元。\n请在 7 日内寄出，寄出后数据将无法找回。'},
+  {id:'o3',t:'2026-12-09 09:15',from:'妈妈（表姐代发）',sub:'满满，妈想说的话',unread:true,
+   body:'满满：\n\n妈不会用这个。\n你表姐教我的。\n\n妈想说的是：\n你那个旧手机不用了的话，给妈用吧。\n\n妈不是要手机。\n妈是想看看你从小到大的照片。'},
+  {id:'o4',t:'2025-01-28 10:05',from:'星野文化 · 行政',sub:'2024 年度年终奖发放通知',unread:false,
+   body:'各位同事：\n\n2024 年度年终奖将于 1 月 28 日随工资一并发放。\n\n感谢一年的辛苦。'}
+];
+
+const ALBUM={
+  pri:{name:'小学',span:'2008—2013',n:12,loc:'实验小学'},
+  mid:{name:'初中',span:'2013—2016',n:24,loc:'三中'},
+  high:{name:'高中',span:'2016—2019',n:96,loc:'一中'},
+  uni:{name:'大学',span:'2019—2023',n:1203,loc:'杭州 · 传媒学院'},
+  work:{name:'工作',span:'2023—2026',n:318,loc:'杭州 · 星野文化'}
+};
+function albumItem(y,i){
+  const info=ALBUM[y], n=info.n;
+  const r=rng(i*733+y.length*13);
+  const y0=parseInt(info.span.slice(0,4),10), y1=parseInt(info.span.slice(5,9),10);
+  const ms=new Date(y0,0,1).getTime()+(new Date(y1,11,28).getTime()-new Date(y0,0,1).getTime())*((i+1)/(n+1));
+  const d=new Date(ms);
+  const date=d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日';
+  let type='misc', cap='';
+  if(y==='pri'){
+    const t=['gate','sport','class','misc','sport','class','misc','class','sport','misc','class','grad'];
+    type=t[i%12];
+    if(i===0) return {type:'gate',date:'2008年9月1日',cap:'校门口。扫描件，妈妈用数码相机拍的。',loc:info.loc,i};
+    if(i===n-1) return {type:'grad',date:'2013年6月21日',cap:'小学毕业照。全班 46 个人，我在第二排最边上。',loc:info.loc,i};
+    cap={gate:'校门口。',sport:'运动会。',class:'上课。',misc:'课间。'}[type];
+  } else if(y==='mid'){
+    const t=['class','self','misc','sport','self','misc','class','self'];
+    type=t[i%8];
+    if(i===n-1) return {type:'grad',date:'2016年6月20日',cap:'初中毕业照。',loc:info.loc,i};
+    cap={class:'教室。',self:'自拍。',misc:'放学路上。',sport:'操场。'}[type];
+  } else if(y==='high'){
+    const t=['paper','class','paper','night','sport','paper','misc','class'];
+    type=t[i%8];
+    if(i===70) return {type:'night',date:'2019年6月6日 23:40',cap:'台灯。妈妈半夜进来拍的，她以为我睡着了。',loc:'家',i};
+    if(i===n-1) return {type:'grad',date:'2019年6月9日',cap:'高三毕业照。高考结束那天。',loc:info.loc,i};
+    cap={paper:'卷子。',class:'晚自习。',night:'台灯。',sport:'运动会。',misc:'课间。'}[type];
+  } else if(y==='uni'){
+    const t=['dorm','food','self','class','misc','food','dorm','self'];
+    type=t[i%8];
+    if(i===40) return {type:'dorm',date:'2020年2月14日',cap:'封校第二天。桌上的两份饭是小鹿和阿宁带的。',loc:info.loc,i};
+    if(i===n-1) return {type:'grad',date:'2023年6月20日',cap:'大学毕业照。302 四个人站在最前面。',loc:info.loc,i};
+    cap={dorm:'宿舍。',food:'食堂。',self:'自拍。',class:'图书馆。',misc:'校园。'}[type];
+  } else {
+    const t=['work','misc','self','food','work','misc','night','self'];
+    type=t[i%8];
+    if(i===5) return {type:'pay',date:'2023年8月15日',cap:'给妈转的 2,000 元。她退回来了。',loc:'杭州',i};
+    if(i===2) return {type:'work',date:'2023年7月10日',cap:'第一张工牌。',loc:info.loc,i};
+    if(i===n-1) return {type:'box',date:'今天 20:30',cap:'新手机开箱。',loc:'出租屋',i};
+    cap={work:'工位。',misc:'下班路上。',self:'自拍。',food:'外卖。',night:'加班。'}[type];
+  }
+  return {type,date,cap,loc:info.loc,i};
+}
+function thumbSVG(it){
+  const r=rng(it.i*17+3);
+  const bg=['#EADFC8','#DCE6EF','#F0E3D0','#E2EBDD','#EFE0E0','#E6E2F0','#E9EEF2'][Math.floor(r()*7)];
+  const T=it.type;
+  if(T==='gate') return `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="${bg}"/><rect x="20" y="42" width="60" height="38" fill="#8A7A66"/><rect x="14" y="34" width="72" height="9" fill="#6B5D4C"/><rect x="42" y="54" width="16" height="26" fill="#4A4036"/><circle cx="50" cy="24" r="7" fill="#F2C94C"/></svg>`;
+  if(T==='grad') return `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#D9DDE6"/><rect y="72" width="100" height="28" fill="#B9C0CE"/>${[0,1,2,3,4,5,6,7].map(k=>`<circle cx="${15+k*10}" cy="${42+(k%2)*9}" r="5" fill="#4A5568"/><rect x="${10+k*10}" y="${49+(k%2)*9}" width="10" height="20" rx="3" fill="${k%3?'#4A5568':'#2F3646'}"/>`).join('')}</svg>`;
+  if(T==='sport') return `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#CFE3D4"/><ellipse cx="50" cy="72" rx="42" ry="13" fill="none" stroke="#7AA" stroke-width="2"/><rect x="46" y="40" width="8" height="26" fill="#556"/><circle cx="50" cy="34" r="8" fill="#556"/><path d="M20 66 q30 -14 60 0" stroke="#8AA" stroke-width="1.5" fill="none"/></svg>`;
+  if(T==='class') return `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="${bg}"/><rect x="12" y="16" width="76" height="34" rx="2" fill="#2F4A3A"/><rect x="18" y="24" width="30" height="3" fill="#DFE"/><rect x="18" y="32" width="44" height="3" fill="#DFE"/><rect x="18" y="40" width="22" height="3" fill="#DFE"/><rect x="14" y="62" width="30" height="22" fill="#8B7A68"/><rect x="56" y="62" width="30" height="22" fill="#8B7A68"/></svg>`;
+  if(T==='self') return `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="${bg}"/><circle cx="50" cy="40" r="16" fill="#E8C4A8"/><path d="M24 92 q10 -30 26 -32 q16 2 26 32 Z" fill="#5A6478"/><path d="M32 34 q18 -22 36 0 q-6 -20 -18 -20 q-12 0 -18 20 Z" fill="#3A332B"/></svg>`;
+  if(T==='paper') return `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#EEF0F3"/><rect x="18" y="12" width="64" height="76" fill="#fff"/><g fill="#99A">${[0,1,2,3,4,5].map(k=>`<rect x="26" y="${22+k*11}" width="${50-((k*13)%24)}" height="4"/>`).join('')}</g><rect x="60" y="70" width="18" height="10" fill="#E05252"/><path d="M26 66 l10 -8 l8 6 l10 -10" stroke="#4A6CF7" stroke-width="2" fill="none"/></svg>`;
+  if(T==='night') return `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#1B1D24"/><path d="M36 40 L64 40 L58 22 L42 22 Z" fill="#F2D9A6"/><rect x="48" y="40" width="4" height="30" fill="#3A3A40"/><ellipse cx="50" cy="72" rx="20" ry="4" fill="#3A3A40"/><rect x="20" y="76" width="60" height="14" fill="#2A2C34"/><rect x="24" y="70" width="26" height="8" fill="#E8E2D6"/><circle cx="74" cy="28" r="3" fill="#F2D9A6" opacity=".6"/></svg>`;
+  if(T==='dorm') return `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="${bg}"/><rect x="10" y="50" width="80" height="30" fill="#8B7A68"/><rect x="10" y="42" width="80" height="10" fill="#A39079"/><rect x="24" y="30" width="22" height="14" fill="#D84B3A"/><rect x="52" y="30" width="22" height="14" fill="#E8E2D6"/><rect x="28" y="24" width="14" height="6" fill="#F2C94C"/></svg>`;
+  if(T==='food') return `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="${bg}"/><circle cx="50" cy="56" r="28" fill="#fff"/><circle cx="50" cy="56" r="20" fill="#E9A15A"/><circle cx="43" cy="50" r="5" fill="#F6D9A8"/><circle cx="58" cy="60" r="6" fill="#F6D9A8"/><circle cx="50" cy="42" r="3" fill="#D98A3A"/></svg>`;
+  if(T==='work') return `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#E4E8EE"/><rect x="34" y="14" width="32" height="42" rx="4" fill="#fff"/><rect x="40" y="22" width="20" height="14" fill="#C9D2E0"/><rect x="40" y="42" width="20" height="4" fill="#99A"/><rect x="44" y="56" width="12" height="20" fill="#4A6CF7"/></svg>`;
+  if(T==='pay') return `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#EEF0F3"/><rect x="14" y="16" width="72" height="68" rx="6" fill="#fff"/><rect x="22" y="28" width="56" height="6" fill="#D5D5DA"/><rect x="22" y="42" width="34" height="12" fill="#2E9B4F"/><rect x="22" y="62" width="44" height="5" fill="#D5D5DA"/><rect x="22" y="72" width="30" height="5" fill="#D5D5DA"/></svg>`;
+  if(T==='box') return `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#E9E6E0"/><rect x="24" y="30" width="52" height="46" rx="4" fill="#fff"/><rect x="24" y="30" width="52" height="10" rx="4" fill="#F5F3EE"/><rect x="38" y="46" width="24" height="24" rx="3" fill="#1C1C1E"/></svg>`;
+  return `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="${bg}"/><rect x="18" y="22" width="64" height="56" rx="4" fill="#fff"/><rect x="26" y="32" width="48" height="5" fill="#D5D5DA"/><rect x="26" y="44" width="36" height="5" fill="#D5D5DA"/><rect x="26" y="56" width="42" height="5" fill="#D5D5DA"/></svg>`;
+}
+
+/* ================= 状态 ================= */
+const S={clock:21*60, view:'home', arg:undefined, stack:[], era:0,
+  flags:{}, dec:{}, migrated:[false,false,false,false,false],
+  albumLoaded:{}, albumScroll:{}, wxLoaded:0, smsLoaded:0,
+  chenSent:false, fate:null, ended:false, qqTab:'board', photoIdx:0, photoY:null};
+
+const ERAS=[
+  {name:'小学',span:'2008 — 2013',app:'QQ 空间',
+   tasks:[{id:'e1t1',label:'打开 QQ 空间留言板，翻到最底下（2008 年）',jump:'qqBoard'},
+          {id:'e1t2',label:'点开陈晨的头像，看她的资料',jump:'qqBoard'},
+          {id:'e1t3',label:'找到妈妈 2013 年 5 月 12 日的那条留言',jump:'qqBoard'}],
+   decide:[{id:'d1',q:'QQ 空间留言板（38 条）要带到新手机吗？',opts:[['带到新手机','keep'],['不带了','skip']]},
+           {id:'d2',q:'陈晨昨天来看过你的空间。要给她发一条消息吗？',opts:[['发「好久不见」','send'],['先不发','none']]}]},
+  {name:'初中',span:'2013 — 2016',app:'QQ 空间日志',
+   tasks:[{id:'e2t1',label:'把 6 篇日志读完',jump:'qqLog'}],
+   decide:[{id:'d3',q:'初中的 6 篇日志要带到新手机吗？',opts:[['带到新手机','keep'],['不带了','skip']]}]},
+  {name:'高中',span:'2016 — 2019',app:'短信 · 相册 · 备忘录',
+   tasks:[{id:'e3t1',label:'打开和妈妈的短信，翻到最早的一条',jump:'smsMom'},
+          {id:'e3t2',label:'点开「统计」，看看这些年你回了多少',jump:'smsMom'},
+          {id:'e3t3',label:'打开相册「高中」，翻到最后一张毕业照',jump:'albumHigh'},
+          {id:'e3t4',label:'打开备忘录里那条「没发出去的话」',jump:'memo'}],
+   decide:[{id:'d4',q:'那条没发出去的话，要带到新手机吗？',opts:[['带到新手机','keep'],['删掉','del']]},
+           {id:'d5',q:'妈妈那 365 条短信，要带到新手机吗？',opts:[['带到新手机','keep'],['不带了','skip']]}]},
+  {name:'大学',span:'2019 — 2023',app:'微信 · 相册',
+   tasks:[{id:'e4t1',label:'打开和妈妈的微信，听一条她的语音',jump:'wxMom'},
+          {id:'e4t2',label:'打开「302 永不散场」，找到 2020 年 2 月 14 日那天',jump:'wx302'},
+          {id:'e4t3',label:'打开陈屿，读到最后一条',jump:'wxEx'},
+          {id:'e4t4',label:'打开相册「大学」，翻到最后一张毕业照',jump:'albumUni'}],
+   decide:[{id:'d6',q:'和陈屿的聊天记录，要带到新手机吗？',opts:[['带到新手机','keep'],['删掉','del']]}]},
+  {name:'工作',span:'2023 — 2026',app:'邮件 · 短信 · 微信',
+   tasks:[{id:'e5t1',label:'打开邮件，看 2023 年那封录用通知',jump:'mail'},
+          {id:'e5t2',label:'打开短信，看第一笔工资到账那条',jump:'smsBank'},
+          {id:'e5t3',label:'打开和妈妈的微信，找到第一条「吃饭了吗。」',jump:'wxMom'},
+          {id:'e5t4',label:'点开「统计」，看看这些年你回了多少',jump:'wxMom'}],
+   decide:[{id:'d7',q:'妈妈发了 312 条「吃饭了吗。」，你一条也没回。现在要回一条吗？',
+     opts:[['回「吃了。妈，你呢。」','a'],['回「妈，我很好。」','b'],['不回','c']]}]}
+];
+
+/* ================= 旁白 / 提示 ================= */
+let narrQ=[], narrBusy=false;
+function say(text,dur){
+  while(narrQ.length>=2) narrQ.shift();
+  narrQ.push({text,dur:dur||Math.max(2600,text.length*150)});
+  if(!narrBusy) pumpNarr();
+}
+function pumpNarr(){
+  if(!narrQ.length){ narrBusy=false; return; }
+  narrBusy=true;
+  const n=narrQ.shift(), el=$('narr');
+  el.textContent=n.text; el.classList.add('on');
+  setTimeout(()=>{ el.classList.remove('on'); setTimeout(pumpNarr,700); }, n.dur);
+}
+function hintFor(){
+  if(S.ended) return '';
+  if(S.flags.allDone) return '旧手机里还有一件事要处理：<b>它自己的去向</b>';
+  const e=ERAS[S.era];
+  const t=e.tasks.find(x=>!S.flags[x.id]);
+  if(t) return '「'+e.name+'」：'+t.label;
+  const d=e.decide.find(x=>!S.dec[x.id]);
+  if(d) return '「'+e.name+'」还有一件事要决定';
+  return '回到<b>迁移</b>，把「'+e.name+'」这一段迁过去';
+}
+function showHint(){ const h=$('hint'); h.innerHTML=hintFor(); h.classList.add('on'); }
+function done(id,msg){ if(S.flags[id]) return; S.flags[id]=true; if(msg) say(msg,3600); showHint(); }
+
+/* ================= 声音 ================= */
+let AC=null, master=null, muted=false;
+function initAudio(){
+  if(AC||SOLO) return;
+  const C=window.AudioContext||window.webkitAudioContext; if(!C) return;
+  AC=new C(); master=AC.createGain(); master.gain.value=0.7; master.connect(AC.destination);
+  const len=AC.sampleRate*4, buf=AC.createBuffer(1,len,AC.sampleRate), d=buf.getChannelData(0);
+  for(let i=0;i<len;i++) d[i]=(Math.random()*2-1);
+  const src=AC.createBufferSource(); src.buffer=buf; src.loop=true;
+  const bp=AC.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=1800; bp.Q.value=0.6;
+  const g=AC.createGain(); g.gain.value=0.035;
+  src.connect(bp); bp.connect(g); g.connect(master); src.start();
+}
+function tone(f,dur,type,vol,delay){
+  if(!AC) return;
+  const t=AC.currentTime+(delay||0), o=AC.createOscillator(), g=AC.createGain();
+  o.type=type||'sine'; o.frequency.value=f;
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol||0.12,t+0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t+dur+0.05);
+}
+const sfxClick=()=>tone(420,.05,'triangle',.05);
+const sfxMsg=()=>{tone(880,.09,'sine',.10);tone(1320,.14,'sine',.09,.08);};
+const sfxDone=()=>{tone(523,.18,'sine',.10);tone(659,.18,'sine',.10,.14);tone(784,.32,'sine',.10,.28);};
+const sfxVoice=()=>tone(300,.5,'triangle',.05);
+
+/* ================= 灯光 / 时间 ================= */
+function light(o){ const r=document.documentElement.style; for(const k in o) r.setProperty('--'+k,o[k]); }
+function setClock(m){ if(m>S.clock) S.clock=m; paintClock(); }
+function paintClock(){ const t=fmtClock(S.clock); $('stTime').textContent=t; const hc=$('homeClock'); if(hc) hc.textContent=t; }
+function paintTL(){
+  document.querySelectorAll('#tl .seg').forEach(el=>{
+    const i=+el.dataset.e;
+    el.classList.toggle('done',S.migrated[i]);
+    el.classList.toggle('cur',i===S.era&&!S.flags.allDone);
+  });
+}
+function paintNew(){
+  const L=$('newList'); let html='', n=0;
+  ERAS.forEach((e,i)=>{
+    const ok=S.migrated[i]; if(ok) n++;
+    html+=`<div class="it ${ok?'ok':(i===S.era?'on':'')}"><div class="dot"></div>
+      <div class="nm">${e.name}<div class="ct">${e.app}</div></div><div class="ct">${ok?'已迁移':'待处理'}</div></div>`;
+  });
+  L.innerHTML=html; $('newBar').firstElementChild.style.width=(n/5*100)+'%';
+  $('newFoot').textContent=n+' / 5 段';
+}
+
+/* ================= 手机：路由 ================= */
+const view=$('view'), screen=$('screen');
+function go(v,arg){
+  if(S.view!==v) S.stack.push({v:S.view,arg:S.arg});
+  S.view=v; S.arg=arg;
+  if(v==='wxChat') S.wxLoaded=0;
+  if(v==='smsMom') S.smsLoaded=0;
+  render('push');
+}
+function back(){
+  const p=S.stack.pop();
+  S.view=p?p.v:'home'; S.arg=p?p.arg:undefined;
+  render('pop');
+}
+function render(dir){
+  const fn=SCREENS[S.view]; if(!fn) return;
+  view.innerHTML=fn(S.arg);
+  view.className = dir==='pop'?'anim-pop':(dir==='push'?'anim-push':'');
+  if(S.view==='home' && S.stack.length===0) view.className='anim-app';
+  screen.classList.toggle('dark', S.view==='photo'||S.view==='viewer');
+  screen.classList.toggle('wall', S.view==='home');
+  after(); paintClock();
+}
+function after(){
+  const v=S.view;
+  if(v==='qq'){ const s=$('bdScroll'); if(s) s.scrollTop = S.flags.e1t1 ? s.scrollHeight : 0; }
+  if(v==='smsMom') rebuildSms();
+  if(v==='wxChat') rebuildWx();
+  if(v==='albumYear'){ fillAlbum(S.arg); const s=$('albScroll'); if(s) s.scrollTop=S.albumScroll[S.arg]||0; }
+  if(v==='memoItem'&&S.arg==='m1') done('e3t4','这条从来没有发出去。');
+  if(v==='smsBank') done('e5t2','第一笔工资 8,650 元。');
+  if(v==='smsStat') done('e3t2','365 条，你回了 2 条。');
+  if(v==='wxStat') done('e5t4','312 条。你一条也没有回。');
+}
+
+/* ================= 屏幕 ================= */
+const SCREENS={
+  home(){
+    const left=5-S.migrated.filter(Boolean).length;
+    const apps=[
+      ['sms','短信','chat-3-fill','linear-gradient(140deg,#5EE38B,#34C759)',0],
+      ['memo','备忘录','sticky-note-fill','linear-gradient(140deg,#FFE27A,#F5B301)',0],
+      ['mail','邮件','mail-fill','linear-gradient(140deg,#6FB6FF,#0A84FF)',MAILS.filter(m=>m.unread).length],
+      ['album','相册','image-fill','linear-gradient(140deg,#FFD15C,#FF9F0A)',0]
+    ];
+    const dock=[
+      ['mig','迁移','arrow-left-right-line','linear-gradient(140deg,#5B8CFF,#3B5BDB)',left],
+      ['wx','微信','wechat-fill','linear-gradient(140deg,#2BD67B,#07C160)',0],
+      ['qq','QQ','chat-smile-3-fill','linear-gradient(140deg,#3FC8FF,#12B7F5)',0],
+      ['album','相册','image-fill','linear-gradient(140deg,#FFD15C,#FF9F0A)',0]
+    ];
+    const appBtn=a=>`<button class="app" data-act="open" data-v="${a[0]}">
+      <div class="ico" style="background:${a[3]}">${ic(a[2])}${a[4]>0?`<i class="bdg">${a[4]}</i>`:''}</div><span>${a[1]}</span></button>`;
+    return `<div id="homeWrap">
+      <div id="homeClock">${fmtClock(S.clock)}</div>
+      <div id="homeDate">12月10日 周四</div>
+      <div id="homeWx">${ic('rainy-line')}杭州 · 小雨 6° · 空气湿冷</div>
+      <div id="apps">${apps.map(appBtn).join('')}</div>
+      <div class="widget" data-act="photo" data-y="high" data-i="95">
+        <div class="wimg">${thumbSVG(albumItem('high',95))}</div>
+        <div style="flex:1;min-width:0">
+          <b>${ic('sparkling-2-fill')}那年今日</b>
+          <span>2019年6月9日 · 一中</span>
+          <em>高三毕业照。高考结束那天。</em>
+        </div>
+      </div>
+      <div id="homeNote">旧手机 · 用了六年<br>屏幕右上角碎了 · 电池 78%</div>
+      <div id="dock">${dock.map(appBtn).join('')}</div>
+    </div>`;
+  },
+
+  /* ---------- 迁移 ---------- */
+  mig(){
+    const n=S.migrated.filter(Boolean).length;
+    const R=24, C=2*Math.PI*R, off=C*(1-n/5);
+    let html='';
+    ERAS.forEach((e,i)=>{
+      const ok=S.migrated[i], locked=i>S.era;
+      const done=e.tasks.filter(t=>S.flags[t.id]).length;
+      html+=`<div class="era ${ok?'done':''}" ${locked?'':`data-act="era" data-i="${i}"`} style="${locked?'opacity:.45':''}">
+        <div class="n">${e.name}</div>
+        <div class="t"><b>${e.name} · ${e.span}</b><span>${e.app}</span>
+          <div class="bar2"><i style="width:${ok?100:Math.round(done/e.tasks.length*100)}%"></i></div></div>
+        <div class="st">${ok?ic('checkbox-circle-fill'):(locked?'待处理':'进行中')}</div></div>`;
+    });
+    const fate=S.flags.allDone?`<div class="card"><h5>最后一件</h5>
+      <div class="q">五段都迁完了。旧手机里的数据已经备份到新手机。</div>
+      <button class="btn" data-act="goFate">${ic('smartphone-line')}处理旧手机</button></div>`:'';
+    return `<div class="mig">
+      <div class="hero"><h3>数据迁移</h3><p>旧手机 → 新手机<br>小学、初中、高中、大学、工作。</p>
+        <svg class="ring" viewBox="0 0 58 58"><circle cx="29" cy="29" r="${R}" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="5"/>
+        <circle cx="29" cy="29" r="${R}" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"
+          stroke-dasharray="${C}" stroke-dashoffset="${off}" transform="rotate(-90 29 29)"/>
+        <text x="29" y="34" text-anchor="middle">${n}/5</text></svg></div>
+      <div class="scroll">${html}${fate}</div></div>`;
+  },
+  era(i){
+    const e=ERAS[i];
+    let t='';
+    e.tasks.forEach(x=>{
+      const ok=S.flags[x.id];
+      t+=`<div class="task ${ok?'ok':''}"><div class="ck"></div><div class="tx">${x.label}</div>
+        ${ok?'':`<button class="go" data-act="jump" data-t="${x.id}">去处理</button>`}</div>`;
+    });
+    let d='';
+    e.decide.forEach(x=>{
+      d+=`<div class="q">${x.q}</div>`;
+      x.opts.forEach(o=>{ d+=`<div class="opt ${S.dec[x.id]===o[1]?'on':''}" data-act="dec" data-id="${x.id}" data-v="${o[1]}"><i></i>${o[0]}</div>`; });
+    });
+    const allT=e.tasks.every(x=>S.flags[x.id]), allD=e.decide.every(x=>S.dec[x.id]);
+    return `<div class="mig">
+      <div class="hero"><h3>${e.name} · ${e.span}</h3><p>${e.app}</p>
+        <div style="margin-top:12px"><button class="pill" data-act="back" style="background:rgba(255,255,255,.2);color:#fff">${ic('arrow-left-s-line')}返回</button></div></div>
+      <div class="scroll">
+        <div class="card"><h5>这一段要看的</h5>${t}
+          ${allT?'':'<div class="note">看完这几样，才能决定这一段要不要带到新手机。</div>'}</div>
+        <div class="card"><h5>这一段要决定的</h5>${d}
+          <button class="btn" data-act="migrate" data-i="${i}" ${(allT&&allD)?'':'disabled'}>
+            ${ic('arrow-left-right-line')}${S.migrated[i]?'已迁移':'把「'+e.name+'」迁到新手机'}</button>
+        </div>
+      </div></div>`;
+  },
+  fate(){
+    const opts=[['留着，放进抽屉','keep','archive-line'],['寄给妈妈','mom','send-plane-fill'],['以旧换新，回收','sell','refresh-line']];
+    return `<div class="mig">
+      <div class="hero"><h3>旧手机</h3><p>恢复出厂设置之后，里面的东西就找不回来了。</p>
+        <div style="margin-top:12px"><button class="pill" data-act="back" style="background:rgba(255,255,255,.2);color:#fff">${ic('arrow-left-s-line')}返回</button></div></div>
+      <div class="scroll"><div class="card"><h5>这台用了六年的手机</h5>
+        <div class="q">它陪了你从大一到现在。屏幕右上角是碎的，电池 78%。</div>
+        ${opts.map(o=>`<div class="opt ${S.fate===o[1]?'on':''}" data-act="fate" data-v="${o[1]}"><i></i>${ic(o[2])}${o[0]}</div>`).join('')}
+        <button class="btn" data-act="finish" ${S.fate?'':'disabled'}>${ic('check-line')}就这样</button>
+        <div class="note">妈妈在邮件里说过，她想要这台旧手机。</div>
+      </div></div></div>`;
+  },
+
+  /* ---------- QQ 空间 ---------- */
+  qq(){
+    const tab=S.qqTab||'board';
+    const tabs=[['board','留言板'],['shuo','说说'],['log','日志'],['friend','好友']];
+    let body='';
+    if(tab==='board') body=SCREENS.qqBoard();
+    else if(tab==='shuo') body=SCREENS.qqShuo();
+    else if(tab==='log') body=SCREENS.qqLog();
+    else body=SCREENS.qqFriend();
+    return `<div class="nav"><button class="nb" data-act="back">${ic('arrow-left-s-line')}</button><h2>QQ 空间</h2><span class="sp"></span><span class="sub">2008 年注册</span></div>
+      <div style="flex:1;min-height:0;display:flex;flex-direction:column;background:var(--bg)">
+        <div class="qqhero">
+          <div class="me"><div class="ava">满</div>
+            <div style="flex:1;min-width:0">
+              <div class="nm">林小满<span class="lv">${ic('sun-fill')}</span></div>
+              <div class="sg">峩站在45度角仰望天空，只是不想让眼泪流下来。</div>
+            </div></div>
+          <div class="qqtabs">${tabs.map(t=>`<button class="${tab===t[0]?'on':''}" data-act="qqTab" data-t="${t[0]}">${t[1]}</button>`).join('')}</div>
+        </div>
+        <div class="visitors"><span>最近访客</span>
+          ${VISITORS.map(v=>`<div class="v" data-act="prof" data-n="${v.n}" style="cursor:pointer"><b style="background:${avaBg(v.n)};color:#fff">${v.n.slice(0,1)}</b><em>${v.t.split(' ')[0]}</em></div>`).join('')}
+</div>
+        ${body}
+      </div>`;
+  },
+  qqBoard(){
+    let h='<div class="bd scroll" id="bdScroll">';
+    h+='<div style="text-align:center;font-size:11px;color:var(--t3);padding:6px 0 10px">共 38 条留言 · 最新的在最上面</div>';
+    BOARD.forEach(m=>{
+      h+=`<div class="card2 ${m.key?'key':''}" ${m.t.indexOf('2008')===0?'data-act="msg" data-k="e1t1"':''}>
+        <div class="who"><div class="av" data-act="prof" data-n="${m.who}" style="background:${avaBg(m.who)};color:#fff">${m.who.slice(0,1)}</div>
+        <b>${m.who}</b><em>${m.t}</em></div>
+        <div class="txt">${esc(m.txt)}</div>
+        ${m.rep?`<div class="rep">${esc(m.rep)}</div>`:''}
+        <div class="foot"><span>${ic('thumb-up-line')}赞</span><span>${ic('chat-1-line')}回复</span></div>
+      </div>`;
+    });
+    h+='<div style="text-align:center;font-size:11px;color:var(--t3);padding:8px 0 18px">已到最底 · 2008 年 9 月 1 日</div></div>';
+    return h;
+  },
+  qqShuo(){
+    let h='<div class="bd scroll">';
+    SHUOSHUO.forEach(s=>{
+      h+=`<div class="card2"><div class="who"><div class="av" style="background:${avaBg('林小满')};color:#fff">满</div><b>林小满</b><em>${s.t}</em></div>
+        <div class="txt">${esc(s.txt)}</div>
+        <div class="foot">${s.like.length?`<span class="lk">${ic('thumb-up-fill')}${s.like.join('、')}</span>`:`<span>${ic('thumb-up-line')}赞</span>`}
+        <span>${ic('chat-1-line')}${s.cmt}</span></div>
+        ${s.rep?`<div class="rep">${esc(s.rep)}</div>`:''}</div>`;
+    });
+    h+='</div>';
+    return h;
+  },
+  qqLog(){
+    let h='<div class="bd scroll">';
+    LOGS.forEach((l,i)=>{
+      const read=S.flags['log'+i];
+      h+=`<div class="card2" data-act="log" data-i="${i}" style="cursor:pointer">
+        <h4 class="logt">${l.title}</h4>
+        <div class="logm"><span>${l.t}</span><span>阅读 ${read?l.read:1}</span><span>评论 0</span></div>
+        <div class="txt">${esc(l.txt)}</div>
+        <div class="foot"><span class="${read?'lk':''}" data-act="like" data-i="${i}">${read?ic('thumb-up-fill')+'<b>赞 1</b> · '+l.like:ic('thumb-up-line')+'赞 0'}</span></div>
+      </div>`;
+    });
+    h+='</div>';
+    return h;
+  },
+  qqFriend(){
+    const fs=[['陈晨','晨',1],['王梓涵','涵',1],['李佳','佳',0],['班长','班',0],['妈妈','妈',0]];
+    let h='<div class="bd scroll">';
+    fs.forEach(f=>{
+      h+=`<div class="card2" data-act="prof" data-n="${f[0]}" style="cursor:pointer">
+        <div class="who" style="margin:0"><div class="av" style="background:${avaBg(f[0])};color:#fff">${f[1]}</div><b>${f[0]}</b>
+        <span class="lv" style="margin-left:6px;display:flex;gap:2px;color:#F5B301">${f[2]?ic('sun-fill'):ic('star-fill')}</span>
+        <em>${f[0]==='陈晨'?'昨天 21:14 上线':''}</em></div></div>`;
+    });
+    h+='</div>';
+    return h;
+  },
+  prof(name){
+    const chen=name==='陈晨', mom=name==='妈妈';
+    return `<div class="nav"><button class="nb" data-act="back">${ic('arrow-left-s-line')}</button><h2>${name}</h2><span class="sp"></span></div>
+      <div class="prof"><div class="big">${name.slice(0,1)}</div><h3>${name}</h3>
+        <div class="sg2">${chen?'峩站在45度角仰望天空。':(mom?'（妈妈不会用 QQ）':'')}</div>
+        <div style="margin-top:14px;text-align:left">
+          <div class="kv"><span>分组</span><span>${mom?'家人':'小学同学'}</span></div>
+          <div class="kv"><span>认识</span><span>${chen?'2008 年 9 月 1 日':'—'}</span></div>
+          <div class="kv"><span>等级</span><span>${mom?'1 级':(chen?'16 级':'—')}</span></div>
+          <div class="kv"><span>最后上线</span><span class="${chen?'hl':''}">${chen?'昨天 21:14':'—'}</span></div>
+          <div class="kv"><span>你们的最后一条留言</span><span>${chen?'2013-06-21':(mom?'2013-05-12':'—')}</span></div>
+          ${chen?'<div class="kv"><span>她昨天来看过你的空间</span><span class="hl">21:14</span></div>':''}
+        </div>
+        ${chen?`<div style="margin-top:18px;font-size:12.5px;color:var(--t2);line-height:1.9">
+          十三年了，她还在这个号上。<br>你们再也没有说过话。</div>`:''}
+        ${mom?`<div style="margin-top:18px;font-size:12.5px;color:var(--t2);line-height:1.9">
+          她只会用留言板。<br>她给你留过 5 条，你一条也没回。</div>`:''}
+      </div>`;
+  },
+
+  /* ---------- 相册 ---------- */
+  album(){
+    return `<div class="nav"><button class="nb" data-act="back">${ic('arrow-left-s-line')}</button><h2>相册</h2><span class="sp"></span><span class="sub">1,653 张</span></div>
+      <div class="seg"><button class="on">照片</button><button>回忆</button><button>相簿</button></div>
+      <div class="scroll" style="padding-top:6px">
+        ${Object.keys(ALBUM).map(k=>{ const a=ALBUM[k], cv=albumItem(k,a.n-1);
+          return `<div class="ycard" data-act="albumYear" data-y="${k}">
+            <div class="cv">${thumbSVG(cv)}</div>
+            <div style="flex:1"><b>${a.name}</b><span>${a.span} · ${a.loc}</span></div>
+            <span>${a.n} 张</span></div>`; }).join('')}
+      </div>`;
+  },
+  albumYear(y){
+    const a=ALBUM[y];
+    return `<div class="nav"><button class="nb" data-act="back">${ic('arrow-left-s-line')}</button><h2>${a.name}</h2><span class="sp"></span><button class="pill" data-act="photo" data-y="${y}" data-i="${a.n-1}">最后一张</button></div>
+      <div class="scroll" id="albScroll"><div class="grid" id="grid"></div>
+      <div class="albEnd" id="albEnd" style="display:none">已是这一段最后一张</div></div>`;
+  },
+  photo(){
+    const y=S.photoY, n=ALBUM[y].n, it=albumItem(y,S.photoIdx);
+    return `<div class="nav" style="background:rgba(0,0,0,.6);border-color:rgba(255,255,255,.1)">
+        <button class="nb" data-act="back" style="color:#fff">${ic('arrow-left-s-line')}</button>
+        <h2 style="color:#fff;font-size:15px">${ALBUM[y].name}</h2><span class="sp"></span>
+        <span class="sub" style="color:rgba(255,255,255,.6)">${S.photoIdx+1} / ${n}</span></div>
+      <div class="viewer">
+        <button class="arrow l" data-act="photoNav" data-d="-1">${ic('arrow-left-s-line')}</button>
+        <div class="pic">${thumbSVG(it)}</div>
+        <button class="arrow r" data-act="photoNav" data-d="1">${ic('arrow-right-s-line')}</button>
+        <div class="cap"><b>${it.date} · ${it.loc}</b>${esc(it.cap)}</div>
+      </div>`;
+  },
+
+  /* ---------- 微信 ---------- */
+  wx(){
+    const rows=WX_LIST.filter(c=>chatRange(c.id)).map(c=>{
+      const total=chatTotal(c.id), last=chatMsg(c.id,total-1);
+      const preview = last.tf ? '[转账]' : (last.img ? '[图片]' : (last.voice?'[语音] '+last.txt : last.txt));
+      return `<div class="it" data-act="wxChat" data-c="${c.id}">
+        <div class="av" style="background:${avaBg(c.nm)}">${c.av}</div>
+        <div class="tx"><div class="nm"><span>${c.nm}</span><em>${last.t.split(' ')[1]||last.t}</em></div>
+        <div class="ms">${esc(preview||'')}</div></div></div>`;
+    }).join('');
+    return `<div class="nav"><button class="nb" data-act="back">${ic('arrow-left-s-line')}</button><h2>微信</h2><span class="sp"></span>
+        <span class="sub">${S.era>=4?'2023 — 2026':'2019 — 2023'}</span></div>
+      <div class="scroll"><div class="wxl">${rows}</div></div>`;
+  },
+  wxChat(id){
+    const c=WX_LIST.find(x=>x.id===id);
+    return `<div class="nav"><button class="nb" data-act="back">${ic('arrow-left-s-line')}</button>
+        <h2>${c.nm}</h2><span class="sp"></span>
+        <button class="pill" data-act="wxOlder">往前</button><button class="pill" data-act="wxStat">${ic('bar-chart-2-line')||''}统计</button></div>
+      <div class="scroll" id="wxScroll"><div class="chat" id="wxBox"></div></div>
+      <div class="inbar">${ic('mic-line')}<div class="fake"></div>${ic('emotion-line')}${ic('add-line')}</div>`;
+  },
+  wxStat(){
+    return `<div class="nav"><button class="nb" data-act="back">${ic('arrow-left-s-line')}</button><h2>聊天统计</h2><span class="sp"></span></div>
+      <div class="scroll"><div class="statcard">
+        <h5>妈妈 · 2024 年 1 月 1 日至今</h5>
+        <div class="big">312 条</div>
+        <div class="row"><span>她发的「吃饭了吗。」</span><b>312</b></div>
+        <div class="row"><span>你回复的</span><b>0</b></div>
+        <div class="row"><span>已读未回</span><b>312</b></div>
+        <div class="row"><span>她提过想要你的旧手机</span><b>1 次</b></div>
+        <div class="tail">她每天晚上七点发一条。<br>你每天晚上都看到了。<br>一条也没有回。</div>
+      </div></div>`;
+  },
+
+  /* ---------- 短信 ---------- */
+  sms(){
+    const row=(av,nm,prev,t,act)=>`<div class="it" data-act="${act}"><div class="av" style="background:${avaBg(nm)};color:#fff">${av}</div>
+      <div class="tx"><b>${nm}<em>${t}</em></b><span>${esc(prev)}</span></div></div>`;
+    return `<div class="nav"><button class="nb" data-act="back">${ic('arrow-left-s-line')}</button><h2>信息</h2><span class="sp"></span></div>
+      <div class="scroll"><div class="smsl">
+        ${row('妈','妈妈','回来吃饭吗','19:12','smsMom')}
+        ${row('行','XX银行','您尾号 4471 的储蓄卡 8 月 15 日入账工资…','2023/8/15','smsBank')}
+        ${row('商','XX商城','您申请的手机以旧换新已通过评估','12/8','smsBank')}
+      </div></div>`;
+  },
+  smsMom(){
+    return `<div class="nav"><button class="nb" data-act="back">${ic('arrow-left-s-line')}</button><h2>妈妈</h2><span class="sp"></span>
+        <button class="pill" data-act="smsOlder">往前</button><button class="pill" data-act="smsStat">${ic('bar-chart-2-line')||''}统计</button></div>
+      <div class="scroll" id="smsScroll"><div class="smswrap" id="smsBox"></div></div>
+      <div class="inbar">${ic('add-line')}<div class="fake"></div>${ic('mic-line')}</div>`;
+  },
+  smsStat(){
+    return `<div class="nav"><button class="nb" data-act="back">${ic('arrow-left-s-line')}</button><h2>短信统计</h2><span class="sp"></span></div>
+      <div class="scroll"><div class="statcard">
+        <h5>妈妈 · 2016 年 9 月 1 日 — 2019 年 6 月 6 日</h5>
+        <div class="big">365 条</div>
+        <div class="row"><span>她发的</span><b>365</b></div>
+        <div class="row"><span>你回的</span><b>2</b></div>
+        <div class="row"><span>没回的</span><b>363</b></div>
+        <div class="tail">你回的两条：<br>2018 年 1 月 1 日「新年快乐。」<br>2019 年 6 月 6 日「回。」——高考前夜。</div>
+      </div></div>`;
+  },
+  smsBank(){
+    return `<div class="nav"><button class="nb" data-act="back">${ic('arrow-left-s-line')}</button><h2>XX银行</h2><span class="sp"></span></div>
+      <div class="scroll"><div class="smswrap">
+        ${SMS_BANK.map((m,i)=>`<div class="smsbubble" ${i===0?'data-act="msg" data-k="e5t2"':''}>${esc(m.txt)}<div class="tr">${m.t}</div></div>`).join('')}
+      </div></div>`;
+  },
+
+  /* ---------- 备忘录 ---------- */
+  memo(){
+    return `<div class="nav"><button class="nb" data-act="back">${ic('arrow-left-s-line')}</button><h2>备忘录</h2><span class="sp"></span>
+        <span class="sub">4 条</span></div>
+      <div class="scroll"><div class="memolist">
+        ${MEMOS.map(m=>`<div class="it" data-act="memoItem" data-id="${m.id}">
+          <b>${m.pin?ic('pushpin-2-fill','')+' ':''}${m.title}</b>
+          <span>${m.t}</span><p>${esc(m.body.replace(/\n/g,' ').slice(0,26))}</p></div>`).join('')}
+      </div></div>`;
+  },
+  memoItem(id){
+    const m=MEMOS.find(x=>x.id===id);
+    return `<div class="nav"><button class="nb" data-act="back">${ic('arrow-left-s-line')}</button><h2>备忘录</h2><span class="sp"></span>
+        <button class="nb">${ic('more-fill')}</button></div>
+      <div class="scroll"><div class="memo">
+        ${m.pin?`<span class="tag">${ic('pushpin-2-fill')}已置顶</span>`:''}
+        <h3>${m.title}</h3><div class="body">${esc(m.body)}</div>
+        ${m.hint?`<div class="hint">${m.hint}</div>`:''}</div></div>`;
+  },
+
+  /* ---------- 邮件 ---------- */
+  mail(){
+    return `<div class="nav"><button class="nb" data-act="back">${ic('arrow-left-s-line')}</button><h2>收件箱</h2><span class="sp"></span>
+        <span class="sub">${MAILS.filter(m=>m.unread).length} 封未读</span></div>
+      <div class="scroll"><div class="maill">
+        ${MAILS.map(m=>`<div class="it" data-act="mailItem" data-id="${m.id}">
+          <div class="dot ${m.unread?'':'read'}"></div>
+          <div class="tx"><div class="tp"><span>${m.from}</span><span>${m.t.split(' ')[0]}</span></div>
+          <b>${m.sub}</b><p>${esc(m.body.replace(/\n/g,' ').slice(0,28))}</p></div></div>`).join('')}
+      </div></div>`;
+  },
+  mailItem(id){
+    const m=MAILS.find(x=>x.id===id);
+    return `<div class="nav"><button class="nb" data-act="back">${ic('arrow-left-s-line')}</button><h2>邮件</h2><span class="sp"></span></div>
+      <div class="scroll"><div class="mailbody">
+        <h3>${m.sub}</h3>
+        <div class="meta">${m.from}<br>${m.t}</div>
+        <div class="txt">${esc(m.body)}</div></div></div>`;
+  },
+  chenReply(){
+    return `<div class="nav"><button class="nb" data-act="back">${ic('arrow-left-s-line')}</button><h2>陈晨</h2><span class="sp"></span></div>
+      <div class="scroll"><div class="chat"><div class="m me"><div class="b">好久不见。<div class="tr">23:09</div></div></div>
+      <div class="m"><div class="a" style="background:${avaBg('陈晨')}">陈</div><div class="b">是你啊。十几年了。<div class="tr">23:12</div></div></div>
+      <div class="m"><div class="a" style="background:${avaBg('陈晨')}">陈</div><div class="b">昨天看到你空间里那些旧日志，突然想起小学门口了。<div class="tr">23:12</div></div></div></div>
+      <div class="inbar">${ic('emotion-line')}<div class="fake"></div>${ic('add-line')}</div>`;
+  },
+  momReply(){
+    const a=S.dec.d7==='a';
+    return `<div class="nav"><button class="nb" data-act="back">${ic('arrow-left-s-line')}</button><h2>妈妈</h2><span class="sp"></span></div>
+      <div class="scroll"><div class="chat"><div class="m me"><div class="b">${a?'吃了。妈，你呢。':'妈，我很好。'}<div class="tr">23:18</div></div></div>
+      <div class="m"><div class="a" style="background:${avaBg('妈妈')}">妈</div><div class="b">${a?'吃了吃了。':'好，那就好。'}<div class="tr">23:20</div></div></div>
+      <div class="m"><div class="a" style="background:${avaBg('妈妈')}">妈</div><div class="b">妈不打扰你。<div class="tr">23:20</div></div></div></div>
+      <div class="inbar">${ic('mic-line')}<div class="fake"></div>${ic('emotion-line')}${ic('add-line')}</div>`;
+  }
+};
+
+/* ---- 聊天渲染 ---- */
+function chatRange(id){
+  const uni=S.era<4;
+  if(id==='mom') return uni?[0,WX_MOM_WORK_START]:[WX_MOM_WORK_START,WX_MOM.length];
+  if(id==='302') return uni?[0,WX_302.length]:null;
+  if(id==='ex') return uni?[0,WX_EX.length]:null;
+  return null;
+}
+function chatTotal(id){ const r=chatRange(id); return r?r[1]-r[0]:0; }
+function chatMsg(id,i){ const r=chatRange(id); return id==='mom'?WX_MOM[r[0]+i]:(id==='302'?WX_302[r[0]+i]:WX_EX[r[0]+i]); }
+function chatName(id,m){ return m.who||(id==='mom'?'妈妈':'小鹿'); }
+function chatAvBg(id,m){ return avaBg(chatName(id,m||{})); }
+function chatHead(id,left){
+  if(left>0) return '往上翻，还有 '+left+' 条';
+  return id==='mom'&&S.era>=4 ? '已到这一段最底 · 2023 年 8 月 15 日' : '已到最底';
+}
+function msgHTML(id,m){
+  const nm=chatName(id,m);
+  const av=m.me?'':`<div class="a" style="background:${chatAvBg(id,m)}">${nm.slice(0,1)}</div>`;
+  let inner, cls='';
+  if(m.voice){
+    const bars=[6,10,14,8,12,16,9,5,11,14,7,4].map(h=>`<i style="height:${h}px"></i>`).join('');
+    inner=`<div class="voice" data-act="voice" data-t="${esc(m.txt)}"><div class="bars">${bars}</div><span class="len">${m.len}″</span></div>`;
+  } else if(m.tf){
+    inner=`<div class="tfcard" data-act="tf" data-st="${m.st||''}">
+      <div class="top"><b>¥ ${m.tf}</b><span>${m.incoming?'转账给你':'转账给'+nm}</span></div>
+      <div class="bot">${ic('check-line')}${m.st||'已收款'}</div></div>`;
+    cls=' style="padding:0;background:none;box-shadow:none"';
+  } else if(m.img){
+    const it={type:m.img,i:7,cap:m.cap||''};
+    inner=`<div class="imgmsg" data-act="chatImg" data-t="${m.img}" data-c="${esc(m.cap||'')}">${thumbSVG(it)}</div>`;
+    cls=' style="padding:0;background:none;box-shadow:none"';
+  } else inner=esc(m.txt);
+  const keyAttr=m.key?` data-act="msg" data-k="${m.key}"`:'';
+  const keyCls=m.key?' key':'';
+  return `<div class="m ${m.me?'me':''}">${av}<div class="b${keyCls}"${keyAttr}${cls}>${inner}${m.t?`<div class="tr">${m.t}</div>`:''}</div></div>`;
+}
+function rebuildWx(){
+  const box=$('wxBox'), sc=$('wxScroll'); if(!box) return;
+  const id=S.arg, total=chatTotal(id);
+  const loaded=Math.max(30,S.wxLoaded||0), from=Math.max(0,total-loaded);
+  let h=`<div class="histhead">${chatHead(id,from)}</div>`;
+  for(let i=from;i<total;i++) h+=msgHTML(id,chatMsg(id,i));
+  box.innerHTML=h; S.wxLoaded=total-from;
+  if(sc) sc.scrollTop=sc.scrollHeight;
+}
+function wxOlder(){
+  const box=$('wxBox'), sc=$('wxScroll'); if(!box) return;
+  const id=S.arg, total=chatTotal(id), loaded=S.wxLoaded;
+  if(loaded>=total) return;
+  const prevH=sc.scrollHeight, from=Math.max(0,total-loaded-40), to=total-loaded;
+  let h='';
+  for(let i=from;i<to;i++) h+=msgHTML(id,chatMsg(id,i));
+  box.insertAdjacentHTML('afterbegin',h);
+  S.wxLoaded+=(to-from);
+  sc.scrollTop=sc.scrollHeight-prevH;
+  const head=box.querySelector('.histhead'); if(head) head.textContent=chatHead(id,total-S.wxLoaded);
+}
+function rebuildSms(){
+  const box=$('smsBox'), sc=$('smsScroll'); if(!box) return;
+  const loaded=Math.max(30,S.smsLoaded||0), from=Math.max(0,SMS_MOM.length-loaded);
+  let h=`<div class="histhead">${from>0?'往上翻，还有 '+from+' 条':'已到最底 · 2016 年 9 月 1 日'}</div>`;
+  for(let i=from;i<SMS_MOM.length;i++){ const m=SMS_MOM[i]; h+=`<div class="smsbubble ${m.me?'me':''}" ${i===0?'data-act="msg" data-k="e3t1"':''}>${esc(m.txt)}<div class="tr">${m.t}</div></div>`; }
+  box.innerHTML=h; S.smsLoaded=SMS_MOM.length-from;
+  if(sc) sc.scrollTop=sc.scrollHeight;
+}
+function smsOlder(){
+  const box=$('smsBox'), sc=$('smsScroll'); if(!box) return;
+  if(S.smsLoaded>=SMS_MOM.length) return;
+  const prevH=sc.scrollHeight, from=Math.max(0,SMS_MOM.length-S.smsLoaded-40), to=SMS_MOM.length-S.smsLoaded;
+  let h='';
+  for(let i=from;i<to;i++){ const m=SMS_MOM[i]; h+=`<div class="smsbubble ${m.me?'me':''}" ${i===0?'data-act="msg" data-k="e3t1"':''}>${esc(m.txt)}<div class="tr">${m.t}</div></div>`; }
+  box.insertAdjacentHTML('afterbegin',h);
+  S.smsLoaded+=(to-from);
+  sc.scrollTop=sc.scrollHeight-prevH;
+  const head=box.querySelector('.histhead');
+  if(head){ const left=SMS_MOM.length-S.smsLoaded; head.textContent=left>0?'往上翻，还有 '+left+' 条':'已到最底 · 2016 年 9 月 1 日'; }
+  if(S.smsLoaded>=SMS_MOM.length) done('e3t1','2016 年 9 月 1 日。「满满，到学校了吗」。');
+}
+function fillAlbum(y){
+  const g=$('grid'); if(!g) return;
+  const n=ALBUM[y].n, cur=S.albumLoaded[y]||0, to=Math.min(n,cur===0?60:cur);
+  let h='';
+  for(let i=0;i<to;i++){ const it=albumItem(y,i); h+=`<div class="ph" data-act="photo" data-y="${y}" data-i="${i}">${thumbSVG(it)}<span class="loc">${it.loc.split(' · ').pop()}</span></div>`; }
+  g.innerHTML=h; S.albumLoaded[y]=to;
+  if(to>=n){ const e=$('albEnd'); if(e) e.style.display='block'; }
+}
+function albumMore(y){
+  const g=$('grid'); if(!g) return;
+  const n=ALBUM[y].n, cur=S.albumLoaded[y]||0;
+  if(cur>=n) return;
+  const to=Math.min(n,cur+60);
+  let h='';
+  for(let i=cur;i<to;i++){ const it=albumItem(y,i); h+=`<div class="ph" data-act="photo" data-y="${y}" data-i="${i}">${thumbSVG(it)}<span class="loc">${it.loc.split(' · ').pop()}</span></div>`; }
+  g.insertAdjacentHTML('beforeend',h);
+  S.albumLoaded[y]=to;
+  if(to>=n){
+    const e=$('albEnd'); if(e) e.style.display='block';
+    if(y==='high') done('e3t3','2019 年 6 月 9 日。高考结束那天。');
+    if(y==='uni') done('e4t4','2023 年 6 月 20 日。302 四个人站在最前面。');
+  }
+}
+
+/* ================= 交互 ================= */
+const JUMP={e1t1:'qqBoard',e1t2:'qqBoard',e1t3:'qqBoard',e2t1:'qqLog',e3t1:'smsMom',e3t2:'smsMom',
+  e3t3:'albumHigh',e3t4:'memo',e4t1:'wxMom',e4t2:'wx302',e4t3:'wxEx',e4t4:'albumUni',
+  e5t1:'mail',e5t2:'smsBank',e5t3:'wxMom',e5t4:'wxMom'};
+function jump(t){
+  sfxClick();
+  const j=JUMP[t];
+  if(j==='qqBoard'){ S.qqTab='board'; go('qq'); }
+  else if(j==='qqLog'){ S.qqTab='log'; go('qq'); }
+  else if(j==='albumHigh') go('albumYear','high');
+  else if(j==='albumUni') go('albumYear','uni');
+  else if(j==='smsMom') go('smsMom');
+  else if(j==='smsBank') go('smsBank');
+  else if(j==='wxMom') go('wxChat','mom');
+  else if(j==='wx302') go('wxChat','302');
+  else if(j==='wxEx') go('wxChat','ex');
+  else if(j==='memo') go('memo');
+  else if(j==='mail') go('mail');
+}
+function handle(act,d,el){
+  switch(act){
+    case 'open': sfxClick(); go(d.v); break;
+    case 'back': sfxClick(); back(); break;
+    case 'era': sfxClick(); go('era',+d.i); break;
+    case 'jump': jump(d.t); break;
+    case 'qqTab': sfxClick(); S.qqTab=d.t; render(); break;
+    case 'prof': {
+      sfxClick(); go('prof',d.n);
+      if(d.n==='陈晨') done('e1t2','十三年了，她还在这个号上。昨天她还来看过你的空间。');
+      if(d.n==='妈妈') done('e1t3','2013 年 5 月 12 日。妈妈说：QQ 妈妈不会用，你教妈妈。');
+      break;
+    }
+    case 'log': {
+      sfxClick();
+      const i=+d.i; S.flags['log'+i]=true;
+      const read=LOGS.filter((_,k)=>S.flags['log'+k]).length;
+      render();
+      if(read>=2&&!S.flags.e2say){ S.flags.e2say=true; say('每一篇日志下面，都是妈妈点的赞。',3800); }
+      if(read>=6) done('e2t1','六篇日志，六个赞。读者只有一个人。');
+      break;
+    }
+    case 'like': sfxClick(); break;
+    case 'albumYear': sfxClick(); go('albumYear',d.y); break;
+    case 'photo': {
+      sfxClick(); S.photoY=d.y; S.photoIdx=+d.i; go('photo');
+      if(d.y==='high'&&+d.i===70) say('这张是妈妈半夜进来拍的。她以为你睡着了。',3800);
+      if(d.y==='uni'&&+d.i===40) say('封校第二天。桌上的两份饭。',3400);
+      if(d.y==='work'&&+d.i===5) say('第一笔工资给妈转了 2,000。她退回来了。',3800);
+      if(d.y==='high'&&+d.i===ALBUM.high.n-1) done('e3t3','2019 年 6 月 9 日。高考结束那天。');
+      if(d.y==='uni'&&+d.i===ALBUM.uni.n-1) done('e4t4','2023 年 6 月 20 日。302 四个人站在最前面。');
+      break;
+    }
+    case 'photoNav': {
+      sfxClick();
+      const n=ALBUM[S.photoY].n;
+      S.photoIdx=Math.max(0,Math.min(n-1,S.photoIdx+ +d.d));
+      render();
+      break;
+    }
+    case 'wxChat': sfxClick(); go('wxChat',d.c); break;
+    case 'wxStat': sfxClick(); go('wxStat'); done('e5t4','312 条。你一条也没有回。'); break;
+    case 'msg': {
+      sfxClick();
+      if(d.k==='e1t1') done('e1t1','2008 年 9 月 1 日。这是妈妈给你申请的 QQ。');
+      else if(d.k==='e3t1') done('e3t1','2016 年 9 月 1 日。「满满，到学校了吗」。');
+      else if(d.k==='e5t2') done('e5t2','第一笔工资 8,650 元。你给妈转了 2,000，她退回来了。');
+      else if(d.k==='e4t2') done('e4t2','封校第二天。小鹿给你带了饭。');
+      else if(d.k==='e4t3') done('e4t3','2022 年 6 月 30 日。你回了一个字：好。');
+      else if(d.k==='e5t3') done('e5t3','2024 年 1 月 1 日，第一条「吃饭了吗。」。');
+      else if(d.k==='want') say('2025 年 10 月 8 日。妈说：妈想用。',3600);
+      break;
+    }
+    case 'voice': {
+      sfxVoice();
+      const v=el&&el.closest('.voice');
+      if(v) v.classList.add('playing');
+      const host=(el&&el.closest('.b'))||document.querySelector('#wxBox .m .b');
+      setTimeout(()=>{
+        if(v) v.classList.remove('playing');
+        if(host && !host.querySelector('.tr2')){
+          const box=document.createElement('div'); box.className='tr2'; box.textContent='「'+d.t+'」';
+          host.appendChild(box);
+        }
+      },2000);
+      done('e4t1','她的语音，你后来很少听完。');
+      break;
+    }
+    case 'tf': sfxClick(); say(d.st==='已退还'?'这笔钱她退回来了。':'转账记录。',2600); break;
+    case 'chatImg': sfxClick(); say(d.c||'一张照片。',2800); break;
+    case 'smsMom': sfxClick(); go('smsMom'); break;
+    case 'wxOlder': sfxClick(); wxOlder(); break;
+    case 'smsOlder': sfxClick(); smsOlder(); break;
+    case 'smsStat': sfxClick(); go('smsStat'); done('e3t2','365 条，你回了 2 条。'); break;
+    case 'smsBank': sfxClick(); go('smsBank'); break;
+    case 'memoItem': sfxClick(); go('memoItem',d.id); break;
+    case 'mailItem': {
+      sfxClick(); const m=MAILS.find(x=>x.id===d.id); if(m) m.unread=false;
+      go('mailItem',d.id);
+      if(d.id==='o1') done('e5t1','2023 年 7 月 3 日。你的第一份工作。');
+      if(d.id==='o3') say('妈妈不会发邮件。这是她让你表姐代发的。',3800);
+      break;
+    }
+    case 'dec': {
+      sfxClick(); S.dec[d.id]=d.v; render();
+      if(d.id==='d2'&&d.v==='send'){ S.chenSent=true; say('你发了「好久不见」。',2600); }
+      if(d.id==='d7'){
+        if(d.v==='a') say('「吃了。妈，你呢。」——发出去了。',3600);
+        else if(d.v==='b') say('「妈，我很好。」——发出去了。',3400);
+        else say('你没有回。',2600);
+      }
+      showHint();
+      break;
+    }
+    case 'migrate': {
+      const i=+d.i;
+      if(!ERAS[i].tasks.every(x=>S.flags[x.id])) return;
+      if(!ERAS[i].decide.every(x=>S.dec[x.id])) return;
+      sfxDone(); S.migrated[i]=true;
+      if(i<4) S.era=i+1; else S.flags.allDone=true;
+      S.stack=[]; S.view='mig'; render();
+      paintTL(); paintNew(); showHint();
+      say('「'+ERAS[i].name+'」这一段迁完了。',2800);
+      setClock(21*60+(i+1)*28);
+      if(i===0) setTimeout(()=>say('新手机上，第一段已经在了。',3000),3000);
+      if(S.flags.allDone) setTimeout(()=>{ say('五段都迁完了。旧手机里，只剩它自己。',4200); light({night:.55,lamp:.5}); },3200);
+      break;
+    }
+    case 'goFate': sfxClick(); go('fate'); break;
+    case 'fate': sfxClick(); S.fate=d.v; render(); break;
+    case 'finish': if(S.fate) showEnding(); break;
+    case 'hintBtn': showHint(); break;
+    case 'mute': muted=!muted; if(master) master.gain.value=muted?0:0.7; $('muteBtn').textContent='声音：'+(muted?'关':'开'); break;
+    case 'start': startGame(); break;
+    case 'restart': location.reload(); break;
+  }
+}
+
+/* ================= 结局 ================= */
+function showEnding(){
+  const d=S.dec, mom=d.d7, replied=mom==='a'||mom==='b', fate=S.fate;
+  const keepBoard=d.d1==='keep', keepLog=d.d3==='keep', keepDraft=d.d4==='keep',
+        keepSms=d.d5==='keep', keepEx=d.d6==='keep';
+  let title;
+  if(replied&&fate==='mom') title='结局 · 回信';
+  else if(replied&&fate==='keep') title='结局 · 吃饭了吗';
+  else if(replied&&fate==='sell') title='结局 · 以旧换新';
+  else if(!replied&&fate==='mom') title='结局 · 寄出去的手机';
+  else if(!replied&&fate==='keep') title='结局 · 已读';
+  else title='结局 · 格式化';
+  const ep=[];
+  ep.push(S.chenSent?'你给陈晨发了「好久不见」。23:12，她回了：「是你啊。十几年了。」'
+    :'陈晨昨天还来看过你的空间。你没有发消息。');
+  ep.push(keepLog?'初中的六篇日志跟着到了新手机。妈妈赞过的那六个，现在还在。'
+    :'初中的日志没有迁移。那六篇火星文和六个赞，留在了旧手机里。');
+  ep.push((keepSms?'高三那 365 条短信':'高三那 365 条短信没有迁移')+'，'+(keepDraft?'那条没发出去的话还在。':'那条没发出去的话被你删掉了。'));
+  ep.push(keepEx?'和陈屿的聊天记录还在。最后一条仍然是「好。」':'和陈屿的聊天记录删掉了。那句「好。」没有了。');
+  if(replied) ep.push(mom==='a'?'你回了「吃了。妈，你呢。」23:20，妈妈回：「吃了吃了。」隔了一会儿又发了一条：「妈不打扰你。」'
+    :'你回了「妈，我很好。」23:20，妈妈回：「好，那就好。」');
+  else ep.push('你没有回。23:40，妈妈又发了一条：「吃饭了吗。」');
+  if(fate==='mom') ep.push('三天后，快递到了老家。妈妈在微信里说：「满满，旧手机收到了。妈天天看。」');
+  else if(fate==='keep') ep.push('旧手机被你放进了抽屉。屏幕右上角那道裂痕还在。');
+  else ep.push('旧手机寄出去回收了。评估价 320 元。数据无法找回。');
+  const dec=[['小学留言板',keepBoard?'带到新手机':'没带'],['给陈晨发消息',S.chenSent?'发了':'没发'],
+    ['初中日志',keepLog?'带到新手机':'没带'],['没发出去的话',keepDraft?'留着':'删了'],
+    ['妈妈的 365 条短信',keepSms?'带到新手机':'没带'],['和陈屿的记录',keepEx?'留着':'删了'],
+    ['回妈妈的消息',replied?(mom==='a'?'吃了。妈，你呢。':'妈，我很好。'):'没回'],
+    ['旧手机',fate==='mom'?'寄给妈妈':(fate==='keep'?'留着':'回收')]];
+  $('endTitle').textContent=title;
+  $('endEp').innerHTML=ep.map(t=>`<p>${esc(t)}</p>`).join('');
+  $('endDec').innerHTML='<b>这一晚你做的决定</b><br>'+dec.map(x=>x[0]+'：'+x[1]).join('<br>');
+  $('endVeil').style.display='flex';
+  S.ended=true; light({night:.7,lamp:.35}); sfxDone();
+}
+
+function startGame(){
+  initAudio();
+  $('startVeil').style.display='none';
+  render(); paintTL(); paintNew();
+  say('新手机刚拆封。迁移软件问你：哪些东西要带到新手机里。',4600);
+  setTimeout(()=>{ say('从小学开始，一直迁到今天。',3600); showHint(); },5000);
+}
+
+/* ================= 事件 ================= */
+$('stSig').innerHTML=ICONS['signal-tower-fill']||'';
+$('stWifi').innerHTML=ICONS['wifi-line']||'';
+$('screen').addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');
+  if(el){ e.stopPropagation(); handle(el.dataset.act,el.dataset,el); }
+});
+$('screen').addEventListener('scroll',e=>{
+  const t=e.target;
+  if(t.id==='bdScroll'){ if(t.scrollTop+t.clientHeight>=t.scrollHeight-24) done('e1t1','2008 年 9 月 1 日。妈妈说：这是妈妈给你申请的 QQ。'); }
+  else if(t.id==='wxScroll'){ if(t.scrollTop<60) wxOlder(); }
+  else if(t.id==='smsScroll'){ if(t.scrollTop<60) smsOlder(); }
+  else if(t.id==='albScroll'){ S.albumScroll[S.arg]=t.scrollTop; if(t.scrollTop+t.clientHeight>t.scrollHeight-300) albumMore(S.arg); }
+},true);
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');
+  if(!el) return;
+  const path=(e.composedPath&&e.composedPath())||[];
+  if(path.some(n=>n&&n.id==='screen')) return;
+  handle(el.dataset.act,el.dataset,el);
+});
+document.addEventListener('keydown',e=>{
+  if(S.view!=='photo') return;
+  if(e.key==='ArrowLeft') handle('photoNav',{d:-1});
+  if(e.key==='ArrowRight') handle('photoNav',{d:1});
+});
+/* 相册左右滑动 */
+let tx0=null;
+$('screen').addEventListener('touchstart',e=>{ if(S.view==='photo') tx0=e.touches[0].clientX; },{passive:true});
+$('screen').addEventListener('touchend',e=>{
+  if(S.view!=='photo'||tx0===null) return;
+  const dx=e.changedTouches[0].clientX-tx0;
+  if(Math.abs(dx)>40) handle('photoNav',{d:dx<0?1:-1});
+  tx0=null;
+},{passive:true});
+
+function fit(){
+  const w=SOLO?410:1280, h=SOLO?864:720;
+  const s=Math.min(window.innerWidth/w, window.innerHeight/h);
+  $('stage').style.transform='scale('+s+')';
+}
+window.addEventListener('resize',fit); fit();
+paintClock();
+if(SOLO){ render(); }
+window.__CH10={S,render,go,showEnding,ERAS,SCREENS,handle,albumItem};
+})();
+</script>
+</body>
+</html>

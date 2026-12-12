@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>H03 章节详情 · 拾光集</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="shell-extra.css">
+</head>
+<body>
+<div class="stage">
+  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+
+  <!-- 章节封面 1.6:2.2 竖版；../art/cover_ch01.png 就位后自动替换占位 -->
+  <div class="detail-cover">
+    <div class="cover cover-ph">
+      <img src="../art/cover_ch01.jpg" data-fallback="../art/cover_ch01.png" alt="CH.01 回声客服">
+      <div class="ph"><span class="n">CH.01</span></div>
+    </div>
+  </div>
+
+  <div class="detail-info">
+    <div class="kicker ch01">CH.01 · 悬疑叙事 · 多结局</div>
+    <div class="t64" style="margin-top:26px;">回声客服</div>
+    <div class="accent-line ch01" style="margin-top:26px;"></div>
+    <div class="one">一间夜班值班室，一段不该由人打出来的对话。</div>
+    <div class="chips" style="margin-top:26px;">
+      <span class="chip">35–45 分钟</span>
+      <span class="chip">5 个结局</span>
+      <span class="chip">单一场景</span>
+      <span class="chip">需耳机</span>
+    </div>
+    <div class="progress-line">
+      <div class="lbl">当前进度 62%</div>
+      <div class="progress ch01 bar" style="width:620px;"><i style="width:62%"></i></div>
+    </div>
+    <div class="ending-line">已解锁结局 2 / 5</div>
+    <div class="btn-row" style="margin-top:46px;">
+      <span class="btn primary">继续</span>
+      <span class="btn">重新开始</span>
+      <span class="btn">结局图鉴</span>
+      <span class="btn">返回大厅</span>
+    </div>
+    <div class="gauge">
+      <svg width="180" height="180" viewBox="0 0 180 180">
+        <circle cx="90" cy="90" r="84" fill="none" stroke="#332D27" stroke-width="1"/>
+        <path d="M 90 6 A 84 84 0 1 1 29.7 143.9" fill="none" stroke="#45C4D6" stroke-width="2"/>
+        <line x1="90" y1="6" x2="90" y2="20" stroke="#4A423A" stroke-width="1"/>
+        <line x1="154.6" y1="48" x2="143.2" y2="55" stroke="#332D27" stroke-width="1"/>
+        <line x1="174" y1="90" x2="160" y2="90" stroke="#332D27" stroke-width="1"/>
+        <line x1="154.6" y1="132" x2="143.2" y2="125" stroke="#332D27" stroke-width="1"/>
+        <line x1="90" y1="174" x2="90" y2="160" stroke="#332D27" stroke-width="1"/>
+        <line x1="25.4" y1="132" x2="36.8" y2="125" stroke="#332D27" stroke-width="1"/>
+        <line x1="6" y1="90" x2="20" y2="90" stroke="#332D27" stroke-width="1"/>
+        <line x1="25.4" y1="48" x2="36.8" y2="55" stroke="#332D27" stroke-width="1"/>
+        <circle cx="90" cy="90" r="3" fill="#45C4D6"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="footbar">
+    <div class="rail">
+      <span class="item"><span class="idx">01</span>大厅</span>
+      <span class="item on"><span class="idx">02</span>章节库</span>
+      <span class="item"><span class="idx">03</span>收集</span>
+      <span class="item"><span class="idx">04</span>设置</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  // 章节封面：优先 art/cover_chNN.png，其次 art/cover_chNN.jpg，最后退回 .cover 占位
+  (function(){
+    var imgs = document.querySelectorAll('.cover img');
+    for (var i = 0; i < imgs.length; i++) {
+      imgs[i].onerror = function () {
+        var next = this.getAttribute('data-fallback');
+        if (next) { this.removeAttribute('data-fallback'); this.src = next; }
+        else { this.style.display = 'none'; }
+      };
+    }
+  })();
+</script>
+</body>
+</html>

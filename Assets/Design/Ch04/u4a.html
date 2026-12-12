@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>U4-1 绘图仪队列 · 任务列表与卡纸态 · 拾光集 CH.04</title>
+<link rel="stylesheet" href="base_u456.css">
+<style>html, body { width: 1920px; height: 1080px; }</style>
+</head>
+<body>
+<div class="wk">
+  <div class="wk-appbar">
+    <span class="brand"><svg width="38" height="38" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+  <path d="M5 11h17M5 19h17M5 27h12" stroke="#5B7C99" stroke-width="3" stroke-linecap="round"/>
+  <path d="M24 19h9m0 0-4.5-4.5M33 19l-4.5 4.5" stroke="#5B7C99" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg><span class="nm">绘图仪队列</span></span>
+    <div class="wk-tabs">
+      <span class="wk-tab">筑图 2024</span>
+      <span class="wk-tab">共享盘</span>
+      <span class="wk-tab on">绘图仪队列</span>
+    </div>
+    <div class="wk-right">
+      <span class="dev"><span class="lamp warn blink"></span><span style="color:var(--warn);font-weight:500;">⚠ 卡纸</span></span>
+      <span class="clock">00:37</span>
+    </div>
+  </div>
+
+  <div class="wk-body">
+    <div class="u4-wrap">
+      <div class="u4-main">
+
+        <section class="u4-list">
+          <div class="sec-title">最近任务</div>
+          <table class="q-table">
+            <thead>
+              <tr><th>任务名</th><th>提交人</th><th>张数</th><th>时间</th><th>状态</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="task">FINAL_v8_不要院子.pdf</td>
+                <td class="who">罗敏</td><td>6 张 A1</td><td class="time">22:52</td>
+                <td><span class="st done"><span class="dot"></span>已完成</span></td>
+              </tr>
+              <tr class="jam">
+                <td class="task">test_plot_A3.pdf</td>
+                <td class="who">林可</td><td>1 张 A3</td><td class="time">23:18</td>
+                <td><span class="st jam"><span class="dot"></span>⚠ 卡纸</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="u4-right">
+          <div>
+            <div class="sec-title">卡纸状态</div>
+            <div class="jam-panel">
+              <span class="lamp warn blink"></span>
+              <div>
+                <div class="jt">⚠ 卡纸</div>
+                <div class="jb">清除失败：纸张仍在滚轴内。请再次尝试。</div>
+                <div class="jm"><span>test_plot_A3.pdf</span><span class="sep">·</span><span>1 张 A3</span><span class="sep">·</span><span>23:18</span><span class="sep">·</span><span>林可</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rollbox">
+            <svg width="1000" height="455" viewBox="0 0 660 300" fill="none" aria-hidden="true">
+              <!-- 机身 -->
+              <rect x="40" y="18" width="580" height="56" rx="8" fill="#232830" stroke="#6B7280" stroke-width="3"/>
+              <path d="M170 74h300" stroke="#0E1014" stroke-width="9" stroke-linecap="round"/>
+              <!-- 两个滚轴 -->
+              <circle cx="150" cy="168" r="52" stroke="#6B7280" stroke-width="3"/>
+              <circle cx="150" cy="168" r="11" stroke="#3A414D" stroke-width="3"/>
+              <circle cx="400" cy="168" r="52" stroke="#6B7280" stroke-width="3"/>
+              <circle cx="400" cy="168" r="11" stroke="#3A414D" stroke-width="3"/>
+              <!-- 卡在两滚轴之间的纸：皱成一团 -->
+              <path d="M272 84c30-8 66 8 75 34 9 23-9 41-27 48-16 7-18 23-7 36 11 12 5 30-11 39-23 12-59 5-77-14-20-21-16-52 5-72 16-14 11-30-3-41-11-9-3-23 9-29 11-5 14-7 14-7z"
+                    fill="#F4F2EC" stroke="#4A463E" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M258 104c22 9 40 29 44 52M234 160c25-7 50-3 68 13M228 212c18 14 43 19 65 12"
+                    fill="none" stroke="#4A463E" stroke-width="2.4" opacity=".65"/>
+              <!-- 警示 -->
+              <path d="M470 92c26 8 42 28 46 54" stroke="#E8B23A" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 7"/>
+              <circle cx="548" cy="162" r="22" fill="#E8B23A"/>
+              <path d="M548 150v14" stroke="#14171C" stroke-width="4.5" stroke-linecap="round"/>
+              <circle cx="548" cy="172" r="2.8" fill="#14171C"/>
+              <!-- 底座 -->
+              <path d="M40 262h580" stroke="#3A414D" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            <div class="mono" style="font-size:var(--w-cap);color:var(--ink-2);">纸张仍在滚轴内</div>
+          </div>
+        </section>
+
+      </div>
+
+      <div class="u4-actions">
+        <button class="btn primary">远程反向退纸</button>
+        <button class="btn">重新打印</button>
+        <button class="btn">查看上次预览</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wk-status">
+    <span>绘图仪队列</span><span>最近任务</span><span>23:18</span>
+    <span class="saved">已保存</span>
+  </div>
+</div>
+</body>
+</html>

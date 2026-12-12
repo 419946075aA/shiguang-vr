@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>H06 设置 · 拾光集</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="shell-extra.css">
+</head>
+<body>
+<div class="stage">
+  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+  <div class="frame">
+    <div class="hall-head">
+      <span class="kicker">SETTINGS · 设置</span>
+      <span class="rule"></span>
+    </div>
+    <div class="t64" style="margin-top:30px;">设置</div>
+
+    <div class="set-grid">
+      <div>
+        <div class="set-group">
+          <div class="h2">声音</div>
+          <div class="set-item">
+            <span class="lbl">总音量</span>
+            <span class="slider"><span class="track"><i style="width:80%"></i><span class="knob" style="left:calc(80% - 10px)"></span></span><span class="num">8</span></span>
+          </div>
+          <div class="set-item">
+            <span class="lbl">音乐</span>
+            <span class="slider"><span class="track"><i style="width:60%"></i><span class="knob" style="left:calc(60% - 10px)"></span></span><span class="num">6</span></span>
+          </div>
+          <div class="set-item">
+            <span class="lbl">语音</span>
+            <span class="slider"><span class="track"><i style="width:90%"></i><span class="knob" style="left:calc(90% - 10px)"></span></span><span class="num">9</span></span>
+          </div>
+          <div class="set-item">
+            <span class="lbl">音效</span>
+            <span class="slider"><span class="track"><i style="width:80%"></i><span class="knob" style="left:calc(80% - 10px)"></span></span><span class="num">8</span></span>
+          </div>
+          <div class="set-item">
+            <span class="lbl">声线</span>
+            <span class="toggle"><span class="on">女声</span><span>男声</span></span>
+          </div>
+        </div>
+        <div class="set-group" style="margin-top:24px;">
+          <div class="h2">画面与文字</div>
+          <div class="set-item">
+            <span class="lbl">字号</span>
+            <span class="toggle"><span class="on">标准</span><span>大</span></span>
+          </div>
+          <div class="set-item">
+            <span class="lbl">窗口缩放</span>
+            <span class="slider"><span class="track"><i style="width:33%"></i><span class="knob" style="left:calc(33% - 10px)"></span></span><span class="num">1.0×</span></span>
+          </div>
+          <div class="set-item">
+            <span class="lbl">字幕</span>
+            <span class="toggle"><span class="on">开</span><span>关</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="set-group">
+          <div class="h2">移动</div>
+          <div class="set-item">
+            <span class="lbl">移动方式</span>
+            <span class="toggle"><span class="on">瞬移</span><span>平滑</span></span>
+          </div>
+          <div class="set-item">
+            <span class="lbl">舒适视野</span>
+            <span class="toggle"><span class="on">开</span><span>关</span></span>
+          </div>
+        </div>
+        <div class="set-group" style="margin-top:36px;">
+          <div class="h2">存档</div>
+          <div class="set-item" style="height:72px;">
+            <span class="btn danger">清除全部进度</span>
+          </div>
+        </div>
+        <div class="set-group" style="margin-top:36px;">
+          <div class="h2">关于</div>
+          <div class="set-about">版本 v1.0 · 完全离线运行 · 素材许可见 README</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-btn"><span class="btn">恢复默认</span></div>
+
+    <div class="frame-foot">
+      <div class="rail">
+        <span class="item"><span class="idx">01</span>大厅</span>
+        <span class="item"><span class="idx">02</span>章节库</span>
+        <span class="item"><span class="idx">03</span>收集</span>
+        <span class="item on"><span class="idx">04</span>设置</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 清除全部进度 · 二次确认 -->
+  <div class="overlay aside">
+    <div class="dialog">
+      <div class="mono low">存档</div>
+      <div class="q">清除后无法恢复，确定清除吗？</div>
+      <div class="btn-row">
+        <span class="btn">取消</span>
+        <span class="btn danger">清除</span>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

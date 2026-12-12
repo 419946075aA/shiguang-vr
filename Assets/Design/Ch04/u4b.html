@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>U4-2 绘图仪队列 · A3 校样预览 · 拾光集 CH.04</title>
+<link rel="stylesheet" href="base_u456.css">
+<style>
+  html, body { width: 1920px; height: 1080px; }
+  .u4b-wrap { position:absolute; inset:0; display:flex; flex-direction:column; }
+  .u4b-main { flex:1; display:flex; min-height:0; }
+  .u4b-paper { flex:1; min-width:0; padding:24px 30px; display:flex; align-items:center; justify-content:center; }
+  .u4b-side { width:640px; flex:none; border-left:1px solid var(--line); padding:18px 30px; overflow:hidden; }
+</style>
+</head>
+<body>
+<div class="wk">
+  <div class="wk-appbar">
+    <span class="brand"><svg width="38" height="38" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+  <path d="M5 11h17M5 19h17M5 27h12" stroke="#5B7C99" stroke-width="3" stroke-linecap="round"/>
+  <path d="M24 19h9m0 0-4.5-4.5M33 19l-4.5 4.5" stroke="#5B7C99" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg><span class="nm">绘图仪队列</span></span>
+    <div class="wk-tabs">
+      <span class="wk-tab">筑图 2024</span>
+      <span class="wk-tab">共享盘</span>
+      <span class="wk-tab on">绘图仪队列</span>
+    </div>
+    <div class="wk-right">
+      <span class="dev"><span class="lamp warn blink"></span><span style="color:var(--warn);font-weight:500;">⚠ 卡纸</span></span>
+      <span class="clock">00:37</span>
+    </div>
+  </div>
+
+  <div class="wk-body">
+    <div class="u4b-wrap">
+      <div class="u4b-main">
+
+        <section class="u4b-paper">
+          <div class="paper" style="width:1120px;height:793px;">
+            <svg width="1120" height="793" viewBox="0 0 1120 793" fill="none" aria-hidden="true"
+                 style="position:absolute;left:0;top:0;">
+              <rect x="24" y="24" width="1072" height="745" stroke="#2E2C28" stroke-width="2"/>
+              <rect x="34" y="34" width="1052" height="725" stroke="#8A8578" stroke-width="1"/>
+
+              <!-- 总平面：场地轮廓 -->
+              <path d="M120 150L470 128L596 224L560 432L286 462L136 372Z" stroke="#2E2C28" stroke-width="3" stroke-linejoin="round"/>
+              <!-- 阅读区沿院墙折成 L 形 -->
+              <path d="M156 176L286 160L286 424" stroke="#2E2C28" stroke-width="2.5"/>
+              <!-- 玻璃中庭 -->
+              <rect x="470" y="262" width="86" height="70" stroke="#2E2C28" stroke-width="2.5"/>
+              <path d="M470 262l86 70M556 262l-86 70" stroke="#9C978A" stroke-width="1.5"/>
+              <!-- 西侧坡道（虚线） -->
+              <path d="M62 300C118 300 132 234 196 228" stroke="#5B7C99" stroke-width="3" stroke-dasharray="12 9"/>
+              <!-- 尺寸线 -->
+              <path d="M120 100h300M120 92v16M420 92v16" stroke="#8A8578" stroke-width="1.5"/>
+              <path d="M138 478h420M138 470v16M558 470v16" stroke="#8A8578" stroke-width="1.5"/>
+              <!-- 比例尺 -->
+              <path d="M120 512h200M120 504v16M220 504v16M320 504v16" stroke="#2E2C28" stroke-width="2"/>
+              <path d="M120 504h50v16h-50z" fill="#2E2C28"/>
+              <!-- 字体未嵌入的三个灰色方框 -->
+              <rect x="120" y="606" width="62" height="40" fill="#C6C9CE" stroke="#9AA1AD" stroke-width="1.5" stroke-dasharray="6 5"/>
+              <rect x="192" y="606" width="62" height="40" fill="#C6C9CE" stroke="#9AA1AD" stroke-width="1.5" stroke-dasharray="6 5"/>
+              <rect x="264" y="606" width="62" height="40" fill="#C6C9CE" stroke="#9AA1AD" stroke-width="1.5" stroke-dasharray="6 5"/>
+              <!-- 图签 -->
+              <rect x="660" y="642" width="416" height="116" stroke="#2E2C28" stroke-width="2.5"/>
+              <path d="M799 642v116M937 642v116" stroke="#2E2C28" stroke-width="1.5"/>
+            </svg>
+
+            <!-- 比例标注 -->
+            <div class="p-mono" style="position:absolute;left:340px;top:498px;">比例：1:200</div>
+            <!-- 总平面：外部参照未绑定（灰色块 + 红色缺失标记） -->
+            <div class="xref-blk" style="position:absolute;left:282px;top:256px;width:202px;height:96px;
+                 display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;">
+              <span class="p-text" style="color:var(--error);font-weight:700;">⚠ 外部参照未绑定</span>
+            </div>
+            <!-- 字体未嵌入标注 -->
+            <div class="p-label" style="position:absolute;left:120px;top:576px;">方正兰亭黑</div>
+            <div class="p-label" style="position:absolute;left:244px;top:576px;">未嵌入（3 处）</div>
+            <!-- 图签三栏 -->
+            <div class="titleblk" style="right:44px;bottom:34px;width:416px;height:116px;">
+              <div class="tb-cell" style="flex:1;">
+                <div class="tb-k">设计人</div><div class="tb-v">林可</div>
+              </div>
+              <div class="tb-cell" style="flex:1;">
+                <div class="tb-k">设计顾问</div><div class="tb-v">______</div>
+              </div>
+              <div class="tb-cell" style="flex:1;">
+                <div class="tb-k">项目来源</div><div class="tb-v">______</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="u4b-side">
+          <div class="sec-title">预检报告</div>
+          <div class="check">
+            <div class="row">
+              <span class="ic none">—</span>
+              <div>
+                <div class="k">图签</div>
+                <div class="v">设计人 林可 / 设计顾问 ______ / 项目来源 ______</div>
+              </div>
+            </div>
+            <div class="row">
+              <span class="ic warn">⚠</span>
+              <div>
+                <div class="k">字体</div>
+                <div class="v">方正兰亭黑<br><span style="color:var(--ink-1);">未嵌入（3 处）</span></div>
+                <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;">
+                  <span class="chip mute">方正兰亭黑 → 思源黑体</span>
+                  <span class="chip mute">嵌入字体</span>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <span class="ic err">⚠</span>
+              <div>
+                <div class="k">总平面</div>
+                <div class="v err">外部参照未绑定（灰色块）</div>
+              </div>
+            </div>
+            <div class="row">
+              <span class="ic none">—</span>
+              <div>
+                <div class="k">线宽</div>
+                <div class="v">☑ 按 CTB 打印</div>
+              </div>
+            </div>
+            <div class="row">
+              <span class="ic none">—</span>
+              <div>
+                <div class="k">比例</div>
+                <div class="v mono">1:200</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="advice">
+            <span class="adv-k">建议</span>
+            在 CAD 中绑定外部参照、替换字体后重新导出 PDF。
+          </div>
+
+          <!-- 打印选项弹层 -->
+          <div class="opts" style="margin-top:16px;">
+            <div class="ot">打印选项</div>
+            <div class="oline">
+              <div class="orow"><span class="radio on"></span>A3 横向</div>
+              <div class="orow"><span class="box on"></span>打印图签</div>
+              <div class="orow"><span class="box on"></span>打印线宽</div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <div class="u4-actions">
+        <button class="btn">远程反向退纸</button>
+        <button class="btn primary">重新打印</button>
+        <button class="btn">查看上次预览</button>
+        <button class="btn ghost" style="margin-left:auto;">打印 A3 校样</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wk-status">
+    <span>绘图仪队列</span><span>A3 校样预览</span><span>1:200</span>
+    <span class="saved">已保存</span>
+  </div>
+</div>
+</body>
+</html>

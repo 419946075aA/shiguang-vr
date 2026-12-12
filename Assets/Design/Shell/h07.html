@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>H07 章节内暂停 · 拾光集</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="shell-extra.css">
+</head>
+<body>
+<div class="stage">
+  <!-- 章节皮肤（由章节提供：底色 / 强调色 / 底纹） -->
+  <div class="skin">
+    <div class="tex"></div>
+    <svg class="arc" width="1920" height="1080" viewBox="0 0 1920 1080" id="arc"></svg>
+  </div>
+  <div class="skin-tag">SKIN · CH.02</div>
+
+  <div class="pause-col">
+    <div class="pause-title">暂停</div>
+    <div class="pause-menu">
+      <div class="pause-item on">继续</div>
+      <div class="pause-item">设置</div>
+      <div class="pause-item">重新开始本章</div>
+      <div class="pause-item">回到大厅</div>
+    </div>
+  </div>
+
+  <!-- 回到大厅 · 二次确认 -->
+  <div class="overlay aside">
+    <div class="dialog">
+      <div class="mono low" style="color:var(--ch02);">SKIN · CH.02</div>
+      <div class="q">回到大厅后，本章进度会保留在最近的检查点。</div>
+      <div class="btn-row">
+        <span class="btn">取消</span>
+        <span class="btn" style="border-color:var(--ch02); color:var(--ch02);">回到大厅</span>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  (function(){
+    var el=document.getElementById('arc'); if(!el) return;
+    var cx=230,cy=540,c='#E08A4B',s='';
+    [430,510,590,670].forEach(function(r){
+      s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+c+'" stroke-opacity="0.22" stroke-width="1"/>';
+    });
+    for(var i=0;i<48;i++){
+      var a=i*7.5*Math.PI/180,co=Math.cos(a),t=Math.sin(a);
+      var r1=430,r2=430-(i%4===0?26:12);
+      s+='<line x1="'+(cx+co*r1).toFixed(1)+'" y1="'+(cy+t*r1).toFixed(1)+'" x2="'+(cx+co*r2).toFixed(1)+'" y2="'+(cy+t*(r2)).toFixed(1)+'" stroke="'+c+'" stroke-opacity="'+(i%4===0?0.36:0.18)+'" stroke-width="1"/>';
+    }
+    el.innerHTML=s;
+  })();
+</script>
+</body>
+</html>
