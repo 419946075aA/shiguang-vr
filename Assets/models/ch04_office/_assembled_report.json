@@ -1,0 +1,5921 @@
+{
+ "issues": [
+  {
+   "tag": "C2_screen_ergonomics",
+   "msg": "屏幕人体工学参数偏离 CH.03 标准：屏心到眼位 1.0879 m（CH.03 标准 1.15，差 -0.0621 m）；屏面法线与视线夹角 17.677 deg（标准 0 deg）；屏心高 1.0680 m（标准 1.15 m）",
+   "status": "需实现方在 Unity 侧处理",
+   "screen": "CH04_Monitor_CAD",
+   "dist_to_eye": 1.0879,
+   "dist_delta": -0.0621,
+   "face_angle_deg": 17.677,
+   "center_z": 1.068,
+   "az_span_deg": [
+    -30.825,
+    -1.188
+   ],
+   "note": "双屏并排 + 屏面法线朝 -Y 时 17.677 deg 为几何必然；若要同时满足 0 deg 与 1.15 m，需 Unity 侧把两块屏各内转 ~17.7 deg，或合并为一块带鱼屏"
+  },
+  {
+   "tag": "C2_screen_ergonomics",
+   "msg": "屏幕人体工学参数偏离 CH.03 标准：屏心到眼位 1.0879 m（CH.03 标准 1.15，差 -0.0621 m）；屏面法线与视线夹角 17.677 deg（标准 0 deg）；屏心高 1.0680 m（标准 1.15 m）",
+   "status": "需实现方在 Unity 侧处理",
+   "screen": "CH04_Monitor_Mail",
+   "dist_to_eye": 1.0879,
+   "dist_delta": -0.0621,
+   "face_angle_deg": 17.677,
+   "center_z": 1.068,
+   "az_span_deg": [
+    1.188,
+    30.825
+   ],
+   "note": "双屏并排 + 屏面法线朝 -Y 时 17.677 deg 为几何必然；若要同时满足 0 deg 与 1.15 m，需 Unity 侧把两块屏各内转 ~17.7 deg，或合并为一块带鱼屏"
+  },
+  {
+   "tag": "C3_sightline_blocked",
+   "msg": "视线被遮挡",
+   "status": "预期重叠",
+   "target": "archmodel_courtyard",
+   "samples": 36,
+   "blocked": 36,
+   "blocked_pct": 100.0,
+   "blockers": {
+    "Acrylic_WallS @ CH04_AcrylicBox": 24,
+    "Acrylic_Bottom @ CH04_AcrylicBox": 12
+   }
+  },
+  {
+   "tag": "C3_sightline_blocked",
+   "msg": "视线被遮挡",
+   "status": "需实现方在 Unity 侧处理",
+   "target": "luo_office_door",
+   "samples": 35,
+   "blocked": 35,
+   "blocked_pct": 100.0,
+   "blockers": {
+    "LuoOffice_MulNegY_4 @ CH04_LuoOffice": 35
+   }
+  },
+  {
+   "tag": "C3_sightline_blocked",
+   "msg": "视线被遮挡",
+   "status": "需实现方在 Unity 侧处理",
+   "target": "zhou_stool",
+   "samples": 36,
+   "blocked": 36,
+   "blocked_pct": 100.0,
+   "blockers": {
+    "Desk_EdgeBack @ CH04_ZhouDesk": 30,
+    "Desk_EdgeRight @ CH04_ZhouDesk": 6
+   }
+  },
+  {
+   "tag": "C4_desk_interpenetration",
+   "msg": "两件桌面陈设的网格互相穿插",
+   "status": "预期重叠",
+   "a": "CH04_ArchModel",
+   "b": "CH04_AcrylicBox",
+   "overlap": [
+    0.24,
+    0.2,
+    0.0627
+   ],
+   "part_pairs": 19,
+   "parts": [
+    {
+     "part_a": "ArchModel_CourtRubble",
+     "part_b": "Acrylic_Bottom",
+     "overlap": [
+      0.2248,
+      0.1905,
+      0.0019
+     ],
+     "tri": 592
+    },
+    {
+     "part_a": "ArchModel_CourtRubble",
+     "part_b": "Acrylic_WallS",
+     "overlap": [
+      0.2248,
+      0.002,
+      0.0085
+     ],
+     "tri": 47
+    },
+    {
+     "part_a": "ArchModel_Ramp",
+     "part_b": "Acrylic_Bottom",
+     "overlap": [
+      0.028,
+      0.1401,
+      0.002
+     ],
+     "tri": 16
+    },
+    {
+     "part_a": "ArchModel_TreeTrunk",
+     "part_b": "Acrylic_Bottom",
+     "overlap": [
+      0.012,
+      0.012,
+      0.002
+     ],
+     "tri": 24
+    },
+    {
+     "part_a": "ArchModel_Wall_E",
+     "part_b": "Acrylic_Bottom",
+     "overlap": [
+      0.003,
+      0.16,
+      0.002
+     ],
+     "tri": 8
+    },
+    {
+     "part_a": "ArchModel_Wall_N",
+     "part_b": "Acrylic_Bottom",
+     "overlap": [
+      0.216,
+      0.003,
+      0.002
+     ],
+     "tri": 8
+    },
+    {
+     "part_a": "ArchModel_Wall_S",
+     "part_b": "Acrylic_Bottom",
+     "overlap": [
+      0.2043,
+      0.025,
+      0.002
+     ],
+     "tri": 8
+    },
+    {
+     "part_a": "ArchModel_Wall_S",
+     "part_b": "Acrylic_WallS",
+     "overlap": [
+      0.2043,
+      0.001,
+      0.0095
+     ],
+     "tri": 5
+    }
+   ]
+  },
+  {
+   "tag": "C5_window_coverage",
+   "msg": "落地窗玻璃段未完整覆盖 y in [-6,+4]（两端各差 0.03 m，该段为窗框/实体墙，属 prefab 自身构造）",
+   "status": "需实现方在 Unity 侧处理",
+   "window_bbox_min": [
+    3.25,
+    -10.0,
+    0.0
+   ],
+   "window_bbox_max": [
+    3.6,
+    4.03,
+    3.2
+   ],
+   "window_x_range": [
+    3.25,
+    3.6
+   ],
+   "room_east_inner_x": 3.4,
+   "glass_union_y": [
+    -5.97,
+    3.97
+   ],
+   "glass_union_z": [
+    0.12,
+    2.95
+   ],
+   "glass_union_x": [
+    3.444,
+    3.456
+   ],
+   "glass_segments": 5,
+   "glass_covers_spec_y": false,
+   "glass_y_gap_to_spec": [
+    0.03,
+    0.03
+   ]
+  },
+  {
+   "tag": "C5_glass_vs_frame",
+   "msg": "玻璃与框料互相穿插（prefab 自身：顶横档埋进玻璃上沿 0.06 m）",
+   "status": "需实现方在 Unity 侧处理",
+   "parts": [
+    [
+     "Window_Rail_Top",
+     "Window_Glass_01",
+     [
+      0.012,
+      1.94,
+      0.06
+     ]
+    ],
+    [
+     "Window_Rail_Top",
+     "Window_Glass_02",
+     [
+      0.012,
+      1.94,
+      0.06
+     ]
+    ],
+    [
+     "Window_Rail_Top",
+     "Window_Glass_03",
+     [
+      0.012,
+      1.94,
+      0.06
+     ]
+    ],
+    [
+     "Window_Rail_Top",
+     "Window_Glass_04",
+     [
+      0.012,
+      1.94,
+      0.06
+     ]
+    ],
+    [
+     "Window_Rail_Top",
+     "Window_Glass_05",
+     [
+      0.012,
+      1.94,
+      0.06
+     ]
+    ]
+   ]
+  },
+  {
+   "tag": "C7_box_vs_model",
+   "msg": "玻璃盒与模型几何相交（设计使然：亚克力盒罩住院子，盒底板必然与院墙/树/坡道相交）",
+   "status": "预期重叠",
+   "collisions": [
+    {
+     "box_part": "Acrylic_Bottom",
+     "model_part": "ArchModel_CourtRubble",
+     "bbox_overlap": [
+      0.2248,
+      0.1905,
+      0.0019
+     ],
+     "surface_crossings": 592
+    },
+    {
+     "box_part": "Acrylic_Bottom",
+     "model_part": "ArchModel_Ramp",
+     "bbox_overlap": [
+      0.028,
+      0.1401,
+      0.002
+     ],
+     "surface_crossings": 16
+    },
+    {
+     "box_part": "Acrylic_Bottom",
+     "model_part": "ArchModel_TreeTrunk",
+     "bbox_overlap": [
+      0.012,
+      0.012,
+      0.002
+     ],
+     "surface_crossings": 24
+    },
+    {
+     "box_part": "Acrylic_Bottom",
+     "model_part": "ArchModel_Wall_E",
+     "bbox_overlap": [
+      0.003,
+      0.16,
+      0.002
+     ],
+     "surface_crossings": 8
+    },
+    {
+     "box_part": "Acrylic_Bottom",
+     "model_part": "ArchModel_Wall_N",
+     "bbox_overlap": [
+      0.216,
+      0.003,
+      0.002
+     ],
+     "surface_crossings": 8
+    },
+    {
+     "box_part": "Acrylic_Bottom",
+     "model_part": "ArchModel_Wall_S",
+     "bbox_overlap": [
+      0.2043,
+      0.025,
+      0.002
+     ],
+     "surface_crossings": 8
+    },
+    {
+     "box_part": "Acrylic_Bottom",
+     "model_part": "ArchModel_Wall_W1",
+     "bbox_overlap": [
+      0.0051,
+      0.0321,
+      0.002
+     ],
+     "surface_crossings": 8
+    },
+    {
+     "box_part": "Acrylic_Bottom",
+     "model_part": "ArchModel_Wall_W2",
+     "bbox_overlap": [
+      0.0105,
+      0.1143,
+      0.002
+     ],
+     "surface_crossings": 8
+    },
+    {
+     "box_part": "Acrylic_Bottom",
+     "model_part": "ArchModel_WingE_Floor",
+     "bbox_overlap": [
+      0.008,
+      0.163,
+      0.0015
+     ],
+     "surface_crossings": 6
+    },
+    {
+     "box_part": "Acrylic_Bottom",
+     "model_part": "ArchModel_WingE_SouthWall",
+     "bbox_overlap": [
+      0.011,
+      0.003,
+      0.002
+     ],
+     "surface_crossings": 8
+    },
+    {
+     "box_part": "Acrylic_Bottom",
+     "model_part": "ArchModel_WingE_WestWall",
+     "bbox_overlap": [
+      0.003,
+      0.166,
+      0.002
+     ],
+     "surface_crossings": 12
+    },
+    {
+     "box_part": "Acrylic_Bottom",
+     "model_part": "ArchModel_WingN_EastWall",
+     "bbox_overlap": [
+      0.003,
+      0.011,
+      0.002
+     ],
+     "surface_crossings": 8
+    },
+    {
+     "box_part": "Acrylic_Bottom",
+     "model_part": "ArchModel_WingN_Floor",
+     "bbox_overlap": [
+      0.226,
+      0.008,
+      0.0015
+     ],
+     "surface_crossings": 6
+    },
+    {
+     "box_part": "Acrylic_Bottom",
+     "model_part": "ArchModel_WingN_SouthWall",
+     "bbox_overlap": [
+      0.229,
+      0.003,
+      0.002
+     ],
+     "surface_crossings": 12
+    },
+    {
+     "box_part": "Acrylic_Bottom",
+     "model_part": "COL_ArchModel_Tree",
+     "bbox_overlap": [
+      0.14,
+      0.14,
+      0.002
+     ],
+     "surface_crossings": 8
+    },
+    {
+     "box_part": "Acrylic_WallE",
+     "model_part": "ArchModel_WingE_SouthWall",
+     "bbox_overlap": [
+      0.002,
+      0.003,
+      0.058
+     ],
+     "surface_crossings": 8
+    },
+    {
+     "box_part": "Acrylic_WallN",
+     "model_part": "ArchModel_WingN_EastWall",
+     "bbox_overlap": [
+      0.003,
+      0.002,
+      0.058
+     ],
+     "surface_crossings": 8
+    },
+    {
+     "box_part": "Acrylic_WallS",
+     "model_part": "ArchModel_CourtRubble",
+     "bbox_overlap": [
+      0.2248,
+      0.002,
+      0.0085
+     ],
+     "surface_crossings": 47
+    },
+    {
+     "box_part": "Acrylic_WallS",
+     "model_part": "ArchModel_Wall_S",
+     "bbox_overlap": [
+      0.2043,
+      0.001,
+      0.0095
+     ],
+     "surface_crossings": 5
+    },
+    {
+     "box_part": "Acrylic_WallW",
+     "model_part": "ArchModel_WingN_SouthWall",
+     "bbox_overlap": [
+      0.002,
+      0.003,
+      0.058
+     ],
+     "surface_crossings": 16
+    },
+    {
+     "box_part": "COL_AcrylicBox",
+     "model_part": "ArchModel_CourtRubble",
+     "bbox_overlap": [
+      0.2248,
+      0.1905,
+      0.0104
+     ],
+     "surface_crossings": 5
+    },
+    {
+     "box_part": "COL_AcrylicBox",
+     "model_part": "ArchModel_Ramp",
+     "bbox_overlap": [
+      0.028,
+      0.1401,
+      0.002
+     ],
+     "surface_crossings": 10
+    },
+    {
+     "box_part": "COL_AcrylicBox",
+     "model_part": "ArchModel_TreeBranches",
+     "bbox_overlap": [
+      0.0416,
+      0.0359,
+      0.0213
+     ],
+     "surface_crossings": 18
+    },
+    {
+     "box_part": "COL_AcrylicBox",
+     "model_part": "ArchModel_TreeCanopy",
+     "bbox_overlap": [
+      0.1339,
+      0.1176,
+      0.0141
+     ],
+     "surface_crossings": 25
+    },
+    {
+     "box_part": "COL_AcrylicBox",
+     "model_part": "ArchModel_TreeTrunk",
+     "bbox_overlap": [
+      0.012,
+      0.012,
+      0.0495
+     ],
+     "surface_crossings": 12
+    },
+    {
+     "box_part": "COL_AcrylicBox",
+     "model_part": "ArchModel_Wall_E",
+     "bbox_overlap": [
+      0.003,
+      0.16,
+      0.0115
+     ],
+     "surface_crossings": 4
+    },
+    {
+     "box_part": "COL_AcrylicBox",
+     "model_part": "ArchModel_Wall_N",
+     "bbox_overlap": [
+      0.216,
+      0.003,
+      0.0115
+     ],
+     "surface_crossings": 4
+    },
+    {
+     "box_part": "COL_AcrylicBox",
+     "model_part": "ArchModel_Wall_S",
+     "bbox_overlap": [
+      0.2043,
+      0.025,
+      0.0115
+     ],
+     "surface_crossings": 4
+    },
+    {
+     "box_part": "COL_AcrylicBox",
+     "model_part": "ArchModel_Wall_W1",
+     "bbox_overlap": [
+      0.0051,
+      0.0321,
+      0.0115
+     ],
+     "surface_crossings": 4
+    },
+    {
+     "box_part": "COL_AcrylicBox",
+     "model_part": "ArchModel_Wall_W2",
+     "bbox_overlap": [
+      0.0105,
+      0.1143,
+      0.0115
+     ],
+     "surface_crossings": 4
+    },
+    {
+     "box_part": "COL_AcrylicBox",
+     "model_part": "ArchModel_WingE_Floor",
+     "bbox_overlap": [
+      0.008,
+      0.163,
+      0.0015
+     ],
+     "surface_crossings": 6
+    },
+    {
+     "box_part": "COL_AcrylicBox",
+     "model_part": "ArchModel_WingE_SouthWall",
+     "bbox_overlap": [
+      0.011,
+      0.003,
+      0.06
+     ],
+     "surface_crossings": 8
+    },
+    {
+     "box_part": "COL_AcrylicBox",
+     "model_part": "ArchModel_WingE_WestWall",
+     "bbox_overlap": [
+      0.003,
+      0.166,
+      0.06
+     ],
+     "surface_crossings": 12
+    },
+    {
+     "box_part": "COL_AcrylicBox",
+     "model_part": "ArchModel_WingN_EastWall",
+     "bbox_overlap": [
+      0.003,
+      0.011,
+      0.06
+     ],
+     "surface_crossings": 8
+    },
+    {
+     "box_part": "COL_AcrylicBox",
+     "model_part": "ArchModel_WingN_Floor",
+     "bbox_overlap": [
+      0.226,
+      0.008,
+      0.0015
+     ],
+     "surface_crossings": 6
+    },
+    {
+     "box_part": "COL_AcrylicBox",
+     "model_part": "ArchModel_WingN_SouthWall",
+     "bbox_overlap": [
+      0.229,
+      0.003,
+      0.06
+     ],
+     "surface_crossings": 14
+    },
+    {
+     "box_part": "COL_AcrylicBox",
+     "model_part": "COL_ArchModel_Tree",
+     "bbox_overlap": [
+      0.14,
+      0.14,
+      0.06
+     ],
+     "surface_crossings": 8
+    }
+   ]
+  },
+  {
+   "tag": "C9_mesh_overlap",
+   "msg": "两个实例的网格表面互相穿插（按实例对合并计数）",
+   "status": "预期重叠",
+   "a": "CH04_ArchModel",
+   "b": "CH04_AcrylicBox",
+   "part_pairs": 19,
+   "worst_pair": [
+    "ArchModel_WingN_SouthWall",
+    "Acrylic_Bottom",
+    [
+     0.229,
+     0.003,
+     0.002
+    ]
+   ],
+   "tri_total": 808,
+   "parts": [
+    "ArchModel_CourtRubble <-> Acrylic_Bottom : [0.2248, 0.1905, 0.0019]",
+    "ArchModel_CourtRubble <-> Acrylic_WallS : [0.2248, 0.002, 0.0085]",
+    "ArchModel_Ramp <-> Acrylic_Bottom : [0.028, 0.1401, 0.002]",
+    "ArchModel_TreeTrunk <-> Acrylic_Bottom : [0.012, 0.012, 0.002]",
+    "ArchModel_Wall_E <-> Acrylic_Bottom : [0.003, 0.16, 0.002]",
+    "ArchModel_Wall_N <-> Acrylic_Bottom : [0.216, 0.003, 0.002]",
+    "ArchModel_Wall_S <-> Acrylic_Bottom : [0.2043, 0.025, 0.002]",
+    "ArchModel_Wall_S <-> Acrylic_WallS : [0.2043, 0.001, 0.0095]",
+    "ArchModel_Wall_W1 <-> Acrylic_Bottom : [0.0051, 0.0321, 0.002]",
+    "ArchModel_Wall_W2 <-> Acrylic_Bottom : [0.0105, 0.1143, 0.002]"
+   ]
+  },
+  {
+   "tag": "C9_mesh_overlap",
+   "msg": "两个实例的网格表面互相穿插（按实例对合并计数）",
+   "status": "需实现方在 Unity 侧处理",
+   "a": "CH04_OfficeShell",
+   "b": "CH04_PlotRoomInterior",
+   "part_pairs": 1,
+   "worst_pair": [
+    "Shell_CorridorCeiling",
+    "PlotRoom_Ceiling",
+    [
+     2.2,
+     0.2,
+     0.01
+    ]
+   ],
+   "tri_total": 6,
+   "parts": [
+    "Shell_CorridorCeiling <-> PlotRoom_Ceiling : [2.2, 0.2, 0.01]"
+   ]
+  },
+  {
+   "tag": "C9_volume_overlap",
+   "msg": "一个网格整体陷入另一个内部（按实例对合并计数）",
+   "status": "需实现方在 Unity 侧处理",
+   "a": "CH04_OfficeShell",
+   "b": "CH04_PlotRoomInterior",
+   "part_pairs": 1,
+   "parts": [
+    "Shell_CorridorFloor <-> PlotRoom_Floor : [2.2, 0.2, 0.02]"
+   ]
+  },
+  {
+   "tag": "C9_mesh_overlap",
+   "msg": "两个实例的网格表面互相穿插（按实例对合并计数）",
+   "status": "需实现方在 Unity 侧处理",
+   "a": "CH04_OfficeShell",
+   "b": "CH04_WindowWall",
+   "part_pairs": 1,
+   "worst_pair": [
+    "Shell_Skirting",
+    "Window_SolidSkirting",
+    [
+     0.02,
+     4.0,
+     0.1
+    ]
+   ],
+   "tri_total": 1,
+   "parts": [
+    "Shell_Skirting <-> Window_SolidSkirting : [0.02, 4.0, 0.1]"
+   ]
+  },
+  {
+   "tag": "C9_mesh_overlap",
+   "msg": "两个实例的网格表面互相穿插（按实例对合并计数）",
+   "status": "预期重叠",
+   "a": "CH04_PC",
+   "b": "CH04_CALock",
+   "part_pairs": 2,
+   "worst_pair": [
+    "Grab_CALock",
+    "Grab_CALock",
+    [
+     0.018,
+     0.043,
+     0.0092
+    ]
+   ],
+   "tri_total": 46,
+   "parts": [
+    "Grab_CALock <-> Grab_CALock : [0.018, 0.043, 0.0092]",
+    "PC_USB2 <-> Grab_CALock : [0.014, 0.001, 0.007]"
+   ]
+  },
+  {
+   "tag": "C0_fixed",
+   "msg": "已修：台灯底盘与建筑模型底板重叠",
+   "status": "已修",
+   "a": "CH04_DeskLamp",
+   "b": "CH04_ArchModel",
+   "before_loc": [
+    -0.66,
+    1.06
+   ],
+   "after_loc": [
+    -0.7,
+    1.07
+   ],
+   "before_overlap": [
+    0.1595,
+    0.1177,
+    0.146
+   ],
+   "note": "底盘与模型底板后缘净距 -0.0503 m；灯罩在 z=0.7400 以上，高于模型最高点 z=0.886 m",
+   "after_real_intersections": 0
+  },
+  {
+   "tag": "C0_fixed",
+   "msg": "已修：CAD 显示器底座与模型底板重叠",
+   "status": "已修",
+   "a": "CH04_Monitor_CAD",
+   "b": "CH04_ArchModel",
+   "before_overlap": [
+    0.24,
+    0.02,
+    0.004
+   ],
+   "model_after": [
+    -0.46,
+    0.71
+   ],
+   "gap_y": 0.01,
+   "after_real_intersections": 0
+  },
+  {
+   "tag": "C0_fixed",
+   "msg": "已修：工牌压在模型底板上",
+   "status": "已修",
+   "a": "CH04_ArchModel",
+   "b": "CH04_WorkBadge",
+   "badge_after": [
+    -0.68,
+    0.44
+   ],
+   "gap_y": 0.011,
+   "after_real_intersections": 0
+  },
+  {
+   "tag": "C0_fixed",
+   "msg": "已修：笔筒组与邮件屏边框/屏体相交",
+   "status": "已修",
+   "a": "CH04_Monitor_Mail",
+   "b": "CH04_DeskSmallItems",
+   "before_overlap": [
+    0.185,
+    0.023,
+    0.0127
+   ],
+   "items_after": [
+    0.62,
+    0.93
+   ],
+   "gap_y": 0.0239,
+   "after_real_intersections": 0
+  },
+  {
+   "tag": "C0_fixed",
+   "msg": "已修：茶水间冰箱压穿西墙踢脚线",
+   "status": "已修",
+   "a": "CH04_OfficeShell",
+   "b": "CH04_Pantry",
+   "before_overlap": [
+    0.6,
+    0.62,
+    0.1
+   ],
+   "pantry_after": [
+    -8.0,
+    1.9
+   ],
+   "after_real_intersections": 0
+  },
+  {
+   "tag": "C0_fixed",
+   "msg": "已修：罗敏办公室东侧玻璃/竖框压进落地窗窗台",
+   "status": "已修",
+   "a": "CH04_WindowWall",
+   "b": "CH04_LuoOffice",
+   "before_overlap": [
+    0.012,
+    0.95,
+    0.03
+   ],
+   "luo_after": [
+    1.63,
+    -4.1
+   ],
+   "after_real_intersections": 0
+  },
+  {
+   "tag": "C0_fixed",
+   "msg": "已修：补摆第 29 个 prefab：CA 锁（电子投标证书 U 盘）",
+   "status": "已修",
+   "a": "CH04_PC",
+   "b": "CH04_CALock",
+   "before": "场景里只有 PC 内嵌的 Grab_CALock 网格，独立 CH04_CALock prefab 漏摆",
+   "after": "独立 CH04_CALock 摆到 PC 的 Grab_CALock 插槽（1.03, 0.6535, 0.36），绕 Z 转 +90 deg 使插头与内嵌件同向；PC 内嵌网格已隐藏",
+   "after_real_intersections": 2,
+   "expected_pair": true,
+   "after_note": "剩余 2 处相交属预期（CA 锁插头插入 PC 前面板 USB 口 12 mm）"
+  }
+ ],
+ "settle_on_desk": [
+  {
+   "inst": "CH04_WorkBadge",
+   "dz": 0.0035,
+   "bbox_min_before": [
+    -0.723,
+    0.413,
+    0.7365
+   ],
+   "bottom_z_after": 0.74
+  },
+  {
+   "inst": "CH04_StickyNote",
+   "dz": 0.0,
+   "bottom_z": 0.74
+  }
+ ],
+ "placements": [
+  {
+   "id": "CH04_OfficeShell",
+   "prefab": "CH04_OfficeShell",
+   "kind": "shell",
+   "intent_loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "actual_loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_WindowWall",
+   "prefab": "CH04_WindowWall",
+   "kind": "windowwall",
+   "intent_loc": [
+    3.4,
+    -1.0,
+    0.0
+   ],
+   "actual_loc": [
+    3.4,
+    -1.0,
+    0.0
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_CityBackdrop",
+   "prefab": "CH04_CityBackdrop",
+   "kind": "ext",
+   "intent_loc": [
+    9.0,
+    -1.0,
+    0.0
+   ],
+   "actual_loc": [
+    9.0,
+    -1.0,
+    0.0
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_PlotRoomInterior",
+   "prefab": "CH04_PlotRoomInterior",
+   "kind": "ext",
+   "intent_loc": [
+    -2.1,
+    -12.4,
+    0.0
+   ],
+   "actual_loc": [
+    -2.1,
+    -12.4,
+    0.0
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_CeilingLightOff_01",
+   "prefab": "CH04_CeilingLightOff",
+   "kind": "room",
+   "intent_loc": [
+    -5.8,
+    -8.4,
+    3.2
+   ],
+   "actual_loc": [
+    -5.8,
+    -8.4,
+    3.2
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_CeilingLightOff_02",
+   "prefab": "CH04_CeilingLightOff",
+   "kind": "room",
+   "intent_loc": [
+    -1.0,
+    -8.4,
+    3.2
+   ],
+   "actual_loc": [
+    -1.0,
+    -8.4,
+    3.2
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_CeilingLightOff_03",
+   "prefab": "CH04_CeilingLightOff",
+   "kind": "room",
+   "intent_loc": [
+    -5.8,
+    -4.8,
+    3.2
+   ],
+   "actual_loc": [
+    -5.8,
+    -4.8,
+    3.2
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_CeilingLightOff_04",
+   "prefab": "CH04_CeilingLightOff",
+   "kind": "room",
+   "intent_loc": [
+    -1.0,
+    -4.8,
+    3.2
+   ],
+   "actual_loc": [
+    -1.0,
+    -4.8,
+    3.2
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_CeilingLightOff_05",
+   "prefab": "CH04_CeilingLightOff",
+   "kind": "room",
+   "intent_loc": [
+    -5.8,
+    -1.2,
+    3.2
+   ],
+   "actual_loc": [
+    -5.8,
+    -1.2,
+    3.2
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_CeilingLightOff_06",
+   "prefab": "CH04_CeilingLightOff",
+   "kind": "room",
+   "intent_loc": [
+    -1.0,
+    -1.2,
+    3.2
+   ],
+   "actual_loc": [
+    -1.0,
+    -1.2,
+    3.2
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_CeilingLightOff_07",
+   "prefab": "CH04_CeilingLightOff",
+   "kind": "room",
+   "intent_loc": [
+    -5.8,
+    2.4,
+    3.2
+   ],
+   "actual_loc": [
+    -5.8,
+    2.4,
+    3.2
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_CeilingLightOff_08",
+   "prefab": "CH04_CeilingLightOff",
+   "kind": "room",
+   "intent_loc": [
+    -1.0,
+    2.4,
+    3.2
+   ],
+   "actual_loc": [
+    -1.0,
+    2.4,
+    3.2
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_EmergencyLight_01",
+   "prefab": "CH04_EmergencyLight",
+   "kind": "room",
+   "intent_loc": [
+    -9.0,
+    1.0,
+    2.6
+   ],
+   "actual_loc": [
+    -9.0,
+    1.0,
+    2.6
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": -90.0,
+   "actual_rot_deg": -90.0,
+   "delta_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_EmergencyLight_02",
+   "prefab": "CH04_EmergencyLight",
+   "kind": "room",
+   "intent_loc": [
+    -6.0,
+    -10.0,
+    2.6
+   ],
+   "actual_loc": [
+    -6.0,
+    -10.0,
+    2.6
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_LinDesk",
+   "prefab": "CH04_LinDesk",
+   "kind": "room",
+   "intent_loc": [
+    0.0,
+    0.75,
+    0.0
+   ],
+   "actual_loc": [
+    0.0,
+    0.75,
+    0.0
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_Monitor_CAD",
+   "prefab": "CH04_Monitor",
+   "kind": "room",
+   "intent_loc": [
+    -0.32,
+    1.05,
+    0.74
+   ],
+   "actual_loc": [
+    -0.32,
+    1.05,
+    0.74
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_Monitor_Mail",
+   "prefab": "CH04_Monitor",
+   "kind": "room",
+   "intent_loc": [
+    0.32,
+    1.05,
+    0.74
+   ],
+   "actual_loc": [
+    0.32,
+    1.05,
+    0.74
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_Keyboard",
+   "prefab": "CH04_Keyboard",
+   "kind": "room",
+   "intent_loc": [
+    0.06,
+    0.56,
+    0.74
+   ],
+   "actual_loc": [
+    0.06,
+    0.56,
+    0.74
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_Mouse",
+   "prefab": "CH04_Mouse",
+   "kind": "room",
+   "intent_loc": [
+    0.32,
+    0.56,
+    0.74
+   ],
+   "actual_loc": [
+    0.32,
+    0.56,
+    0.74
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_DeskLamp",
+   "prefab": "CH04_DeskLamp",
+   "kind": "room",
+   "intent_loc": [
+    -0.7,
+    1.07,
+    0.74
+   ],
+   "actual_loc": [
+    -0.7,
+    1.07,
+    0.74
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0,
+   "moved_reason": "台灯底盘原压在模型底板后缘（与 ArchModel_Base 包围盒重叠 0.1595x0.1177x0.146）；整体移到桌面后左角，底盘与模型后缘留 0.05 m 净距，CAD 屏视锥不受影响",
+   "task_table_loc": [
+    -0.66,
+    1.06,
+    0.74
+   ],
+   "task_table_rot_deg": 0.0,
+   "delta_vs_task_table": [
+    -0.04,
+    0.01,
+    0.0
+   ],
+   "delta_vs_task_table_len_m": 0.0412,
+   "delta_vs_task_table_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_ArchModel",
+   "prefab": "CH04_ArchModel",
+   "kind": "room",
+   "intent_loc": [
+    -0.46,
+    0.71,
+    0.74
+   ],
+   "actual_loc": [
+    -0.46,
+    0.71,
+    0.74
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0,
+   "moved_reason": "模型底板后缘原与 CAD 显示器底座重叠 0.24x0.02x0.004；整体前移 0.03 m",
+   "task_table_loc": [
+    -0.46,
+    0.74,
+    0.74
+   ],
+   "task_table_rot_deg": 0.0,
+   "delta_vs_task_table": [
+    0.0,
+    -0.03,
+    0.0
+   ],
+   "delta_vs_task_table_len_m": 0.03,
+   "delta_vs_task_table_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_AcrylicBox",
+   "prefab": "CH04_AcrylicBox",
+   "kind": "room",
+   "intent_loc": [
+    -0.462,
+    0.714,
+    0.7445
+   ],
+   "actual_loc": [
+    -0.462,
+    0.714,
+    0.7445
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_Mug",
+   "prefab": "CH04_Mug",
+   "kind": "room",
+   "intent_loc": [
+    0.7,
+    0.56,
+    0.74
+   ],
+   "actual_loc": [
+    0.7,
+    0.56,
+    0.74
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_PhoneOnCharger",
+   "prefab": "CH04_PhoneOnCharger",
+   "kind": "room",
+   "intent_loc": [
+    0.5,
+    0.7,
+    0.74
+   ],
+   "actual_loc": [
+    0.5,
+    0.7,
+    0.74
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_DeskSmallItems",
+   "prefab": "CH04_DeskSmallItems",
+   "kind": "room",
+   "intent_loc": [
+    0.62,
+    0.93,
+    0.74
+   ],
+   "actual_loc": [
+    0.62,
+    0.93,
+    0.74
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0,
+   "moved_reason": "笔筒组原与邮件屏边框/屏体相交 0.185x0.023x0.0127；整体前移 0.05 m",
+   "task_table_loc": [
+    0.62,
+    0.98,
+    0.74
+   ],
+   "task_table_rot_deg": 0.0,
+   "delta_vs_task_table": [
+    0.0,
+    -0.05,
+    0.0
+   ],
+   "delta_vs_task_table_len_m": 0.05,
+   "delta_vs_task_table_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_LuckyCat",
+   "prefab": "CH04_LuckyCat",
+   "kind": "room",
+   "intent_loc": [
+    -0.09,
+    1.1,
+    0.74
+   ],
+   "actual_loc": [
+    -0.09,
+    1.1,
+    0.74
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_StickyNote",
+   "prefab": "CH04_StickyNote",
+   "kind": "room",
+   "intent_loc": [
+    0.09,
+    1.08,
+    0.74
+   ],
+   "actual_loc": [
+    0.09,
+    1.08,
+    0.74
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_WorkBadge",
+   "prefab": "CH04_WorkBadge",
+   "kind": "room",
+   "intent_loc": [
+    -0.68,
+    0.44,
+    0.74
+   ],
+   "actual_loc": [
+    -0.68,
+    0.44,
+    0.74
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0,
+   "moved_reason": "工牌原落在模型底板覆盖范围内；随模型前移一并前移 0.02 m",
+   "task_table_loc": [
+    -0.68,
+    0.46,
+    0.74
+   ],
+   "task_table_rot_deg": 0.0,
+   "delta_vs_task_table": [
+    0.0,
+    -0.02,
+    0.0
+   ],
+   "delta_vs_task_table_len_m": 0.02,
+   "delta_vs_task_table_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_Chair",
+   "prefab": "CH04_Chair",
+   "kind": "room",
+   "intent_loc": [
+    0.0,
+    -0.1,
+    0.0
+   ],
+   "actual_loc": [
+    0.0,
+    -0.1,
+    0.0
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_PC",
+   "prefab": "CH04_PC",
+   "kind": "room",
+   "intent_loc": [
+    1.0,
+    0.9,
+    0.0
+   ],
+   "actual_loc": [
+    1.0,
+    0.9,
+    0.0
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_CALock",
+   "prefab": "CH04_CALock",
+   "kind": "room",
+   "intent_loc": [
+    1.03,
+    0.6535,
+    0.36
+   ],
+   "actual_loc": [
+    1.03,
+    0.6535,
+    0.36
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 90.0,
+   "actual_rot_deg": 90.0,
+   "delta_rot_deg": 0.0,
+   "moved_reason": "补入第 29 个 prefab：对齐 CH04_PC 的 Grab_CALock 插槽（原场景漏摆）"
+  },
+  {
+   "id": "CH04_ZhouDesk",
+   "prefab": "CH04_ZhouDesk",
+   "kind": "room",
+   "intent_loc": [
+    -2.2,
+    -2.4,
+    0.0
+   ],
+   "actual_loc": [
+    -2.2,
+    -2.4,
+    0.0
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_Stool",
+   "prefab": "CH04_Stool",
+   "kind": "room",
+   "intent_loc": [
+    -2.2,
+    -3.05,
+    0.0
+   ],
+   "actual_loc": [
+    -2.2,
+    -3.05,
+    0.0
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_LuoOffice",
+   "prefab": "CH04_LuoOffice",
+   "kind": "room",
+   "intent_loc": [
+    1.63,
+    -4.1,
+    0.0
+   ],
+   "actual_loc": [
+    1.63,
+    -4.1,
+    0.0
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 180.0,
+   "actual_rot_deg": 180.0,
+   "delta_rot_deg": 0.0,
+   "moved_reason": "东侧玻璃/竖框原压进落地窗窗台；沿 -X 移 0.07 m",
+   "task_table_loc": [
+    1.7,
+    -4.1,
+    0.0
+   ],
+   "task_table_rot_deg": 180.0,
+   "delta_vs_task_table": [
+    -0.07,
+    0.0,
+    0.0
+   ],
+   "delta_vs_task_table_len_m": 0.07,
+   "delta_vs_task_table_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_EmptyWorkstation_-7.6_-7",
+   "prefab": "CH04_EmptyWorkstation",
+   "kind": "room",
+   "intent_loc": [
+    -7.6,
+    -7.0,
+    0.0
+   ],
+   "actual_loc": [
+    -7.6,
+    -7.0,
+    0.0
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_EmptyWorkstation_-5.6_-7",
+   "prefab": "CH04_EmptyWorkstation",
+   "kind": "room",
+   "intent_loc": [
+    -5.6,
+    -7.0,
+    0.0
+   ],
+   "actual_loc": [
+    -5.6,
+    -7.0,
+    0.0
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_EmptyWorkstation_-3.6_-7",
+   "prefab": "CH04_EmptyWorkstation",
+   "kind": "room",
+   "intent_loc": [
+    -3.6,
+    -7.0,
+    0.0
+   ],
+   "actual_loc": [
+    -3.6,
+    -7.0,
+    0.0
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_EmptyWorkstation_-1.6_-7",
+   "prefab": "CH04_EmptyWorkstation",
+   "kind": "room",
+   "intent_loc": [
+    -1.6,
+    -7.0,
+    0.0
+   ],
+   "actual_loc": [
+    -1.6,
+    -7.0,
+    0.0
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_EmptyWorkstation_-7.6_-8.8",
+   "prefab": "CH04_EmptyWorkstation",
+   "kind": "room",
+   "intent_loc": [
+    -7.6,
+    -8.8,
+    0.0
+   ],
+   "actual_loc": [
+    -7.6,
+    -8.8,
+    0.0
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_EmptyWorkstation_-5.6_-8.8",
+   "prefab": "CH04_EmptyWorkstation",
+   "kind": "room",
+   "intent_loc": [
+    -5.6,
+    -8.8,
+    0.0
+   ],
+   "actual_loc": [
+    -5.6,
+    -8.8,
+    0.0
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_EmptyWorkstation_-3.6_-8.8",
+   "prefab": "CH04_EmptyWorkstation",
+   "kind": "room",
+   "intent_loc": [
+    -3.6,
+    -8.8,
+    0.0
+   ],
+   "actual_loc": [
+    -3.6,
+    -8.8,
+    0.0
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_EmptyWorkstation_-1.6_-8.8",
+   "prefab": "CH04_EmptyWorkstation",
+   "kind": "room",
+   "intent_loc": [
+    -1.6,
+    -8.8,
+    0.0
+   ],
+   "actual_loc": [
+    -1.6,
+    -8.8,
+    0.0
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_Pantry",
+   "prefab": "CH04_Pantry",
+   "kind": "room",
+   "intent_loc": [
+    -8.0,
+    1.9,
+    0.0
+   ],
+   "actual_loc": [
+    -8.0,
+    1.9,
+    0.0
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0,
+   "moved_reason": "冰箱本体原与西墙踢脚线重合；沿 +X 移 0.05 m",
+   "task_table_loc": [
+    -8.05,
+    1.9,
+    0.0
+   ],
+   "task_table_rot_deg": 0.0,
+   "delta_vs_task_table": [
+    0.05,
+    0.0,
+    0.0
+   ],
+   "delta_vs_task_table_len_m": 0.05,
+   "delta_vs_task_table_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_Plotter",
+   "prefab": "CH04_Plotter",
+   "kind": "ext",
+   "intent_loc": [
+    -2.45,
+    -13.5,
+    0.0
+   ],
+   "actual_loc": [
+    -2.45,
+    -13.5,
+    0.0
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0
+  },
+  {
+   "id": "CH04_PlotRoomProps",
+   "prefab": "CH04_PlotRoomProps",
+   "kind": "ext",
+   "intent_loc": [
+    -2.45,
+    -14.15,
+    0.0
+   ],
+   "actual_loc": [
+    -2.45,
+    -14.15,
+    0.0
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "intent_rot_deg": 0.0,
+   "actual_rot_deg": 0.0,
+   "delta_rot_deg": 0.0
+  }
+ ],
+ "socket_deviations": [
+  {
+   "inst": "CH04_Plotter",
+   "socket": "CH04_PlotRoomInterior/Socket_Plotter",
+   "socket_world": [
+    -1.75,
+    -13.5,
+    0.0
+   ],
+   "placed": [
+    -2.45,
+    -13.5,
+    0.0
+   ],
+   "delta": [
+    -0.7,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.7,
+   "reason": "绘图室 Socket_Plotter 世界位被 PlotRoom_Bench（世界 x -1.7..-1.0, y -14.5..-12.9）占住；绘图仪沿 -X 移 0.70 m 放在空位。此项超出 ±0.15 m 容差，需实现方/导演确认"
+  },
+  {
+   "inst": "CH04_CALock",
+   "socket": "CH04_PC/Grab_CALock",
+   "socket_world": [
+    1.03,
+    0.6535,
+    0.36
+   ],
+   "placed": [
+    1.03,
+    0.6535,
+    0.36
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "reason": "原任务表未列该 prefab，本轮补摆：对齐 PC 前面板 USB 口，插头沿 -Y 插入 12 mm"
+  },
+  {
+   "inst": "CH04_AcrylicBox",
+   "socket": "CH04_ArchModel/Socket_Courtyard",
+   "socket_world": [
+    -0.462,
+    0.714,
+    0.7445
+   ],
+   "placed": [
+    -0.462,
+    0.714,
+    0.7445
+   ],
+   "delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_len_m": 0.0,
+   "reason": "严格对齐院子插槽（随模型前移 0.03 m 而移动）"
+  }
+ ],
+ "check1_room": {
+  "inner_x": [
+   -9.0,
+   3.4
+  ],
+  "inner_y": [
+   -10.0,
+   4.0
+  ],
+  "inner_z": [
+   0.0,
+   3.2
+  ],
+  "size_x": 12.4,
+  "size_y": 14.0,
+  "size_z": 3.2,
+  "measured_floor_x": [
+   -9.0,
+   3.4
+  ],
+  "measured_floor_y": [
+   -10.0,
+   4.0
+  ],
+  "measured_west_wall_inner_x": -9.0,
+  "measured_north_wall_inner_y": 4.0,
+  "measured_south_wall_inner_y": -10.0,
+  "measured_ceiling_bottom_z": 3.2,
+  "floor_carpet_top_z": 0.0
+ },
+ "check1_instances": [
+  {
+   "id": "CH04_OfficeShell",
+   "prefab": "CH04_OfficeShell",
+   "kind": "shell",
+   "bbox_min": [
+    -9.2,
+    -12.6,
+    -0.02
+   ],
+   "bbox_max": [
+    3.6,
+    4.2,
+    3.22
+   ],
+   "size": [
+    12.8,
+    16.8,
+    3.24
+   ],
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_WindowWall",
+   "prefab": "CH04_WindowWall",
+   "kind": "windowwall",
+   "bbox_min": [
+    3.25,
+    -10.0,
+    0.0
+   ],
+   "bbox_max": [
+    3.6,
+    4.03,
+    3.2
+   ],
+   "size": [
+    0.35,
+    14.03,
+    3.2
+   ],
+   "loc": [
+    3.4,
+    -1.0,
+    0.0
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_CityBackdrop",
+   "prefab": "CH04_CityBackdrop",
+   "kind": "ext",
+   "bbox_min": [
+    7.1257,
+    -9.0042,
+    0.0
+   ],
+   "bbox_max": [
+    9.01,
+    7.0042,
+    6.5
+   ],
+   "size": [
+    1.8843,
+    16.0085,
+    6.5
+   ],
+   "loc": [
+    9.0,
+    -1.0,
+    0.0
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_PlotRoomInterior",
+   "prefab": "CH04_PlotRoomInterior",
+   "kind": "ext",
+   "bbox_min": [
+    -3.4,
+    -14.8,
+    -0.02
+   ],
+   "bbox_max": [
+    -0.8,
+    -12.4,
+    2.82
+   ],
+   "size": [
+    2.6,
+    2.4,
+    2.84
+   ],
+   "loc": [
+    -2.1,
+    -12.4,
+    0.0
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_CeilingLightOff_01",
+   "prefab": "CH04_CeilingLightOff",
+   "kind": "room",
+   "bbox_min": [
+    -6.1,
+    -8.7,
+    3.16
+   ],
+   "bbox_max": [
+    -5.5,
+    -8.1,
+    3.2
+   ],
+   "size": [
+    0.6,
+    0.6,
+    0.04
+   ],
+   "loc": [
+    -5.8,
+    -8.4,
+    3.2
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_CeilingLightOff_02",
+   "prefab": "CH04_CeilingLightOff",
+   "kind": "room",
+   "bbox_min": [
+    -1.3,
+    -8.7,
+    3.16
+   ],
+   "bbox_max": [
+    -0.7,
+    -8.1,
+    3.2
+   ],
+   "size": [
+    0.6,
+    0.6,
+    0.04
+   ],
+   "loc": [
+    -1.0,
+    -8.4,
+    3.2
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_CeilingLightOff_03",
+   "prefab": "CH04_CeilingLightOff",
+   "kind": "room",
+   "bbox_min": [
+    -6.1,
+    -5.1,
+    3.16
+   ],
+   "bbox_max": [
+    -5.5,
+    -4.5,
+    3.2
+   ],
+   "size": [
+    0.6,
+    0.6,
+    0.04
+   ],
+   "loc": [
+    -5.8,
+    -4.8,
+    3.2
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_CeilingLightOff_04",
+   "prefab": "CH04_CeilingLightOff",
+   "kind": "room",
+   "bbox_min": [
+    -1.3,
+    -5.1,
+    3.16
+   ],
+   "bbox_max": [
+    -0.7,
+    -4.5,
+    3.2
+   ],
+   "size": [
+    0.6,
+    0.6,
+    0.04
+   ],
+   "loc": [
+    -1.0,
+    -4.8,
+    3.2
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_CeilingLightOff_05",
+   "prefab": "CH04_CeilingLightOff",
+   "kind": "room",
+   "bbox_min": [
+    -6.1,
+    -1.5,
+    3.16
+   ],
+   "bbox_max": [
+    -5.5,
+    -0.9,
+    3.2
+   ],
+   "size": [
+    0.6,
+    0.6,
+    0.04
+   ],
+   "loc": [
+    -5.8,
+    -1.2,
+    3.2
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_CeilingLightOff_06",
+   "prefab": "CH04_CeilingLightOff",
+   "kind": "room",
+   "bbox_min": [
+    -1.3,
+    -1.5,
+    3.16
+   ],
+   "bbox_max": [
+    -0.7,
+    -0.9,
+    3.2
+   ],
+   "size": [
+    0.6,
+    0.6,
+    0.04
+   ],
+   "loc": [
+    -1.0,
+    -1.2,
+    3.2
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_CeilingLightOff_07",
+   "prefab": "CH04_CeilingLightOff",
+   "kind": "room",
+   "bbox_min": [
+    -6.1,
+    2.1,
+    3.16
+   ],
+   "bbox_max": [
+    -5.5,
+    2.7,
+    3.2
+   ],
+   "size": [
+    0.6,
+    0.6,
+    0.04
+   ],
+   "loc": [
+    -5.8,
+    2.4,
+    3.2
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_CeilingLightOff_08",
+   "prefab": "CH04_CeilingLightOff",
+   "kind": "room",
+   "bbox_min": [
+    -1.3,
+    2.1,
+    3.16
+   ],
+   "bbox_max": [
+    -0.7,
+    2.7,
+    3.2
+   ],
+   "size": [
+    0.6,
+    0.6,
+    0.04
+   ],
+   "loc": [
+    -1.0,
+    2.4,
+    3.2
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_EmergencyLight_01",
+   "prefab": "CH04_EmergencyLight",
+   "kind": "room",
+   "bbox_min": [
+    -9.0,
+    0.86,
+    2.54
+   ],
+   "bbox_max": [
+    -8.936,
+    1.14,
+    2.66
+   ],
+   "size": [
+    0.064,
+    0.28,
+    0.12
+   ],
+   "loc": [
+    -9.0,
+    1.0,
+    2.6
+   ],
+   "rot_deg": -90.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_EmergencyLight_02",
+   "prefab": "CH04_EmergencyLight",
+   "kind": "room",
+   "bbox_min": [
+    -6.14,
+    -10.0,
+    2.54
+   ],
+   "bbox_max": [
+    -5.86,
+    -9.936,
+    2.66
+   ],
+   "size": [
+    0.28,
+    0.064,
+    0.12
+   ],
+   "loc": [
+    -6.0,
+    -10.0,
+    2.6
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_LinDesk",
+   "prefab": "CH04_LinDesk",
+   "kind": "room",
+   "bbox_min": [
+    -0.8,
+    0.35,
+    0.0
+   ],
+   "bbox_max": [
+    0.8,
+    1.15,
+    0.74
+   ],
+   "size": [
+    1.6,
+    0.8,
+    0.74
+   ],
+   "loc": [
+    0.0,
+    0.75,
+    0.0
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_Monitor_CAD",
+   "prefab": "CH04_Monitor",
+   "kind": "room",
+   "bbox_min": [
+    -0.6265,
+    0.95,
+    0.74
+   ],
+   "bbox_max": [
+    -0.0135,
+    1.15,
+    1.244
+   ],
+   "size": [
+    0.613,
+    0.2,
+    0.504
+   ],
+   "loc": [
+    -0.32,
+    1.05,
+    0.74
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_Monitor_Mail",
+   "prefab": "CH04_Monitor",
+   "kind": "room",
+   "bbox_min": [
+    0.0135,
+    0.95,
+    0.74
+   ],
+   "bbox_max": [
+    0.6265,
+    1.15,
+    1.244
+   ],
+   "size": [
+    0.613,
+    0.2,
+    0.504
+   ],
+   "loc": [
+    0.32,
+    1.05,
+    0.74
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_Keyboard",
+   "prefab": "CH04_Keyboard",
+   "kind": "room",
+   "bbox_min": [
+    -0.12,
+    0.495,
+    0.74
+   ],
+   "bbox_max": [
+    0.24,
+    0.625,
+    0.7745
+   ],
+   "size": [
+    0.36,
+    0.13,
+    0.0345
+   ],
+   "loc": [
+    0.06,
+    0.56,
+    0.74
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_Mouse",
+   "prefab": "CH04_Mouse",
+   "kind": "room",
+   "bbox_min": [
+    0.2874,
+    0.5023,
+    0.74
+   ],
+   "bbox_max": [
+    0.3526,
+    0.6177,
+    0.778
+   ],
+   "size": [
+    0.0652,
+    0.1154,
+    0.038
+   ],
+   "loc": [
+    0.32,
+    0.56,
+    0.74
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_DeskLamp",
+   "prefab": "CH04_DeskLamp",
+   "kind": "room",
+   "bbox_min": [
+    -0.7797,
+    0.8623,
+    0.74
+   ],
+   "bbox_max": [
+    -0.6203,
+    1.1497,
+    1.2077
+   ],
+   "size": [
+    0.1595,
+    0.2874,
+    0.4677
+   ],
+   "loc": [
+    -0.7,
+    1.07,
+    0.74
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_ArchModel",
+   "prefab": "CH04_ArchModel",
+   "kind": "room",
+   "bbox_min": [
+    -0.77,
+    0.48,
+    0.74
+   ],
+   "bbox_max": [
+    -0.15,
+    0.94,
+    0.886
+   ],
+   "size": [
+    0.62,
+    0.46,
+    0.146
+   ],
+   "loc": [
+    -0.46,
+    0.71,
+    0.74
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_AcrylicBox",
+   "prefab": "CH04_AcrylicBox",
+   "kind": "room",
+   "bbox_min": [
+    -0.582,
+    0.614,
+    0.7445
+   ],
+   "bbox_max": [
+    -0.342,
+    0.814,
+    0.8072
+   ],
+   "size": [
+    0.24,
+    0.2,
+    0.0627
+   ],
+   "loc": [
+    -0.462,
+    0.714,
+    0.7445
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_Mug",
+   "prefab": "CH04_Mug",
+   "kind": "room",
+   "bbox_min": [
+    0.64,
+    0.519,
+    0.74
+   ],
+   "bbox_max": [
+    0.741,
+    0.601,
+    0.835
+   ],
+   "size": [
+    0.101,
+    0.082,
+    0.095
+   ],
+   "loc": [
+    0.7,
+    0.56,
+    0.74
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_PhoneOnCharger",
+   "prefab": "CH04_PhoneOnCharger",
+   "kind": "room",
+   "bbox_min": [
+    0.42,
+    0.65,
+    0.74
+   ],
+   "bbox_max": [
+    0.58,
+    0.75,
+    0.7615
+   ],
+   "size": [
+    0.16,
+    0.1,
+    0.0215
+   ],
+   "loc": [
+    0.5,
+    0.7,
+    0.74
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_DeskSmallItems",
+   "prefab": "CH04_DeskSmallItems",
+   "kind": "room",
+   "bbox_min": [
+    0.4415,
+    0.8061,
+    0.74
+   ],
+   "bbox_max": [
+    0.7994,
+    1.0111,
+    0.9047
+   ],
+   "size": [
+    0.3579,
+    0.205,
+    0.1647
+   ],
+   "loc": [
+    0.62,
+    0.93,
+    0.74
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_LuckyCat",
+   "prefab": "CH04_LuckyCat",
+   "kind": "room",
+   "bbox_min": [
+    -0.145,
+    1.0575,
+    0.74
+   ],
+   "bbox_max": [
+    -0.035,
+    1.1425,
+    0.884
+   ],
+   "size": [
+    0.11,
+    0.085,
+    0.144
+   ],
+   "loc": [
+    -0.09,
+    1.1,
+    0.74
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_StickyNote",
+   "prefab": "CH04_StickyNote",
+   "kind": "room",
+   "bbox_min": [
+    0.052,
+    1.042,
+    0.74
+   ],
+   "bbox_max": [
+    0.128,
+    1.118,
+    0.7486
+   ],
+   "size": [
+    0.076,
+    0.076,
+    0.0086
+   ],
+   "loc": [
+    0.09,
+    1.08,
+    0.74
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_WorkBadge",
+   "prefab": "CH04_WorkBadge",
+   "kind": "room",
+   "bbox_min": [
+    -0.723,
+    0.413,
+    0.74
+   ],
+   "bbox_max": [
+    -0.637,
+    0.469,
+    0.7476
+   ],
+   "size": [
+    0.086,
+    0.0561,
+    0.0076
+   ],
+   "loc": [
+    -0.68,
+    0.44,
+    0.74
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_Chair",
+   "prefab": "CH04_Chair",
+   "kind": "room",
+   "bbox_min": [
+    -0.323,
+    -0.5352,
+    0.0
+   ],
+   "bbox_max": [
+    0.323,
+    0.239,
+    1.1745
+   ],
+   "size": [
+    0.646,
+    0.7742,
+    1.1745
+   ],
+   "loc": [
+    0.0,
+    -0.1,
+    0.0
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_PC",
+   "prefab": "CH04_PC",
+   "kind": "room",
+   "bbox_min": [
+    0.9,
+    0.632,
+    0.0
+   ],
+   "bbox_max": [
+    1.1,
+    1.125,
+    0.42
+   ],
+   "size": [
+    0.2,
+    0.493,
+    0.42
+   ],
+   "loc": [
+    1.0,
+    0.9,
+    0.0
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_CALock",
+   "prefab": "CH04_CALock",
+   "kind": "room",
+   "bbox_min": [
+    1.021,
+    0.62,
+    0.356
+   ],
+   "bbox_max": [
+    1.039,
+    0.675,
+    0.3652
+   ],
+   "size": [
+    0.018,
+    0.055,
+    0.0092
+   ],
+   "loc": [
+    1.03,
+    0.6535,
+    0.36
+   ],
+   "rot_deg": 90.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_ZhouDesk",
+   "prefab": "CH04_ZhouDesk",
+   "kind": "room",
+   "bbox_min": [
+    -3.0,
+    -2.8,
+    0.0
+   ],
+   "bbox_max": [
+    -1.4,
+    -2.0,
+    0.8234
+   ],
+   "size": [
+    1.6,
+    0.8,
+    0.8234
+   ],
+   "loc": [
+    -2.2,
+    -2.4,
+    0.0
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_Stool",
+   "prefab": "CH04_Stool",
+   "kind": "room",
+   "bbox_min": [
+    -2.37,
+    -3.2958,
+    0.0
+   ],
+   "bbox_max": [
+    -2.03,
+    -2.88,
+    0.46
+   ],
+   "size": [
+    0.34,
+    0.4158,
+    0.46
+   ],
+   "loc": [
+    -2.2,
+    -3.05,
+    0.0
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_LuoOffice",
+   "prefab": "CH04_LuoOffice",
+   "kind": "room",
+   "bbox_min": [
+    0.025,
+    -5.605,
+    0.0
+   ],
+   "bbox_max": [
+    3.235,
+    -2.595,
+    2.6
+   ],
+   "size": [
+    3.21,
+    3.01,
+    2.6
+   ],
+   "loc": [
+    1.63,
+    -4.1,
+    0.0
+   ],
+   "rot_deg": 180.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_EmptyWorkstation_-7.6_-7",
+   "prefab": "CH04_EmptyWorkstation",
+   "kind": "room",
+   "bbox_min": [
+    -8.3,
+    -7.35,
+    0.0
+   ],
+   "bbox_max": [
+    -6.9,
+    -6.4782,
+    1.178
+   ],
+   "size": [
+    1.4,
+    0.8718,
+    1.178
+   ],
+   "loc": [
+    -7.6,
+    -7.0,
+    0.0
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_EmptyWorkstation_-5.6_-7",
+   "prefab": "CH04_EmptyWorkstation",
+   "kind": "room",
+   "bbox_min": [
+    -6.3,
+    -7.35,
+    0.0
+   ],
+   "bbox_max": [
+    -4.9,
+    -6.4782,
+    1.178
+   ],
+   "size": [
+    1.4,
+    0.8718,
+    1.178
+   ],
+   "loc": [
+    -5.6,
+    -7.0,
+    0.0
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_EmptyWorkstation_-3.6_-7",
+   "prefab": "CH04_EmptyWorkstation",
+   "kind": "room",
+   "bbox_min": [
+    -4.3,
+    -7.35,
+    0.0
+   ],
+   "bbox_max": [
+    -2.9,
+    -6.4782,
+    1.178
+   ],
+   "size": [
+    1.4,
+    0.8718,
+    1.178
+   ],
+   "loc": [
+    -3.6,
+    -7.0,
+    0.0
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_EmptyWorkstation_-1.6_-7",
+   "prefab": "CH04_EmptyWorkstation",
+   "kind": "room",
+   "bbox_min": [
+    -2.3,
+    -7.35,
+    0.0
+   ],
+   "bbox_max": [
+    -0.9,
+    -6.4782,
+    1.178
+   ],
+   "size": [
+    1.4,
+    0.8718,
+    1.178
+   ],
+   "loc": [
+    -1.6,
+    -7.0,
+    0.0
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_EmptyWorkstation_-7.6_-8.8",
+   "prefab": "CH04_EmptyWorkstation",
+   "kind": "room",
+   "bbox_min": [
+    -8.3,
+    -9.15,
+    0.0
+   ],
+   "bbox_max": [
+    -6.9,
+    -8.2782,
+    1.178
+   ],
+   "size": [
+    1.4,
+    0.8718,
+    1.178
+   ],
+   "loc": [
+    -7.6,
+    -8.8,
+    0.0
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_EmptyWorkstation_-5.6_-8.8",
+   "prefab": "CH04_EmptyWorkstation",
+   "kind": "room",
+   "bbox_min": [
+    -6.3,
+    -9.15,
+    0.0
+   ],
+   "bbox_max": [
+    -4.9,
+    -8.2782,
+    1.178
+   ],
+   "size": [
+    1.4,
+    0.8718,
+    1.178
+   ],
+   "loc": [
+    -5.6,
+    -8.8,
+    0.0
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_EmptyWorkstation_-3.6_-8.8",
+   "prefab": "CH04_EmptyWorkstation",
+   "kind": "room",
+   "bbox_min": [
+    -4.3,
+    -9.15,
+    0.0
+   ],
+   "bbox_max": [
+    -2.9,
+    -8.2782,
+    1.178
+   ],
+   "size": [
+    1.4,
+    0.8718,
+    1.178
+   ],
+   "loc": [
+    -3.6,
+    -8.8,
+    0.0
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_EmptyWorkstation_-1.6_-8.8",
+   "prefab": "CH04_EmptyWorkstation",
+   "kind": "room",
+   "bbox_min": [
+    -2.3,
+    -9.15,
+    0.0
+   ],
+   "bbox_max": [
+    -0.9,
+    -8.2782,
+    1.178
+   ],
+   "size": [
+    1.4,
+    0.8718,
+    1.178
+   ],
+   "loc": [
+    -1.6,
+    -8.8,
+    0.0
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_Pantry",
+   "prefab": "CH04_Pantry",
+   "kind": "room",
+   "bbox_min": [
+    -8.93,
+    1.575,
+    0.0
+   ],
+   "bbox_max": [
+    -7.07,
+    2.23,
+    1.75
+   ],
+   "size": [
+    1.86,
+    0.655,
+    1.75
+   ],
+   "loc": [
+    -8.0,
+    1.9,
+    0.0
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_Plotter",
+   "prefab": "CH04_Plotter",
+   "kind": "ext",
+   "bbox_min": [
+    -3.1,
+    -13.75,
+    0.0
+   ],
+   "bbox_max": [
+    -1.8,
+    -12.897,
+    1.102
+   ],
+   "size": [
+    1.3,
+    0.853,
+    1.102
+   ],
+   "loc": [
+    -2.45,
+    -13.5,
+    0.0
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  },
+  {
+   "id": "CH04_PlotRoomProps",
+   "prefab": "CH04_PlotRoomProps",
+   "kind": "ext",
+   "bbox_min": [
+    -3.15,
+    -14.55,
+    0.0
+   ],
+   "bbox_max": [
+    -1.75,
+    -13.75,
+    0.92
+   ],
+   "size": [
+    1.4,
+    0.8,
+    0.92
+   ],
+   "loc": [
+    -2.45,
+    -14.15,
+    0.0
+   ],
+   "rot_deg": 0.0,
+   "outside_room": []
+  }
+ ],
+ "check2_screen_gap_deg": 2.376,
+ "check2_screen_gap_cm_at_1p15m": 4.77,
+ "check2_screens": {
+  "CH04_Monitor_CAD": {
+   "inst": "CH04_Monitor_CAD",
+   "W": 0.597,
+   "H": 0.336,
+   "screen_center": [
+    -0.32,
+    1.0365,
+    1.068
+   ],
+   "screen_center_local": [
+    0.0,
+    -0.0135,
+    0.328
+   ],
+   "screen_normal": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "dist_to_eye": 1.0879,
+   "dist_xy_to_eye": 1.0848,
+   "face_angle_deg": 17.677,
+   "center_z": 1.068,
+   "eye_height": 1.149999976158142,
+   "az_span_deg": [
+    -30.825,
+    -1.188
+   ],
+   "objects_in_front": {}
+  },
+  "CH04_Monitor_Mail": {
+   "inst": "CH04_Monitor_Mail",
+   "W": 0.597,
+   "H": 0.336,
+   "screen_center": [
+    0.32,
+    1.0365,
+    1.068
+   ],
+   "screen_center_local": [
+    0.0,
+    -0.0135,
+    0.328
+   ],
+   "screen_normal": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "dist_to_eye": 1.0879,
+   "dist_xy_to_eye": 1.0848,
+   "face_angle_deg": 17.677,
+   "center_z": 1.068,
+   "eye_height": 1.149999976158142,
+   "az_span_deg": [
+    1.188,
+    30.825
+   ],
+   "objects_in_front": {}
+  }
+ },
+ "check3_sightlines": {
+  "CH04_Monitor_CAD": {
+   "target": "CH04_Monitor_CAD",
+   "samples": 35,
+   "blocked": 0,
+   "blocked_pct": 0.0,
+   "blockers": {}
+  },
+  "CH04_Monitor_CAD__incl_chair": {
+   "target": "CH04_Monitor_CAD",
+   "samples": 35,
+   "blocked": 0,
+   "blocked_pct": 0.0,
+   "blockers": {}
+  },
+  "CH04_Monitor_Mail": {
+   "target": "CH04_Monitor_Mail",
+   "samples": 35,
+   "blocked": 0,
+   "blocked_pct": 0.0,
+   "blockers": {}
+  },
+  "CH04_Monitor_Mail__incl_chair": {
+   "target": "CH04_Monitor_Mail",
+   "samples": 35,
+   "blocked": 0,
+   "blocked_pct": 0.0,
+   "blockers": {}
+  },
+  "archmodel_courtyard": {
+   "target": "archmodel_courtyard",
+   "samples": 36,
+   "blocked": 0,
+   "blocked_pct": 0.0,
+   "blockers": {}
+  },
+  "archmodel_courtyard__incl_chair": {
+   "target": "archmodel_courtyard",
+   "samples": 36,
+   "blocked": 0,
+   "blocked_pct": 0.0,
+   "blockers": {}
+  },
+  "archmodel_courtyard__glass_solid": {
+   "target": "archmodel_courtyard",
+   "samples": 36,
+   "blocked": 36,
+   "blocked_pct": 100.0,
+   "blockers": {
+    "Acrylic_WallS @ CH04_AcrylicBox": 24,
+    "Acrylic_Bottom @ CH04_AcrylicBox": 12
+   }
+  },
+  "luo_office_door": {
+   "target": "luo_office_door",
+   "samples": 35,
+   "blocked": 35,
+   "blocked_pct": 100.0,
+   "blockers": {
+    "LuoOffice_MulNegY_4 @ CH04_LuoOffice": 35
+   }
+  },
+  "luo_office_door__incl_chair": {
+   "target": "luo_office_door",
+   "samples": 35,
+   "blocked": 35,
+   "blocked_pct": 100.0,
+   "blockers": {
+    "LuoOffice_MulNegY_4 @ CH04_LuoOffice": 35
+   }
+  },
+  "luo_office_door__glass_solid": {
+   "target": "luo_office_door",
+   "samples": 35,
+   "blocked": 35,
+   "blocked_pct": 100.0,
+   "blockers": {
+    "LuoOffice_MulNegY_4 @ CH04_LuoOffice": 35
+   }
+  },
+  "luo_office_door__from_standing": {
+   "target": "luo_office_door_from_standing",
+   "samples": 35,
+   "blocked": 35,
+   "blocked_pct": 100.0,
+   "blockers": {
+    "LuoOffice_MulNegY_4 @ CH04_LuoOffice": 20,
+    "LuoOffice_MulPosX_2 @ CH04_LuoOffice": 15
+   },
+   "origin": [
+    0.0,
+    -1.3,
+    1.62
+   ]
+  },
+  "zhou_stool": {
+   "target": "zhou_stool",
+   "samples": 36,
+   "blocked": 36,
+   "blocked_pct": 100.0,
+   "blockers": {
+    "Desk_EdgeBack @ CH04_ZhouDesk": 30,
+    "Desk_EdgeRight @ CH04_ZhouDesk": 6
+   }
+  },
+  "zhou_stool__incl_chair": {
+   "target": "zhou_stool",
+   "samples": 36,
+   "blocked": 36,
+   "blocked_pct": 100.0,
+   "blockers": {
+    "Desk_EdgeBack @ CH04_ZhouDesk": 30,
+    "Desk_EdgeRight @ CH04_ZhouDesk": 6
+   }
+  }
+ },
+ "check3_note": "无 __incl_chair 后缀 = 隐藏玩家座椅（任务书允许实现方隐藏）；__glass_solid = 玻璃也算遮挡；屏幕/院子两条目标已忽略「目标自身」的遮挡",
+ "check4_desktop_items": [
+  {
+   "inst": "CH04_Keyboard",
+   "bbox_min": [
+    -0.12,
+    0.495,
+    0.74
+   ],
+   "bbox_max": [
+    0.24,
+    0.625,
+    0.7745
+   ],
+   "bottom_z": 0.74,
+   "contact_parts": [
+    "Keyboard_Case"
+   ],
+   "contact_bbox_min": [
+    -0.12,
+    0.495,
+    0.74
+   ],
+   "contact_bbox_max": [
+    0.24,
+    0.625,
+    0.764
+   ],
+   "in_desk_x": true,
+   "in_desk_y": true,
+   "on_desk_z": true,
+   "overhang_x_m": 0.0,
+   "overhang_y_m": 0.0,
+   "aabb_overhang_x_m": 0.0,
+   "aabb_overhang_y_m": 0.0
+  },
+  {
+   "inst": "CH04_Mouse",
+   "bbox_min": [
+    0.2874,
+    0.5023,
+    0.74
+   ],
+   "bbox_max": [
+    0.3526,
+    0.6177,
+    0.778
+   ],
+   "bottom_z": 0.74,
+   "contact_parts": [
+    "Mouse_Shell"
+   ],
+   "contact_bbox_min": [
+    0.2874,
+    0.5023,
+    0.74
+   ],
+   "contact_bbox_max": [
+    0.3526,
+    0.6177,
+    0.778
+   ],
+   "in_desk_x": true,
+   "in_desk_y": true,
+   "on_desk_z": true,
+   "overhang_x_m": 0.0,
+   "overhang_y_m": 0.0,
+   "aabb_overhang_x_m": 0.0,
+   "aabb_overhang_y_m": 0.0
+  },
+  {
+   "inst": "CH04_DeskLamp",
+   "bbox_min": [
+    -0.7797,
+    0.8623,
+    0.74
+   ],
+   "bbox_max": [
+    -0.6203,
+    1.1497,
+    1.2077
+   ],
+   "bottom_z": 0.74,
+   "contact_parts": [
+    "Lamp_Base"
+   ],
+   "contact_bbox_min": [
+    -0.7797,
+    0.9903,
+    0.74
+   ],
+   "contact_bbox_max": [
+    -0.6203,
+    1.1497,
+    0.76
+   ],
+   "in_desk_x": true,
+   "in_desk_y": true,
+   "on_desk_z": true,
+   "overhang_x_m": 0.0,
+   "overhang_y_m": 0.0,
+   "aabb_overhang_x_m": 0.0,
+   "aabb_overhang_y_m": 0.0
+  },
+  {
+   "inst": "CH04_ArchModel",
+   "bbox_min": [
+    -0.77,
+    0.48,
+    0.74
+   ],
+   "bbox_max": [
+    -0.15,
+    0.94,
+    0.886
+   ],
+   "bottom_z": 0.74,
+   "contact_parts": [
+    "ArchModel_Base"
+   ],
+   "contact_bbox_min": [
+    -0.77,
+    0.48,
+    0.74
+   ],
+   "contact_bbox_max": [
+    -0.15,
+    0.94,
+    0.744
+   ],
+   "in_desk_x": true,
+   "in_desk_y": true,
+   "on_desk_z": true,
+   "overhang_x_m": 0.0,
+   "overhang_y_m": 0.0,
+   "aabb_overhang_x_m": 0.0,
+   "aabb_overhang_y_m": 0.0
+  },
+  {
+   "inst": "CH04_AcrylicBox",
+   "bbox_min": [
+    -0.582,
+    0.614,
+    0.7445
+   ],
+   "bbox_max": [
+    -0.342,
+    0.814,
+    0.8072
+   ],
+   "bottom_z": 0.7445,
+   "contact_parts": [],
+   "contact_bbox_min": [
+    -0.582,
+    0.614,
+    0.7445
+   ],
+   "contact_bbox_max": [
+    -0.582,
+    0.614,
+    0.7445
+   ],
+   "in_desk_x": true,
+   "in_desk_y": true,
+   "on_desk_z": false,
+   "overhang_x_m": 0.0,
+   "overhang_y_m": 0.0,
+   "aabb_overhang_x_m": 0.0,
+   "aabb_overhang_y_m": 0.0
+  },
+  {
+   "inst": "CH04_Mug",
+   "bbox_min": [
+    0.64,
+    0.519,
+    0.74
+   ],
+   "bbox_max": [
+    0.741,
+    0.601,
+    0.835
+   ],
+   "bottom_z": 0.74,
+   "contact_parts": [
+    "Mug_Body"
+   ],
+   "contact_bbox_min": [
+    0.659,
+    0.519,
+    0.74
+   ],
+   "contact_bbox_max": [
+    0.741,
+    0.601,
+    0.835
+   ],
+   "in_desk_x": true,
+   "in_desk_y": true,
+   "on_desk_z": true,
+   "overhang_x_m": 0.0,
+   "overhang_y_m": 0.0,
+   "aabb_overhang_x_m": 0.0,
+   "aabb_overhang_y_m": 0.0
+  },
+  {
+   "inst": "CH04_PhoneOnCharger",
+   "bbox_min": [
+    0.42,
+    0.65,
+    0.74
+   ],
+   "bbox_max": [
+    0.58,
+    0.75,
+    0.7615
+   ],
+   "bottom_z": 0.74,
+   "contact_parts": [
+    "Charger_Pad"
+   ],
+   "contact_bbox_min": [
+    0.45,
+    0.65,
+    0.74
+   ],
+   "contact_bbox_max": [
+    0.55,
+    0.75,
+    0.752
+   ],
+   "in_desk_x": true,
+   "in_desk_y": true,
+   "on_desk_z": true,
+   "overhang_x_m": 0.0,
+   "overhang_y_m": 0.0,
+   "aabb_overhang_x_m": 0.0,
+   "aabb_overhang_y_m": 0.0
+  },
+  {
+   "inst": "CH04_DeskSmallItems",
+   "bbox_min": [
+    0.4415,
+    0.8061,
+    0.74
+   ],
+   "bbox_max": [
+    0.7994,
+    1.0111,
+    0.9047
+   ],
+   "bottom_z": 0.74,
+   "contact_parts": [
+    "Desk_SmallItems"
+   ],
+   "contact_bbox_min": [
+    0.4415,
+    0.8061,
+    0.74
+   ],
+   "contact_bbox_max": [
+    0.7994,
+    1.0111,
+    0.9047
+   ],
+   "in_desk_x": true,
+   "in_desk_y": true,
+   "on_desk_z": true,
+   "overhang_x_m": 0.0,
+   "overhang_y_m": 0.0,
+   "aabb_overhang_x_m": 0.0,
+   "aabb_overhang_y_m": 0.0
+  },
+  {
+   "inst": "CH04_LuckyCat",
+   "bbox_min": [
+    -0.145,
+    1.0575,
+    0.74
+   ],
+   "bbox_max": [
+    -0.035,
+    1.1425,
+    0.884
+   ],
+   "bottom_z": 0.74,
+   "contact_parts": [
+    "Cat_Base"
+   ],
+   "contact_bbox_min": [
+    -0.145,
+    1.0575,
+    0.74
+   ],
+   "contact_bbox_max": [
+    -0.035,
+    1.1425,
+    0.75
+   ],
+   "in_desk_x": true,
+   "in_desk_y": true,
+   "on_desk_z": true,
+   "overhang_x_m": 0.0,
+   "overhang_y_m": 0.0,
+   "aabb_overhang_x_m": 0.0,
+   "aabb_overhang_y_m": 0.0
+  },
+  {
+   "inst": "CH04_StickyNote",
+   "bbox_min": [
+    0.052,
+    1.042,
+    0.74
+   ],
+   "bbox_max": [
+    0.128,
+    1.118,
+    0.7486
+   ],
+   "bottom_z": 0.74,
+   "contact_parts": [
+    "Sheet"
+   ],
+   "contact_bbox_min": [
+    0.052,
+    1.042,
+    0.74
+   ],
+   "contact_bbox_max": [
+    0.128,
+    1.118,
+    0.7486
+   ],
+   "in_desk_x": true,
+   "in_desk_y": true,
+   "on_desk_z": true,
+   "overhang_x_m": 0.0,
+   "overhang_y_m": 0.0,
+   "aabb_overhang_x_m": 0.0,
+   "aabb_overhang_y_m": 0.0
+  },
+  {
+   "inst": "CH04_WorkBadge",
+   "bbox_min": [
+    -0.723,
+    0.413,
+    0.74
+   ],
+   "bbox_max": [
+    -0.637,
+    0.469,
+    0.7476
+   ],
+   "bottom_z": 0.74,
+   "contact_parts": [
+    "Badge_ClipLip",
+    "Card"
+   ],
+   "contact_bbox_min": [
+    -0.723,
+    0.413,
+    0.74
+   ],
+   "contact_bbox_max": [
+    -0.637,
+    0.469,
+    0.746
+   ],
+   "in_desk_x": true,
+   "in_desk_y": true,
+   "on_desk_z": true,
+   "overhang_x_m": 0.0,
+   "overhang_y_m": 0.0,
+   "aabb_overhang_x_m": 0.0,
+   "aabb_overhang_y_m": 0.0
+  }
+ ],
+ "check4_desktop_overlaps": [
+  {
+   "a": "CH04_DeskLamp",
+   "b": "CH04_ArchModel",
+   "instance_aabb_overlap": [
+    0.1497,
+    0.0777,
+    0.146
+   ],
+   "part_overlaps": [],
+   "real_mesh_intersections": 0
+  },
+  {
+   "a": "CH04_ArchModel",
+   "b": "CH04_AcrylicBox",
+   "instance_aabb_overlap": [
+    0.24,
+    0.2,
+    0.0627
+   ],
+   "part_overlaps": [
+    {
+     "part_a": "ArchModel_CourtRubble",
+     "part_b": "Acrylic_Bottom",
+     "overlap": [
+      0.2248,
+      0.1905,
+      0.0019
+     ],
+     "tri": 592
+    },
+    {
+     "part_a": "ArchModel_CourtRubble",
+     "part_b": "Acrylic_GlueStrands",
+     "overlap": [
+      0.2248,
+      0.1898,
+      0.0071
+     ],
+     "tri": 0
+    },
+    {
+     "part_a": "ArchModel_CourtRubble",
+     "part_b": "Acrylic_WallS",
+     "overlap": [
+      0.2248,
+      0.002,
+      0.0085
+     ],
+     "tri": 47
+    },
+    {
+     "part_a": "ArchModel_Ramp",
+     "part_b": "Acrylic_Bottom",
+     "overlap": [
+      0.028,
+      0.1401,
+      0.002
+     ],
+     "tri": 16
+    },
+    {
+     "part_a": "ArchModel_TreeBranches",
+     "part_b": "Acrylic_GlueStrands",
+     "overlap": [
+      0.0416,
+      0.0359,
+      0.024
+     ],
+     "tri": 0
+    },
+    {
+     "part_a": "ArchModel_TreeCanopy",
+     "part_b": "Acrylic_GlueStrands",
+     "overlap": [
+      0.1339,
+      0.1176,
+      0.0169
+     ],
+     "tri": 0
+    },
+    {
+     "part_a": "ArchModel_TreeTrunk",
+     "part_b": "Acrylic_Bottom",
+     "overlap": [
+      0.012,
+      0.012,
+      0.002
+     ],
+     "tri": 24
+    },
+    {
+     "part_a": "ArchModel_TreeTrunk",
+     "part_b": "Acrylic_GlueStrands",
+     "overlap": [
+      0.012,
+      0.012,
+      0.0461
+     ],
+     "tri": 0
+    },
+    {
+     "part_a": "ArchModel_Wall_E",
+     "part_b": "Acrylic_Bottom",
+     "overlap": [
+      0.003,
+      0.16,
+      0.002
+     ],
+     "tri": 8
+    },
+    {
+     "part_a": "ArchModel_Wall_E",
+     "part_b": "Acrylic_GlueStrands",
+     "overlap": [
+      0.003,
+      0.16,
+      0.0081
+     ],
+     "tri": 0
+    },
+    {
+     "part_a": "ArchModel_Wall_N",
+     "part_b": "Acrylic_Bottom",
+     "overlap": [
+      0.216,
+      0.003,
+      0.002
+     ],
+     "tri": 8
+    },
+    {
+     "part_a": "ArchModel_Wall_N",
+     "part_b": "Acrylic_GlueStrands",
+     "overlap": [
+      0.216,
+      0.003,
+      0.0081
+     ],
+     "tri": 0
+    },
+    {
+     "part_a": "ArchModel_Wall_S",
+     "part_b": "Acrylic_Bottom",
+     "overlap": [
+      0.2043,
+      0.025,
+      0.002
+     ],
+     "tri": 8
+    },
+    {
+     "part_a": "ArchModel_Wall_S",
+     "part_b": "Acrylic_GlueStrands",
+     "overlap": [
+      0.2043,
+      0.025,
+      0.0081
+     ],
+     "tri": 0
+    },
+    {
+     "part_a": "ArchModel_Wall_S",
+     "part_b": "Acrylic_WallS",
+     "overlap": [
+      0.2043,
+      0.001,
+      0.0095
+     ],
+     "tri": 5
+    },
+    {
+     "part_a": "ArchModel_Wall_W1",
+     "part_b": "Acrylic_Bottom",
+     "overlap": [
+      0.0051,
+      0.0321,
+      0.002
+     ],
+     "tri": 8
+    },
+    {
+     "part_a": "ArchModel_Wall_W1",
+     "part_b": "Acrylic_GlueStrands",
+     "overlap": [
+      0.0051,
+      0.0321,
+      0.0081
+     ],
+     "tri": 0
+    },
+    {
+     "part_a": "ArchModel_Wall_W2",
+     "part_b": "Acrylic_Bottom",
+     "overlap": [
+      0.0105,
+      0.1143,
+      0.002
+     ],
+     "tri": 8
+    },
+    {
+     "part_a": "ArchModel_Wall_W2",
+     "part_b": "Acrylic_GlueStrands",
+     "overlap": [
+      0.0105,
+      0.1143,
+      0.0081
+     ],
+     "tri": 0
+    },
+    {
+     "part_a": "ArchModel_WingE_Floor",
+     "part_b": "Acrylic_Bottom",
+     "overlap": [
+      0.008,
+      0.163,
+      0.0015
+     ],
+     "tri": 6
+    },
+    {
+     "part_a": "ArchModel_WingE_SouthWall",
+     "part_b": "Acrylic_Bottom",
+     "overlap": [
+      0.011,
+      0.003,
+      0.002
+     ],
+     "tri": 8
+    },
+    {
+     "part_a": "ArchModel_WingE_SouthWall",
+     "part_b": "Acrylic_GlueStrands",
+     "overlap": [
+      0.0101,
+      0.003,
+      0.0593
+     ],
+     "tri": 0
+    },
+    {
+     "part_a": "ArchModel_WingE_SouthWall",
+     "part_b": "Acrylic_WallE",
+     "overlap": [
+      0.002,
+      0.003,
+      0.058
+     ],
+     "tri": 8
+    },
+    {
+     "part_a": "ArchModel_WingE_WestWall",
+     "part_b": "Acrylic_Bottom",
+     "overlap": [
+      0.003,
+      0.166,
+      0.002
+     ],
+     "tri": 12
+    },
+    {
+     "part_a": "ArchModel_WingE_WestWall",
+     "part_b": "Acrylic_GlueStrands",
+     "overlap": [
+      0.003,
+      0.166,
+      0.0593
+     ],
+     "tri": 0
+    },
+    {
+     "part_a": "ArchModel_WingN_EastWall",
+     "part_b": "Acrylic_Bottom",
+     "overlap": [
+      0.003,
+      0.011,
+      0.002
+     ],
+     "tri": 8
+    },
+    {
+     "part_a": "ArchModel_WingN_EastWall",
+     "part_b": "Acrylic_GlueStrands",
+     "overlap": [
+      0.003,
+      0.0101,
+      0.0593
+     ],
+     "tri": 0
+    },
+    {
+     "part_a": "ArchModel_WingN_EastWall",
+     "part_b": "Acrylic_WallN",
+     "overlap": [
+      0.003,
+      0.002,
+      0.058
+     ],
+     "tri": 8
+    },
+    {
+     "part_a": "ArchModel_WingN_Floor",
+     "part_b": "Acrylic_Bottom",
+     "overlap": [
+      0.226,
+      0.008,
+      0.0015
+     ],
+     "tri": 6
+    },
+    {
+     "part_a": "ArchModel_WingN_SouthWall",
+     "part_b": "Acrylic_Bottom",
+     "overlap": [
+      0.229,
+      0.003,
+      0.002
+     ],
+     "tri": 12
+    },
+    {
+     "part_a": "ArchModel_WingN_SouthWall",
+     "part_b": "Acrylic_GlueStrands",
+     "overlap": [
+      0.2274,
+      0.003,
+      0.0593
+     ],
+     "tri": 0
+    },
+    {
+     "part_a": "ArchModel_WingN_SouthWall",
+     "part_b": "Acrylic_WallW",
+     "overlap": [
+      0.002,
+      0.003,
+      0.058
+     ],
+     "tri": 16
+    }
+   ],
+   "real_mesh_intersections": 19
+  }
+ ],
+ "check4_monitor_bases": [
+  {
+   "inst": "CH04_Monitor_CAD",
+   "bbox_min": [
+    -0.44,
+    0.95,
+    0.74
+   ],
+   "bbox_max": [
+    -0.2,
+    1.15,
+    0.758
+   ],
+   "bottom_z": 0.74,
+   "in_desk_x": true,
+   "in_desk_y": true,
+   "on_desk_z": true,
+   "overhang_x_m": 0.0,
+   "overhang_y_m": 0.0
+  },
+  {
+   "inst": "CH04_Monitor_Mail",
+   "bbox_min": [
+    0.2,
+    0.95,
+    0.74
+   ],
+   "bbox_max": [
+    0.44,
+    1.15,
+    0.758
+   ],
+   "bottom_z": 0.74,
+   "in_desk_x": true,
+   "in_desk_y": true,
+   "on_desk_z": true,
+   "overhang_x_m": 0.0,
+   "overhang_y_m": 0.0
+  }
+ ],
+ "check5_window": {
+  "window_bbox_min": [
+   3.25,
+   -10.0,
+   0.0
+  ],
+  "window_bbox_max": [
+   3.6,
+   4.03,
+   3.2
+  ],
+  "window_x_range": [
+   3.25,
+   3.6
+  ],
+  "room_east_inner_x": 3.4,
+  "glass_union_y": [
+   -5.97,
+   3.97
+  ],
+  "glass_union_z": [
+   0.12,
+   2.95
+  ],
+  "glass_union_x": [
+   3.444,
+   3.456
+  ],
+  "glass_segments": 5,
+  "glass_covers_spec_y": false,
+  "glass_y_gap_to_spec": [
+   0.03,
+   0.03
+  ],
+  "gap_north_glass_to_room_north_y_m": 0.03,
+  "gap_south_glass_to_room_south_y_m": 4.03,
+  "gap_top_glass_to_ceiling_m": 0.25,
+  "gap_bottom_glass_to_floor_m": 0.12,
+  "glass_intrudes_into_room_m": -0.044,
+  "sill_bbox": [
+   3.25,
+   -6.0,
+   0.12,
+   3.4,
+   4.0,
+   0.15
+  ],
+  "sill_intrude_into_room_m": 0.15,
+  "glass_vs_frame_overlaps": [
+   [
+    "Window_Rail_Top",
+    "Window_Glass_01",
+    [
+     0.012,
+     1.94,
+     0.06
+    ]
+   ],
+   [
+    "Window_Rail_Top",
+    "Window_Glass_02",
+    [
+     0.012,
+     1.94,
+     0.06
+    ]
+   ],
+   [
+    "Window_Rail_Top",
+    "Window_Glass_03",
+    [
+     0.012,
+     1.94,
+     0.06
+    ]
+   ],
+   [
+    "Window_Rail_Top",
+    "Window_Glass_04",
+    [
+     0.012,
+     1.94,
+     0.06
+    ]
+   ],
+   [
+    "Window_Rail_Top",
+    "Window_Glass_05",
+    [
+     0.012,
+     1.94,
+     0.06
+    ]
+   ]
+  ],
+  "backdrop_bbox": [
+   7.1257,
+   -9.0042,
+   0.0,
+   9.01,
+   7.0042,
+   6.5
+  ],
+  "backdrop_nearest_x": 7.1257,
+  "backdrop_gap_to_window_wall_m": 3.5257,
+  "backdrop_gap_from_room_inner_x_m": 3.7257
+ },
+ "check6_far_area": {
+  "instances": [
+   {
+    "inst": "CH04_ZhouDesk",
+    "bbox_min": [
+     -3.0,
+     -2.8,
+     0.0
+    ],
+    "bbox_max": [
+     -1.4,
+     -2.0,
+     0.8234
+    ],
+    "gap_west": 6.0,
+    "gap_east": 4.8,
+    "gap_south": 7.2,
+    "gap_north": 6.0,
+    "dist_to_seat": 0.0
+   },
+   {
+    "inst": "CH04_Stool",
+    "bbox_min": [
+     -2.37,
+     -3.2958,
+     0.0
+    ],
+    "bbox_max": [
+     -2.03,
+     -2.88,
+     0.46
+    ],
+    "gap_west": 6.63,
+    "gap_east": 5.43,
+    "gap_south": 6.7042,
+    "gap_north": 6.88,
+    "dist_to_seat": 0.0
+   },
+   {
+    "inst": "CH04_LuoOffice",
+    "bbox_min": [
+     0.025,
+     -5.605,
+     0.0
+    ],
+    "bbox_max": [
+     3.235,
+     -2.595,
+     2.6
+    ],
+    "gap_west": 9.025,
+    "gap_east": 0.165,
+    "gap_south": 4.395,
+    "gap_north": 6.595,
+    "dist_to_seat": 0.025
+   },
+   {
+    "inst": "CH04_EmptyWorkstation_-7.6_-7",
+    "bbox_min": [
+     -8.3,
+     -7.35,
+     0.0
+    ],
+    "bbox_max": [
+     -6.9,
+     -6.4782,
+     1.178
+    ],
+    "gap_west": 0.7,
+    "gap_east": 10.3,
+    "gap_south": 2.65,
+    "gap_north": 10.4782,
+    "dist_to_seat": 0.0
+   },
+   {
+    "inst": "CH04_EmptyWorkstation_-5.6_-7",
+    "bbox_min": [
+     -6.3,
+     -7.35,
+     0.0
+    ],
+    "bbox_max": [
+     -4.9,
+     -6.4782,
+     1.178
+    ],
+    "gap_west": 2.7,
+    "gap_east": 8.3,
+    "gap_south": 2.65,
+    "gap_north": 10.4782,
+    "dist_to_seat": 0.0
+   },
+   {
+    "inst": "CH04_EmptyWorkstation_-3.6_-7",
+    "bbox_min": [
+     -4.3,
+     -7.35,
+     0.0
+    ],
+    "bbox_max": [
+     -2.9,
+     -6.4782,
+     1.178
+    ],
+    "gap_west": 4.7,
+    "gap_east": 6.3,
+    "gap_south": 2.65,
+    "gap_north": 10.4782,
+    "dist_to_seat": 0.0
+   },
+   {
+    "inst": "CH04_EmptyWorkstation_-1.6_-7",
+    "bbox_min": [
+     -2.3,
+     -7.35,
+     0.0
+    ],
+    "bbox_max": [
+     -0.9,
+     -6.4782,
+     1.178
+    ],
+    "gap_west": 6.7,
+    "gap_east": 4.3,
+    "gap_south": 2.65,
+    "gap_north": 10.4782,
+    "dist_to_seat": 0.0
+   },
+   {
+    "inst": "CH04_EmptyWorkstation_-7.6_-8.8",
+    "bbox_min": [
+     -8.3,
+     -9.15,
+     0.0
+    ],
+    "bbox_max": [
+     -6.9,
+     -8.2782,
+     1.178
+    ],
+    "gap_west": 0.7,
+    "gap_east": 10.3,
+    "gap_south": 0.85,
+    "gap_north": 12.2782,
+    "dist_to_seat": 0.0
+   },
+   {
+    "inst": "CH04_EmptyWorkstation_-5.6_-8.8",
+    "bbox_min": [
+     -6.3,
+     -9.15,
+     0.0
+    ],
+    "bbox_max": [
+     -4.9,
+     -8.2782,
+     1.178
+    ],
+    "gap_west": 2.7,
+    "gap_east": 8.3,
+    "gap_south": 0.85,
+    "gap_north": 12.2782,
+    "dist_to_seat": 0.0
+   },
+   {
+    "inst": "CH04_EmptyWorkstation_-3.6_-8.8",
+    "bbox_min": [
+     -4.3,
+     -9.15,
+     0.0
+    ],
+    "bbox_max": [
+     -2.9,
+     -8.2782,
+     1.178
+    ],
+    "gap_west": 4.7,
+    "gap_east": 6.3,
+    "gap_south": 0.85,
+    "gap_north": 12.2782,
+    "dist_to_seat": 0.0
+   },
+   {
+    "inst": "CH04_EmptyWorkstation_-1.6_-8.8",
+    "bbox_min": [
+     -2.3,
+     -9.15,
+     0.0
+    ],
+    "bbox_max": [
+     -0.9,
+     -8.2782,
+     1.178
+    ],
+    "gap_west": 6.7,
+    "gap_east": 4.3,
+    "gap_south": 0.85,
+    "gap_north": 12.2782,
+    "dist_to_seat": 0.0
+   },
+   {
+    "inst": "CH04_Pantry",
+    "bbox_min": [
+     -8.93,
+     1.575,
+     0.0
+    ],
+    "bbox_max": [
+     -7.07,
+     2.23,
+     1.75
+    ],
+    "gap_west": 0.07,
+    "gap_east": 10.47,
+    "gap_south": 11.575,
+    "gap_north": 1.77,
+    "dist_to_seat": 1.575
+   }
+  ],
+  "overlaps": []
+ },
+ "check7_acrylic_box": {
+  "box_bbox_min": [
+   -0.582,
+   0.614,
+   0.7445
+  ],
+  "box_bbox_max": [
+   -0.342,
+   0.814,
+   0.8072
+  ],
+  "box_size": [
+   0.24,
+   0.2,
+   0.0627
+  ],
+  "box_inner_x": [
+   -0.58,
+   -0.344
+  ],
+  "box_inner_y": [
+   0.616,
+   0.812
+  ],
+  "courtyard_socket_world": [
+   -0.462,
+   0.714,
+   0.7445
+  ],
+  "courtyard_wall_bbox_x": [
+   -0.575,
+   -0.353
+  ],
+  "courtyard_wall_bbox_y": [
+   0.615,
+   0.803
+  ],
+  "courtyard_wall_bbox_z": [
+   0.744,
+   0.756
+  ],
+  "courtyard_wall_size": [
+   0.222,
+   0.188,
+   0.012
+  ],
+  "courtyard_covered_x": true,
+  "courtyard_covered_y": true,
+  "margin_x": [
+   -0.007,
+   -0.011
+  ],
+  "margin_y": [
+   -0.001,
+   -0.011
+  ],
+  "tree_canopy_bbox": [
+   -0.5162,
+   0.663,
+   0.7904,
+   -0.3823,
+   0.7806,
+   0.884
+  ],
+  "tree_trunk_bbox": [
+   -0.456,
+   0.718,
+   0.744,
+   -0.444,
+   0.73,
+   0.794
+  ],
+  "court_paving_bbox": [
+   -0.574,
+   0.616,
+   0.744,
+   -0.354,
+   0.802,
+   0.7445
+  ],
+  "model_base_bbox": [
+   -0.77,
+   0.48,
+   0.74,
+   -0.15,
+   0.94,
+   0.744
+  ],
+  "tree_top_z": 0.884,
+  "box_top_z": 0.8072,
+  "tree_above_box_top_m": 0.0768,
+  "box_vs_model_mesh_collisions": [
+   {
+    "box_part": "Acrylic_Bottom",
+    "model_part": "ArchModel_CourtRubble",
+    "bbox_overlap": [
+     0.2248,
+     0.1905,
+     0.0019
+    ],
+    "surface_crossings": 592
+   },
+   {
+    "box_part": "Acrylic_Bottom",
+    "model_part": "ArchModel_Ramp",
+    "bbox_overlap": [
+     0.028,
+     0.1401,
+     0.002
+    ],
+    "surface_crossings": 16
+   },
+   {
+    "box_part": "Acrylic_Bottom",
+    "model_part": "ArchModel_TreeTrunk",
+    "bbox_overlap": [
+     0.012,
+     0.012,
+     0.002
+    ],
+    "surface_crossings": 24
+   },
+   {
+    "box_part": "Acrylic_Bottom",
+    "model_part": "ArchModel_Wall_E",
+    "bbox_overlap": [
+     0.003,
+     0.16,
+     0.002
+    ],
+    "surface_crossings": 8
+   },
+   {
+    "box_part": "Acrylic_Bottom",
+    "model_part": "ArchModel_Wall_N",
+    "bbox_overlap": [
+     0.216,
+     0.003,
+     0.002
+    ],
+    "surface_crossings": 8
+   },
+   {
+    "box_part": "Acrylic_Bottom",
+    "model_part": "ArchModel_Wall_S",
+    "bbox_overlap": [
+     0.2043,
+     0.025,
+     0.002
+    ],
+    "surface_crossings": 8
+   },
+   {
+    "box_part": "Acrylic_Bottom",
+    "model_part": "ArchModel_Wall_W1",
+    "bbox_overlap": [
+     0.0051,
+     0.0321,
+     0.002
+    ],
+    "surface_crossings": 8
+   },
+   {
+    "box_part": "Acrylic_Bottom",
+    "model_part": "ArchModel_Wall_W2",
+    "bbox_overlap": [
+     0.0105,
+     0.1143,
+     0.002
+    ],
+    "surface_crossings": 8
+   },
+   {
+    "box_part": "Acrylic_Bottom",
+    "model_part": "ArchModel_WingE_Floor",
+    "bbox_overlap": [
+     0.008,
+     0.163,
+     0.0015
+    ],
+    "surface_crossings": 6
+   },
+   {
+    "box_part": "Acrylic_Bottom",
+    "model_part": "ArchModel_WingE_SouthWall",
+    "bbox_overlap": [
+     0.011,
+     0.003,
+     0.002
+    ],
+    "surface_crossings": 8
+   },
+   {
+    "box_part": "Acrylic_Bottom",
+    "model_part": "ArchModel_WingE_WestWall",
+    "bbox_overlap": [
+     0.003,
+     0.166,
+     0.002
+    ],
+    "surface_crossings": 12
+   },
+   {
+    "box_part": "Acrylic_Bottom",
+    "model_part": "ArchModel_WingN_EastWall",
+    "bbox_overlap": [
+     0.003,
+     0.011,
+     0.002
+    ],
+    "surface_crossings": 8
+   },
+   {
+    "box_part": "Acrylic_Bottom",
+    "model_part": "ArchModel_WingN_Floor",
+    "bbox_overlap": [
+     0.226,
+     0.008,
+     0.0015
+    ],
+    "surface_crossings": 6
+   },
+   {
+    "box_part": "Acrylic_Bottom",
+    "model_part": "ArchModel_WingN_SouthWall",
+    "bbox_overlap": [
+     0.229,
+     0.003,
+     0.002
+    ],
+    "surface_crossings": 12
+   },
+   {
+    "box_part": "Acrylic_Bottom",
+    "model_part": "COL_ArchModel_Tree",
+    "bbox_overlap": [
+     0.14,
+     0.14,
+     0.002
+    ],
+    "surface_crossings": 8
+   },
+   {
+    "box_part": "Acrylic_WallE",
+    "model_part": "ArchModel_WingE_SouthWall",
+    "bbox_overlap": [
+     0.002,
+     0.003,
+     0.058
+    ],
+    "surface_crossings": 8
+   },
+   {
+    "box_part": "Acrylic_WallN",
+    "model_part": "ArchModel_WingN_EastWall",
+    "bbox_overlap": [
+     0.003,
+     0.002,
+     0.058
+    ],
+    "surface_crossings": 8
+   },
+   {
+    "box_part": "Acrylic_WallS",
+    "model_part": "ArchModel_CourtRubble",
+    "bbox_overlap": [
+     0.2248,
+     0.002,
+     0.0085
+    ],
+    "surface_crossings": 47
+   },
+   {
+    "box_part": "Acrylic_WallS",
+    "model_part": "ArchModel_Wall_S",
+    "bbox_overlap": [
+     0.2043,
+     0.001,
+     0.0095
+    ],
+    "surface_crossings": 5
+   },
+   {
+    "box_part": "Acrylic_WallW",
+    "model_part": "ArchModel_WingN_SouthWall",
+    "bbox_overlap": [
+     0.002,
+     0.003,
+     0.058
+    ],
+    "surface_crossings": 16
+   },
+   {
+    "box_part": "COL_AcrylicBox",
+    "model_part": "ArchModel_CourtRubble",
+    "bbox_overlap": [
+     0.2248,
+     0.1905,
+     0.0104
+    ],
+    "surface_crossings": 5
+   },
+   {
+    "box_part": "COL_AcrylicBox",
+    "model_part": "ArchModel_Ramp",
+    "bbox_overlap": [
+     0.028,
+     0.1401,
+     0.002
+    ],
+    "surface_crossings": 10
+   },
+   {
+    "box_part": "COL_AcrylicBox",
+    "model_part": "ArchModel_TreeBranches",
+    "bbox_overlap": [
+     0.0416,
+     0.0359,
+     0.0213
+    ],
+    "surface_crossings": 18
+   },
+   {
+    "box_part": "COL_AcrylicBox",
+    "model_part": "ArchModel_TreeCanopy",
+    "bbox_overlap": [
+     0.1339,
+     0.1176,
+     0.0141
+    ],
+    "surface_crossings": 25
+   },
+   {
+    "box_part": "COL_AcrylicBox",
+    "model_part": "ArchModel_TreeTrunk",
+    "bbox_overlap": [
+     0.012,
+     0.012,
+     0.0495
+    ],
+    "surface_crossings": 12
+   },
+   {
+    "box_part": "COL_AcrylicBox",
+    "model_part": "ArchModel_Wall_E",
+    "bbox_overlap": [
+     0.003,
+     0.16,
+     0.0115
+    ],
+    "surface_crossings": 4
+   },
+   {
+    "box_part": "COL_AcrylicBox",
+    "model_part": "ArchModel_Wall_N",
+    "bbox_overlap": [
+     0.216,
+     0.003,
+     0.0115
+    ],
+    "surface_crossings": 4
+   },
+   {
+    "box_part": "COL_AcrylicBox",
+    "model_part": "ArchModel_Wall_S",
+    "bbox_overlap": [
+     0.2043,
+     0.025,
+     0.0115
+    ],
+    "surface_crossings": 4
+   },
+   {
+    "box_part": "COL_AcrylicBox",
+    "model_part": "ArchModel_Wall_W1",
+    "bbox_overlap": [
+     0.0051,
+     0.0321,
+     0.0115
+    ],
+    "surface_crossings": 4
+   },
+   {
+    "box_part": "COL_AcrylicBox",
+    "model_part": "ArchModel_Wall_W2",
+    "bbox_overlap": [
+     0.0105,
+     0.1143,
+     0.0115
+    ],
+    "surface_crossings": 4
+   },
+   {
+    "box_part": "COL_AcrylicBox",
+    "model_part": "ArchModel_WingE_Floor",
+    "bbox_overlap": [
+     0.008,
+     0.163,
+     0.0015
+    ],
+    "surface_crossings": 6
+   },
+   {
+    "box_part": "COL_AcrylicBox",
+    "model_part": "ArchModel_WingE_SouthWall",
+    "bbox_overlap": [
+     0.011,
+     0.003,
+     0.06
+    ],
+    "surface_crossings": 8
+   },
+   {
+    "box_part": "COL_AcrylicBox",
+    "model_part": "ArchModel_WingE_WestWall",
+    "bbox_overlap": [
+     0.003,
+     0.166,
+     0.06
+    ],
+    "surface_crossings": 12
+   },
+   {
+    "box_part": "COL_AcrylicBox",
+    "model_part": "ArchModel_WingN_EastWall",
+    "bbox_overlap": [
+     0.003,
+     0.011,
+     0.06
+    ],
+    "surface_crossings": 8
+   },
+   {
+    "box_part": "COL_AcrylicBox",
+    "model_part": "ArchModel_WingN_Floor",
+    "bbox_overlap": [
+     0.226,
+     0.008,
+     0.0015
+    ],
+    "surface_crossings": 6
+   },
+   {
+    "box_part": "COL_AcrylicBox",
+    "model_part": "ArchModel_WingN_SouthWall",
+    "bbox_overlap": [
+     0.229,
+     0.003,
+     0.06
+    ],
+    "surface_crossings": 14
+   },
+   {
+    "box_part": "COL_AcrylicBox",
+    "model_part": "COL_ArchModel_Tree",
+    "bbox_overlap": [
+     0.14,
+     0.14,
+     0.06
+    ],
+    "surface_crossings": 8
+   }
+  ]
+ },
+ "check8_hard_constraints": [
+  {
+   "name": "周启明工位在玩家左后方",
+   "target": [
+    -2.2,
+    -2.4
+   ],
+   "side": "左",
+   "depth": "后",
+   "expect": "左后",
+   "verdict": "左后",
+   "ok": true
+  },
+  {
+   "name": "罗敏办公室在玩家右后方",
+   "target": [
+    1.63,
+    -4.1
+   ],
+   "side": "右",
+   "depth": "后",
+   "expect": "右后",
+   "verdict": "右后",
+   "ok": true
+  },
+  {
+   "name": "开放办公区在玩家正后方",
+   "target": [
+    -4.6,
+    -7.814
+   ],
+   "side": "左",
+   "depth": "后",
+   "expect": "左后",
+   "verdict": "左后",
+   "ok": true
+  },
+  {
+   "name": "建筑模型在玩家左手边",
+   "target": [
+    -0.46,
+    0.71
+   ],
+   "side": "左",
+   "depth": "前",
+   "expect": "左前",
+   "verdict": "左前",
+   "ok": true
+  },
+  {
+   "name": "马克杯在玩家右手边",
+   "target": [
+    0.69,
+    0.56
+   ],
+   "side": "右",
+   "depth": "前",
+   "expect": "右前",
+   "verdict": "右前",
+   "ok": true
+  },
+  {
+   "name": "手机充电板在玩家右手边",
+   "target": [
+    0.5,
+    0.7
+   ],
+   "side": "右",
+   "depth": "前",
+   "expect": "右前",
+   "verdict": "右前",
+   "ok": true
+  }
+ ],
+ "check9_global_mesh_overlaps": [
+  {
+   "a": "CH04_OfficeShell",
+   "b": "CH04_WindowWall",
+   "part_a": "Shell_Skirting",
+   "part_b": "Window_SolidSkirting",
+   "bbox_overlap": [
+    0.02,
+    4.0,
+    0.1
+   ],
+   "poly_pairs": 21,
+   "triangles": 1
+  },
+  {
+   "a": "CH04_OfficeShell",
+   "b": "CH04_PlotRoomInterior",
+   "part_a": "Shell_CorridorCeiling",
+   "part_b": "PlotRoom_Ceiling",
+   "bbox_overlap": [
+    2.2,
+    0.2,
+    0.01
+   ],
+   "poly_pairs": 6,
+   "triangles": 6
+  },
+  {
+   "a": "CH04_ArchModel",
+   "b": "CH04_AcrylicBox",
+   "part_a": "ArchModel_CourtRubble",
+   "part_b": "Acrylic_Bottom",
+   "bbox_overlap": [
+    0.2248,
+    0.1905,
+    0.0019
+   ],
+   "poly_pairs": 592,
+   "triangles": 592
+  },
+  {
+   "a": "CH04_ArchModel",
+   "b": "CH04_AcrylicBox",
+   "part_a": "ArchModel_CourtRubble",
+   "part_b": "Acrylic_WallS",
+   "bbox_overlap": [
+    0.2248,
+    0.002,
+    0.0085
+   ],
+   "poly_pairs": 50,
+   "triangles": 47
+  },
+  {
+   "a": "CH04_ArchModel",
+   "b": "CH04_AcrylicBox",
+   "part_a": "ArchModel_Ramp",
+   "part_b": "Acrylic_Bottom",
+   "bbox_overlap": [
+    0.028,
+    0.1401,
+    0.002
+   ],
+   "poly_pairs": 16,
+   "triangles": 16
+  },
+  {
+   "a": "CH04_ArchModel",
+   "b": "CH04_AcrylicBox",
+   "part_a": "ArchModel_TreeTrunk",
+   "part_b": "Acrylic_Bottom",
+   "bbox_overlap": [
+    0.012,
+    0.012,
+    0.002
+   ],
+   "poly_pairs": 24,
+   "triangles": 24
+  },
+  {
+   "a": "CH04_ArchModel",
+   "b": "CH04_AcrylicBox",
+   "part_a": "ArchModel_Wall_E",
+   "part_b": "Acrylic_Bottom",
+   "bbox_overlap": [
+    0.003,
+    0.16,
+    0.002
+   ],
+   "poly_pairs": 8,
+   "triangles": 8
+  },
+  {
+   "a": "CH04_ArchModel",
+   "b": "CH04_AcrylicBox",
+   "part_a": "ArchModel_Wall_N",
+   "part_b": "Acrylic_Bottom",
+   "bbox_overlap": [
+    0.216,
+    0.003,
+    0.002
+   ],
+   "poly_pairs": 8,
+   "triangles": 8
+  },
+  {
+   "a": "CH04_ArchModel",
+   "b": "CH04_AcrylicBox",
+   "part_a": "ArchModel_Wall_S",
+   "part_b": "Acrylic_Bottom",
+   "bbox_overlap": [
+    0.2043,
+    0.025,
+    0.002
+   ],
+   "poly_pairs": 8,
+   "triangles": 8
+  },
+  {
+   "a": "CH04_ArchModel",
+   "b": "CH04_AcrylicBox",
+   "part_a": "ArchModel_Wall_S",
+   "part_b": "Acrylic_WallS",
+   "bbox_overlap": [
+    0.2043,
+    0.001,
+    0.0095
+   ],
+   "poly_pairs": 5,
+   "triangles": 5
+  },
+  {
+   "a": "CH04_ArchModel",
+   "b": "CH04_AcrylicBox",
+   "part_a": "ArchModel_Wall_W1",
+   "part_b": "Acrylic_Bottom",
+   "bbox_overlap": [
+    0.0051,
+    0.0321,
+    0.002
+   ],
+   "poly_pairs": 8,
+   "triangles": 8
+  },
+  {
+   "a": "CH04_ArchModel",
+   "b": "CH04_AcrylicBox",
+   "part_a": "ArchModel_Wall_W2",
+   "part_b": "Acrylic_Bottom",
+   "bbox_overlap": [
+    0.0105,
+    0.1143,
+    0.002
+   ],
+   "poly_pairs": 8,
+   "triangles": 8
+  },
+  {
+   "a": "CH04_ArchModel",
+   "b": "CH04_AcrylicBox",
+   "part_a": "ArchModel_WingE_Floor",
+   "part_b": "Acrylic_Bottom",
+   "bbox_overlap": [
+    0.008,
+    0.163,
+    0.0015
+   ],
+   "poly_pairs": 6,
+   "triangles": 6
+  },
+  {
+   "a": "CH04_ArchModel",
+   "b": "CH04_AcrylicBox",
+   "part_a": "ArchModel_WingE_SouthWall",
+   "part_b": "Acrylic_Bottom",
+   "bbox_overlap": [
+    0.011,
+    0.003,
+    0.002
+   ],
+   "poly_pairs": 8,
+   "triangles": 8
+  },
+  {
+   "a": "CH04_ArchModel",
+   "b": "CH04_AcrylicBox",
+   "part_a": "ArchModel_WingE_SouthWall",
+   "part_b": "Acrylic_WallE",
+   "bbox_overlap": [
+    0.002,
+    0.003,
+    0.058
+   ],
+   "poly_pairs": 8,
+   "triangles": 8
+  },
+  {
+   "a": "CH04_ArchModel",
+   "b": "CH04_AcrylicBox",
+   "part_a": "ArchModel_WingE_WestWall",
+   "part_b": "Acrylic_Bottom",
+   "bbox_overlap": [
+    0.003,
+    0.166,
+    0.002
+   ],
+   "poly_pairs": 12,
+   "triangles": 12
+  },
+  {
+   "a": "CH04_ArchModel",
+   "b": "CH04_AcrylicBox",
+   "part_a": "ArchModel_WingN_EastWall",
+   "part_b": "Acrylic_Bottom",
+   "bbox_overlap": [
+    0.003,
+    0.011,
+    0.002
+   ],
+   "poly_pairs": 8,
+   "triangles": 8
+  },
+  {
+   "a": "CH04_ArchModel",
+   "b": "CH04_AcrylicBox",
+   "part_a": "ArchModel_WingN_EastWall",
+   "part_b": "Acrylic_WallN",
+   "bbox_overlap": [
+    0.003,
+    0.002,
+    0.058
+   ],
+   "poly_pairs": 8,
+   "triangles": 8
+  },
+  {
+   "a": "CH04_ArchModel",
+   "b": "CH04_AcrylicBox",
+   "part_a": "ArchModel_WingN_Floor",
+   "part_b": "Acrylic_Bottom",
+   "bbox_overlap": [
+    0.226,
+    0.008,
+    0.0015
+   ],
+   "poly_pairs": 6,
+   "triangles": 6
+  },
+  {
+   "a": "CH04_ArchModel",
+   "b": "CH04_AcrylicBox",
+   "part_a": "ArchModel_WingN_SouthWall",
+   "part_b": "Acrylic_Bottom",
+   "bbox_overlap": [
+    0.229,
+    0.003,
+    0.002
+   ],
+   "poly_pairs": 14,
+   "triangles": 12
+  },
+  {
+   "a": "CH04_ArchModel",
+   "b": "CH04_AcrylicBox",
+   "part_a": "ArchModel_WingN_SouthWall",
+   "part_b": "Acrylic_WallW",
+   "bbox_overlap": [
+    0.002,
+    0.003,
+    0.058
+   ],
+   "poly_pairs": 19,
+   "triangles": 16
+  },
+  {
+   "a": "CH04_PC",
+   "b": "CH04_CALock",
+   "part_a": "Grab_CALock",
+   "part_b": "Grab_CALock",
+   "bbox_overlap": [
+    0.018,
+    0.043,
+    0.0092
+   ],
+   "poly_pairs": 263,
+   "triangles": 30
+  },
+  {
+   "a": "CH04_PC",
+   "b": "CH04_CALock",
+   "part_a": "PC_USB2",
+   "part_b": "Grab_CALock",
+   "bbox_overlap": [
+    0.014,
+    0.001,
+    0.007
+   ],
+   "poly_pairs": 24,
+   "triangles": 16
+  }
+ ],
+ "check9_global_overlap_candidates": [
+  {
+   "a": "CH04_OfficeShell",
+   "b": "CH04_PlotRoomInterior",
+   "part_a": "Shell_CorridorFloor",
+   "part_b": "PlotRoom_Floor",
+   "bbox_overlap": [
+    2.2,
+    0.2,
+    0.02
+   ],
+   "poly_pairs": 20,
+   "triangles": 0
+  }
+ ],
+ "check9_pairs": [
+  {
+   "a": "CH04_OfficeShell",
+   "b": "CH04_WindowWall",
+   "status": "需实现方在 Unity 侧处理",
+   "mesh_pairs": 1,
+   "volume_pairs": 0
+  },
+  {
+   "a": "CH04_OfficeShell",
+   "b": "CH04_PlotRoomInterior",
+   "status": "需实现方在 Unity 侧处理",
+   "mesh_pairs": 1,
+   "volume_pairs": 1
+  },
+  {
+   "a": "CH04_ArchModel",
+   "b": "CH04_AcrylicBox",
+   "status": "预期重叠",
+   "mesh_pairs": 19,
+   "volume_pairs": 0
+  },
+  {
+   "a": "CH04_PC",
+   "b": "CH04_CALock",
+   "status": "预期重叠",
+   "mesh_pairs": 2,
+   "volume_pairs": 0
+  }
+ ],
+ "scene": {
+  "scene_bbox_min": [
+   -9.2,
+   -14.8,
+   -0.02
+  ],
+  "scene_bbox_max": [
+   9.01,
+   7.0042,
+   6.5
+  ],
+  "scene_size": [
+   18.21,
+   21.8042,
+   6.52
+  ],
+  "room_bbox_min": [
+   -9.2,
+   -12.6,
+   -0.02
+  ],
+  "room_bbox_max": [
+   3.6,
+   4.2,
+   3.22
+  ],
+  "triangles_placed_total": 39056,
+  "triangles_unique_prefabs": 26932,
+  "triangles_per_prefab": {
+   "CH04_OfficeShell": 1656,
+   "CH04_WindowWall": 204,
+   "CH04_CityBackdrop": 36,
+   "CH04_PlotRoomInterior": 144,
+   "CH04_CeilingLightOff": 60,
+   "CH04_EmergencyLight": 24,
+   "CH04_LinDesk": 712,
+   "CH04_Monitor": 284,
+   "CH04_Keyboard": 3872,
+   "CH04_Mouse": 238,
+   "CH04_DeskLamp": 780,
+   "CH04_ArchModel": 4028,
+   "CH04_AcrylicBox": 1020,
+   "CH04_Mug": 564,
+   "CH04_PhoneOnCharger": 164,
+   "CH04_DeskSmallItems": 964,
+   "CH04_LuckyCat": 1288,
+   "CH04_StickyNote": 192,
+   "CH04_WorkBadge": 100,
+   "CH04_Chair": 1584,
+   "CH04_PC": 352,
+   "CH04_CALock": 124,
+   "CH04_ZhouDesk": 628,
+   "CH04_Stool": 866,
+   "CH04_LuoOffice": 3280,
+   "CH04_EmptyWorkstation": 1628,
+   "CH04_Pantry": 960,
+   "CH04_Plotter": 704,
+   "CH04_PlotRoomProps": 476
+  },
+  "instance_count": 45,
+  "prefab_count": 29
+ },
+ "check_desk_material": {
+  "material": {
+   "name": "ch04_desk",
+   "blend_method": "HASHED",
+   "surface_render_method": "DITHERED",
+   "use_backface_culling": false,
+   "base_color_default": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "roughness_default": 0.5
+  },
+  "texture_mean": {
+   "image": "ch04_desk_BaseColor.png",
+   "size": [
+    1024,
+    1024
+   ],
+   "mean": [
+    0.9167,
+    0.9089,
+    0.8853,
+    1.0
+   ],
+   "min": [
+    0.8824,
+    0.8745,
+    0.851
+   ],
+   "max": [
+    0.9529,
+    0.9451,
+    0.9216
+   ]
+  },
+  "declared_color": "#E9E7E1",
+  "declared_roughness": 0.55,
+  "declared_tile_m": 0.06,
+  "rendered_neutral": {
+   "samples": 164,
+   "png": "_assembled_06_desk_top_detail.png",
+   "srgb_mean": [
+    0.9982,
+    0.9968,
+    0.994
+   ],
+   "srgb_mean_255": [
+    255,
+    254,
+    253
+   ],
+   "srgb_max": [
+    1.0
+   ],
+   "srgb_min": [
+    0.8606
+   ],
+   "clipped_pixel_pct": 96.34,
+   "note": "sRGB 域（PNG 原始数值）；clipped = 各通道 >=0.995 的像素占比"
+  }
+ },
+ "check_acrylic_box_visibility": {
+  "material": {
+   "name": "glass_window.001",
+   "blend_method": "BLEND",
+   "surface_render_method": "BLENDED",
+   "use_backface_culling": false,
+   "base_color_default": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "roughness_default": 0.5
+  },
+  "texture_mean": {
+   "image": "glass_window_BaseColor.png.001",
+   "size": [
+    256,
+    256
+   ],
+   "mean": [
+    0.9974,
+    0.9974,
+    0.9974,
+    0.2196
+   ],
+   "min": [
+    0.9725,
+    0.9725,
+    0.9725
+   ],
+   "max": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "parts": [
+   "Acrylic_Bottom",
+   "Acrylic_GlueStrands",
+   "Acrylic_WallE",
+   "Acrylic_WallN",
+   "Acrylic_WallS",
+   "Acrylic_WallW",
+   "COL_AcrylicBox"
+  ],
+  "eevee_rendered_pixels": 100618,
+  "eevee_max_pixel_delta": 0.4863,
+  "eevee_mean_pixel_delta_over_changed": 0.032448,
+  "eevee_total_pixels": 1920000,
+  "eevee_changed_pct": 5.2405,
+  "debug_material": "临时半透明浅蓝 (0.22,0.52,0.95) alpha=0.38，未写回 prefab",
+  "debug_outline": "原玻璃 + 青色自发光线框描边 (Wireframe 0.0011 m)，未写回 prefab"
+ },
+ "night_lighting": {
+  "ambient_color_srgb": "#14171C",
+  "ambient_color_linear": [
+   0.006995,
+   0.008568,
+   0.011612
+  ],
+  "note": "环境光压到 #14171C；只保留台灯暖光池（点光，暖橙）+ 两块屏的冷白面光；顶部/后方/走廊灯降到极低冷光；窗外城市冷光保留",
+  "energies": {
+   "ceiling": 6.0,
+   "window": 180.0,
+   "deskwarm": 0.0,
+   "backfill": 22.0,
+   "corridor": 14.0,
+   "lamppool": 16.0,
+   "screencad": 3.5,
+   "screenmail": 3.5
+  },
+  "lamp_light_pos": [
+   -0.6944,
+   0.9023,
+   1.1033
+  ],
+  "shots": [
+   "_assembled_10_night_player_forward.png",
+   "_assembled_11_night_left_back_zhou.png",
+   "_assembled_12_night_desk_top.png"
+  ]
+ },
+ "check_ca_lock": {
+  "calock_bbox_min": [
+   1.021,
+   0.62,
+   0.356
+  ],
+  "calock_bbox_max": [
+   1.039,
+   0.675,
+   0.3652
+  ],
+  "pc_grab_calock_bbox_min": [
+   1.021,
+   0.632,
+   0.356
+  ],
+  "pc_grab_calock_bbox_max": [
+   1.039,
+   0.687,
+   0.3652
+  ],
+  "delta_min": [
+   0.0,
+   -0.012,
+   0.0
+  ],
+  "delta_max": [
+   0.0,
+   -0.012,
+   0.0
+  ],
+  "pc_embedded_grab_hidden": true,
+  "note": "PC prefab 内嵌的 Grab_CALock 网格已隐藏，改用独立 CH04_CALock prefab 摆到同一插槽上（同一形状，Unity 侧可直接替换）"
+ },
+ "rendered": [
+  "_assembled_01_player_forward.png",
+  "_assembled_02_player_left_back_zhou.png",
+  "_assembled_03_player_right_back_luo.png",
+  "_assembled_04_player_behind_office.png",
+  "_assembled_05_player_right_window.png",
+  "_assembled_06_desk_top_detail.png",
+  "_assembled_07_overview_above.png",
+  "_assembled_08_box_debug_material.png",
+  "_assembled_09_box_debug_outline.png",
+  "_assembled_10_night_player_forward.png",
+  "_assembled_11_night_left_back_zhou.png",
+  "_assembled_12_night_desk_top.png"
+ ],
+ "engine": "EEVEE_NEXT",
+ "issue_count": 21,
+ "issue_tags": [
+  "C0_fixed",
+  "C2_screen_ergonomics",
+  "C3_sightline_blocked",
+  "C4_desk_interpenetration",
+  "C5_glass_vs_frame",
+  "C5_window_coverage",
+  "C7_box_vs_model",
+  "C9_mesh_overlap",
+  "C9_volume_overlap"
+ ],
+ "issue_summary": {
+  "total": 21,
+  "by_status": {
+   "需实现方在 Unity 侧处理": 9,
+   "预期重叠": 5,
+   "已修": 7
+  },
+  "by_tag": {
+   "C2_screen_ergonomics": 2,
+   "C3_sightline_blocked": 3,
+   "C4_desk_interpenetration": 1,
+   "C5_window_coverage": 1,
+   "C5_glass_vs_frame": 1,
+   "C7_box_vs_model": 1,
+   "C9_mesh_overlap": 4,
+   "C9_volume_overlap": 1,
+   "C0_fixed": 7
+  }
+ },
+ "issue_list_final": [
+  {
+   "n": 1,
+   "tag": "C2_screen_ergonomics",
+   "status": "需实现方在 Unity 侧处理",
+   "msg": "屏幕人体工学参数偏离 CH.03 标准：屏心到眼位 1.0879 m（CH.03 标准 1.15，差 -0.0621 m）；屏面法线与视线夹角 17.677 deg（标准 0 deg）；屏心高 1.0680 m（标准 1.15 m）"
+  },
+  {
+   "n": 2,
+   "tag": "C2_screen_ergonomics",
+   "status": "需实现方在 Unity 侧处理",
+   "msg": "屏幕人体工学参数偏离 CH.03 标准：屏心到眼位 1.0879 m（CH.03 标准 1.15，差 -0.0621 m）；屏面法线与视线夹角 17.677 deg（标准 0 deg）；屏心高 1.0680 m（标准 1.15 m）"
+  },
+  {
+   "n": 3,
+   "tag": "C3_sightline_blocked",
+   "status": "预期重叠",
+   "msg": "视线被遮挡"
+  },
+  {
+   "n": 4,
+   "tag": "C3_sightline_blocked",
+   "status": "需实现方在 Unity 侧处理",
+   "msg": "视线被遮挡"
+  },
+  {
+   "n": 5,
+   "tag": "C3_sightline_blocked",
+   "status": "需实现方在 Unity 侧处理",
+   "msg": "视线被遮挡"
+  },
+  {
+   "n": 6,
+   "tag": "C4_desk_interpenetration",
+   "status": "预期重叠",
+   "msg": "两件桌面陈设的网格互相穿插"
+  },
+  {
+   "n": 7,
+   "tag": "C5_window_coverage",
+   "status": "需实现方在 Unity 侧处理",
+   "msg": "落地窗玻璃段未完整覆盖 y in [-6,+4]（两端各差 0.03 m，该段为窗框/实体墙，属 prefab 自身构造）"
+  },
+  {
+   "n": 8,
+   "tag": "C5_glass_vs_frame",
+   "status": "需实现方在 Unity 侧处理",
+   "msg": "玻璃与框料互相穿插（prefab 自身：顶横档埋进玻璃上沿 0.06 m）"
+  },
+  {
+   "n": 9,
+   "tag": "C7_box_vs_model",
+   "status": "预期重叠",
+   "msg": "玻璃盒与模型几何相交（设计使然：亚克力盒罩住院子，盒底板必然与院墙/树/坡道相交）"
+  },
+  {
+   "n": 10,
+   "tag": "C9_mesh_overlap",
+   "status": "预期重叠",
+   "msg": "两个实例的网格表面互相穿插（按实例对合并计数）"
+  },
+  {
+   "n": 11,
+   "tag": "C9_mesh_overlap",
+   "status": "需实现方在 Unity 侧处理",
+   "msg": "两个实例的网格表面互相穿插（按实例对合并计数）"
+  },
+  {
+   "n": 12,
+   "tag": "C9_volume_overlap",
+   "status": "需实现方在 Unity 侧处理",
+   "msg": "一个网格整体陷入另一个内部（按实例对合并计数）"
+  },
+  {
+   "n": 13,
+   "tag": "C9_mesh_overlap",
+   "status": "需实现方在 Unity 侧处理",
+   "msg": "两个实例的网格表面互相穿插（按实例对合并计数）"
+  },
+  {
+   "n": 14,
+   "tag": "C9_mesh_overlap",
+   "status": "预期重叠",
+   "msg": "两个实例的网格表面互相穿插（按实例对合并计数）"
+  },
+  {
+   "n": 15,
+   "tag": "C0_fixed",
+   "status": "已修",
+   "msg": "已修：台灯底盘与建筑模型底板重叠"
+  },
+  {
+   "n": 16,
+   "tag": "C0_fixed",
+   "status": "已修",
+   "msg": "已修：CAD 显示器底座与模型底板重叠"
+  },
+  {
+   "n": 17,
+   "tag": "C0_fixed",
+   "status": "已修",
+   "msg": "已修：工牌压在模型底板上"
+  },
+  {
+   "n": 18,
+   "tag": "C0_fixed",
+   "status": "已修",
+   "msg": "已修：笔筒组与邮件屏边框/屏体相交"
+  },
+  {
+   "n": 19,
+   "tag": "C0_fixed",
+   "status": "已修",
+   "msg": "已修：茶水间冰箱压穿西墙踢脚线"
+  },
+  {
+   "n": 20,
+   "tag": "C0_fixed",
+   "status": "已修",
+   "msg": "已修：罗敏办公室东侧玻璃/竖框压进落地窗窗台"
+  },
+  {
+   "n": 21,
+   "tag": "C0_fixed",
+   "status": "已修",
+   "msg": "已修：补摆第 29 个 prefab：CA 锁（电子投标证书 U 盘）"
+  }
+ ]
+}
