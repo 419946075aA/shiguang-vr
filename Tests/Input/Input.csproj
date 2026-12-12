@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <RunWorkingDirectory>$(MSBuildProjectDirectory)</RunWorkingDirectory>
+    <NoWarn>$(NoWarn);0649;0169;0067;0414</NoWarn>
+    <Scripts>../../Assets/Scripts</Scripts>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(Scripts)/Interaction/VRPointer.cs" />
+    <Compile Include="$(Scripts)/Interaction/IVRGestureSurface.cs" />
+    <Compile Include="$(Scripts)/Interaction/VRPointerTarget.cs" />
+    <Compile Include="$(Scripts)/Interaction/GrabbableObject.cs" />
+    <Compile Include="$(Scripts)/Interaction/WorldWindow.cs" />
+    <Compile Include="$(Scripts)/Interaction/Rig.cs" />
+    <Compile Include="$(Scripts)/Ch03/FridayUI.cs" />
+    <Compile Include="$(Scripts)/Ch02/RadioHoldTarget.cs" />
+    <Compile Include="$(Scripts)/Ch02/RadioScrew.cs" />
+    <Compile Include="$(Scripts)/Ch02/RadioKnob.cs" />
+    <Compile Include="$(Scripts)/Ch02/RadioPhone.cs" />
+    <Compile Include="$(Scripts)/Ch02/RadioWipeTarget.cs" />
+  </ItemGroup>
+</Project>

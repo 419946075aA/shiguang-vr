@@ -1,0 +1,55 @@
+{
+  "segments": [
+    {
+      "id": "A", "frequency": 91.2, "label": "A 面 · 第一次播音",
+      "lines": [
+        { "clip": "rec_a1.mp3", "speaker": "外婆", "text": "各位听友——" },
+        { "clip": "rec_a2.mp3", "speaker": "外婆", "text": "不对。是各位听众。" },
+        { "clip": "rec_a3.mp3", "speaker": "外婆", "text": "哎呀，又念错了。" },
+        { "clip": "rec_a4.mp3", "speaker": "外公", "text": "再来一遍。" },
+        { "clip": "rec_a5.mp3", "speaker": "外婆", "text": "各位听众，现在播送本站第一次播音。" },
+        { "clip": "rec_a6.mp3", "speaker": "外婆", "text": "我念得不好。可他说，念错了就再来一遍。" }
+      ]
+    },
+    {
+      "id": "B", "frequency": 96.8, "label": "B 面 · 你来的那天",
+      "lines": [
+        { "clip": "rec_b1.mp3", "speaker": "外婆", "text": "今天你来了。" },
+        { "clip": "rec_b2.mp3", "speaker": "外婆", "text": "你太小了，我不敢抱。" },
+        { "clip": "rec_b3.mp3", "speaker": "外婆", "text": "我就在这儿坐着，看了你一晚上。" },
+        { "clip": "rec_b4.mp3", "speaker": "外婆", "text": "这台机器，是他装的那台。" },
+        { "clip": "rec_b5.mp3", "speaker": "外婆", "text": "他走那年，我把它拆了，又装回去。拆了，又装回去。" },
+        { "clip": "rec_b6.mp3", "speaker": "外婆", "text": "我怕我忘了怎么装。" }
+      ]
+    },
+    {
+      "id": "C", "frequency": 103.5, "label": "C 面 · 你上初中那年",
+      "lines": [
+        { "clip": "rec_c1.mp3", "speaker": "外婆", "text": "你上初中了。" },
+        { "clip": "rec_c2.mp3", "speaker": "外婆", "text": "话变少了。回来也不爱说话。" },
+        { "clip": "rec_c3.mp3", "speaker": "外婆", "text": "没关系。我就坐在这儿听。" },
+        { "clip": "rec_c4.mp3", "speaker": "外婆", "text": "这台机器，我修好又拆开，拆开又修好。" },
+        { "clip": "rec_c5.mp3", "speaker": "外婆", "text": "我在等一个人。" },
+        { "clip": "rec_c6.mp3", "speaker": "外婆", "text": "等一个会修它的人。" }
+      ]
+    },
+    {
+      "id": "D", "frequency": 0.0, "label": "最前面 · 他说的话",
+      "lines": [
+        { "clip": "rec_d1.mp3", "speaker": "外公", "text": "喂，喂——响了没有？" },
+        { "clip": "rec_d2.mp3", "speaker": "外公", "text": "秀兰，机器我装好了。" },
+        { "clip": "rec_d3.mp3", "speaker": "外公", "text": "调频旋钮我改过了，拧到哪儿，就播哪一段。" },
+        { "clip": "rec_d4.mp3", "speaker": "外公", "text": "想听我说话，就把声音关掉，再按一下红键。" },
+        { "clip": "rec_d5.mp3", "speaker": "外公", "text": "……我不太会说话。录一句给你。" }
+      ]
+    },
+    {
+      "id": "E", "frequency": 0.0, "label": "给以后",
+      "lines": [
+        { "clip": "rec_e1.mp3", "speaker": "外婆", "text": "如果你听到这一句，说明你把它修好了。" },
+        { "clip": "rec_e2.mp3", "speaker": "外婆", "text": "我就知道。" },
+        { "clip": "rec_e3.mp3", "speaker": "外婆", "text": "……我听见了。" }
+      ]
+    }
+  ]
+}

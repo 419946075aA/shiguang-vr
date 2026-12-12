@@ -1,0 +1,49 @@
+Core
+PASS Core: 36 checks + CH04 SeventhValidate
+
+Story
+PASS CH01 verification steps 1–3, ending interruption/restore, early hangup isolation
+PASS CH02 cover hit boxes, hidden tape hold, drawer and label, screw order and duplicates, v2 recovery, skip before tape insertion, interrupted and completed playback
+PASS CH07 partial exposure, cloud alarm/abort, stack guard, immutable review, dawn race and restart
+PASS CH10 200 coordinate taps on real hotspot data + generated controls, 5 eras, 6 endings, voice cancellation, photo navigation and save/restore
+PASS 274 assertions
+
+Input
+PASS 1 screw reject before notebook
+PASS 2 screw retry after notebook
+PASS 3 screw accepted screw disabled
+PASS 4 eight ticks per screw
+PASS 5 knob recovers after collinear start
+PASS 6 knob clamps upper stop
+PASS 7 reverse immediate after overshoot
+PASS 8 tracking jump filtered
+PASS 9 wipe forward and jitter
+PASS 10 five reversals on same side of initial point
+PASS 11 initial virtualization
+PASS 12 viewport clips collider
+PASS 13 jitter preserves click and offset
+PASS 14 releasing off target while other hand hovers cancels click
+PASS 15 second hand cannot steal list
+PASS 16 upward motion scrolls toward lower rows
+PASS 17 drag continues after source culled and never clicks
+PASS 18 scroll back and clamp top
+PASS 19 locked list honors clicks after earlier drag
+PASS 20 raycast grows buffer and selects omitted nearest
+PASS 21 same surface child preferred
+PASS 22 disabled target skipped
+PASS 23 trigger hysteresis
+PASS 24 remaining hand highlighted
+PASS 25 last hand clears highlight
+PASS 26 two hands do not reset hold timer
+PASS 27 cancel restores key
+PASS 28 reconnect waits for release
+PASS 29 tracking loss avoids false button click
+PASS 30 drag capture released after tracking loss
+PASS 31 phone click handler independent of order
+PASS 32 trigger answers phone
+PASS 33 grip brings phone to hand
+PASS 34 release restores rigidbody
+PASS 35 controller disabled returns prop home
+
+Holo
+PASS 65 checks, 36 interaction nodes, 4 endings, first five acts score=21, end score=48

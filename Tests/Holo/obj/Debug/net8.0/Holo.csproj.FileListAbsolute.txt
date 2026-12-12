@@ -1,0 +1,14 @@
+F:\深蓝计划\拾光集\ShiguangVR-Fixed\Tests\Holo\bin\Debug\net8.0\Holo.exe
+F:\深蓝计划\拾光集\ShiguangVR-Fixed\Tests\Holo\bin\Debug\net8.0\Holo.deps.json
+F:\深蓝计划\拾光集\ShiguangVR-Fixed\Tests\Holo\bin\Debug\net8.0\Holo.runtimeconfig.json
+F:\深蓝计划\拾光集\ShiguangVR-Fixed\Tests\Holo\bin\Debug\net8.0\Holo.dll
+F:\深蓝计划\拾光集\ShiguangVR-Fixed\Tests\Holo\bin\Debug\net8.0\Holo.pdb
+F:\深蓝计划\拾光集\ShiguangVR-Fixed\Tests\Holo\obj\Debug\net8.0\Holo.GeneratedMSBuildEditorConfig.editorconfig
+F:\深蓝计划\拾光集\ShiguangVR-Fixed\Tests\Holo\obj\Debug\net8.0\Holo.AssemblyInfoInputs.cache
+F:\深蓝计划\拾光集\ShiguangVR-Fixed\Tests\Holo\obj\Debug\net8.0\Holo.AssemblyInfo.cs
+F:\深蓝计划\拾光集\ShiguangVR-Fixed\Tests\Holo\obj\Debug\net8.0\Holo.csproj.CoreCompileInputs.cache
+F:\深蓝计划\拾光集\ShiguangVR-Fixed\Tests\Holo\obj\Debug\net8.0\Holo.dll
+F:\深蓝计划\拾光集\ShiguangVR-Fixed\Tests\Holo\obj\Debug\net8.0\refint\Holo.dll
+F:\深蓝计划\拾光集\ShiguangVR-Fixed\Tests\Holo\obj\Debug\net8.0\Holo.pdb
+F:\深蓝计划\拾光集\ShiguangVR-Fixed\Tests\Holo\obj\Debug\net8.0\Holo.genruntimeconfig.cache
+F:\深蓝计划\拾光集\ShiguangVR-Fixed\Tests\Holo\obj\Debug\net8.0\ref\Holo.dll

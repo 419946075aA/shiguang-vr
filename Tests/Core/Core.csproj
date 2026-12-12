@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <OutputType>Exe</OutputType>
+    <NoWarn>0649;0169;0414</NoWarn>
+    <Src>../../Assets/Scripts</Src>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(Src)/Core/SaveStore.cs;$(Src)/Shell/ShellController.cs;$(Src)/Shell/ChapterCatalog.cs;$(Src)/Ch03/FridayChapterController.cs;$(Src)/Ch03/FridayContent.cs;$(Src)/Ch03/FridayFlowController.cs;$(Src)/Ch04/SeventhChapterController.cs;$(Src)/Ch04/SeventhContent.cs;../../Assets/Editor/SeventhValidate.cs;../../Assets/Editor/Ch03GradlePaths.cs"/>
+    <None Include="../../Assets/Resources/**/*.json" Link="Resources/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

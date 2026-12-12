@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <RunWorkingDirectory>$(MSBuildProjectDirectory)</RunWorkingDirectory>
+    <NoWarn>$(NoWarn);0649;0169;0067;0414</NoWarn>
+    <Scripts>../../Assets/Scripts</Scripts>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(Scripts)/Interaction/HoloStoryController.cs" />
+    <Compile Include="$(Scripts)/Interaction/HoloFullFlowController.cs" />
+    <Compile Include="$(Scripts)/Interaction/HoloEvidenceController.cs" />
+  </ItemGroup>
+</Project>

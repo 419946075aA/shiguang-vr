@@ -1,0 +1,27 @@
+{
+  "prompt": "按住红键，说一句话",
+  "skip": "不录了，合上后盖",
+  "groups": [
+    {
+      "options": [
+        { "text": "外婆", "female": "me_f_1.mp3", "male": "me_m_1.mp3" },
+        { "text": "秀兰", "female": "me_f_2.mp3", "male": "me_m_2.mp3" },
+        { "text": "老太太", "female": "me_f_3.mp3", "male": "me_m_3.mp3" }
+      ]
+    },
+    {
+      "options": [
+        { "text": "我听见了", "female": "me_f_4.mp3", "male": "me_m_4.mp3" },
+        { "text": "我会修东西了", "female": "me_f_5.mp3", "male": "me_m_5.mp3" },
+        { "text": "我回来了", "female": "me_f_6.mp3", "male": "me_m_6.mp3" }
+      ]
+    },
+    {
+      "options": [
+        { "text": "你放心", "female": "me_f_7.mp3", "male": "me_m_7.mp3" },
+        { "text": "我想你了", "female": "me_f_8.mp3", "male": "me_m_8.mp3" },
+        { "text": "谢谢你", "female": "me_f_9.mp3", "male": "me_m_9.mp3" }
+      ]
+    }
+  ]
+}
