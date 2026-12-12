@@ -1,0 +1,492 @@
+[
+  {
+    "file": "vm_mom.mp3",
+    "type": "voice",
+    "duration_sec": 14.1,
+    "source": "tts",
+    "note": "02 §2.1。说话人=妈妈。音色=阅历姐姐(Chinese (Mandarin)_Wise_Women)，emotion=sad，speed=0.9，pitch=0，volume=0.9。磁带后期=否（妈妈留言，不做磁带处理） 方位=画外·手机语音留言（不占用收音机喇叭）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "rec_a1.mp3",
+    "type": "voice",
+    "duration_sec": 1.4,
+    "source": "tts",
+    "note": "02 §5 A1。说话人=外婆。音色=花甲奶奶(Chinese (Mandarin)_Kind-hearted_Elder)，emotion=surprised，speed=0.85，pitch=-1，volume=1。磁带后期=是（带通 300-3400Hz、wow/flutter ±0.4% @0.63/0.91Hz、粉噪底噪+50Hz 哼声、开头 0.3 秒磁带启动声、结尾 0.2 秒淡出） 方位=收音机喇叭（单声道，03 §8 磁带声音规则）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "rec_a2.mp3",
+    "type": "voice",
+    "duration_sec": 2.85,
+    "source": "tts",
+    "note": "02 §5 A2。说话人=外婆。音色=花甲奶奶(Chinese (Mandarin)_Kind-hearted_Elder)，emotion=neutral，speed=0.85，pitch=-1，volume=1。磁带后期=是（带通 300-3400Hz、wow/flutter ±0.4% @0.63/0.91Hz、粉噪底噪+50Hz 哼声、开头 0.3 秒磁带启动声、结尾 0.2 秒淡出） 方位=收音机喇叭（单声道，03 §8 磁带声音规则）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "rec_a3.mp3",
+    "type": "voice",
+    "duration_sec": 2.72,
+    "source": "tts",
+    "note": "02 §5 A3。说话人=外婆。音色=花甲奶奶(Chinese (Mandarin)_Kind-hearted_Elder)，emotion=happy，speed=0.85，pitch=-1，volume=1。磁带后期=是（带通 300-3400Hz、wow/flutter ±0.4% @0.63/0.91Hz、粉噪底噪+50Hz 哼声、开头 0.3 秒磁带启动声、结尾 0.2 秒淡出） 方位=收音机喇叭（单声道，03 §8 磁带声音规则）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "rec_a4.mp3",
+    "type": "voice",
+    "duration_sec": 1.0,
+    "source": "tts",
+    "note": "02 §5 A4。说话人=外公。音色=沉稳高管(Chinese (Mandarin)_Reliable_Executive)，emotion=happy，speed=0.85，pitch=-2，volume=0.85。磁带后期=是（带通 300-3400Hz、wow/flutter ±0.4% @0.63/0.91Hz、粉噪底噪+50Hz 哼声、开头 0.3 秒磁带启动声、结尾 0.2 秒淡出）「远处，带笑」额外加 2kHz 距离低通。 方位=收音机喇叭（单声道，03 §8 磁带声音规则）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "rec_a5.mp3",
+    "type": "voice",
+    "duration_sec": 4.37,
+    "source": "tts",
+    "note": "02 §5 A5。说话人=外婆。音色=花甲奶奶(Chinese (Mandarin)_Kind-hearted_Elder)，emotion=neutral，speed=0.85，pitch=-1，volume=1。磁带后期=是（带通 300-3400Hz、wow/flutter ±0.4% @0.63/0.91Hz、粉噪底噪+50Hz 哼声、开头 0.3 秒磁带启动声、结尾 0.2 秒淡出） 方位=收音机喇叭（单声道，03 §8 磁带声音规则）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "rec_a6.mp3",
+    "type": "voice",
+    "duration_sec": 6.48,
+    "source": "tts",
+    "note": "02 §5 A6。说话人=外婆。音色=花甲奶奶(Chinese (Mandarin)_Kind-hearted_Elder)，emotion=neutral，speed=0.82，pitch=-1，volume=0.85。磁带后期=是（带通 300-3400Hz、wow/flutter ±0.4% @0.63/0.91Hz、粉噪底噪+50Hz 哼声、开头 0.3 秒磁带启动声、结尾 0.2 秒淡出） 方位=收音机喇叭（单声道，03 §8 磁带声音规则）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "rec_b1.mp3",
+    "type": "voice",
+    "duration_sec": 1.63,
+    "source": "tts",
+    "note": "02 §6 B1。说话人=外婆。音色=花甲奶奶(Chinese (Mandarin)_Kind-hearted_Elder)，emotion=neutral，speed=0.85，pitch=-1，volume=0.75。磁带后期=是（带通 300-3400Hz、wow/flutter ±0.4% @0.63/0.91Hz、粉噪底噪+50Hz 哼声、开头 0.3 秒磁带启动声、结尾 0.2 秒淡出） 方位=收音机喇叭（单声道，03 §8 磁带声音规则）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "rec_b2.mp3",
+    "type": "voice",
+    "duration_sec": 3.17,
+    "source": "tts",
+    "note": "02 §6 B2。说话人=外婆。音色=花甲奶奶(Chinese (Mandarin)_Kind-hearted_Elder)，emotion=neutral，speed=0.85，pitch=-1，volume=0.72。磁带后期=是（带通 300-3400Hz、wow/flutter ±0.4% @0.63/0.91Hz、粉噪底噪+50Hz 哼声、开头 0.3 秒磁带启动声、结尾 0.2 秒淡出） 方位=收音机喇叭（单声道，03 §8 磁带声音规则）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "rec_b3.mp3",
+    "type": "voice",
+    "duration_sec": 3.51,
+    "source": "tts",
+    "note": "02 §6 B3。说话人=外婆。音色=花甲奶奶(Chinese (Mandarin)_Kind-hearted_Elder)，emotion=neutral，speed=0.85，pitch=-1，volume=0.75。磁带后期=是（带通 300-3400Hz、wow/flutter ±0.4% @0.63/0.91Hz、粉噪底噪+50Hz 哼声、开头 0.3 秒磁带启动声、结尾 0.2 秒淡出） 方位=收音机喇叭（单声道，03 §8 磁带声音规则）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "rec_b4.mp3",
+    "type": "voice",
+    "duration_sec": 3.92,
+    "source": "tts",
+    "note": "02 §6 B4。说话人=外婆。音色=花甲奶奶(Chinese (Mandarin)_Kind-hearted_Elder)，emotion=neutral，speed=0.85，pitch=-1，volume=0.75。磁带后期=是（带通 300-3400Hz、wow/flutter ±0.4% @0.63/0.91Hz、粉噪底噪+50Hz 哼声、开头 0.3 秒磁带启动声、结尾 0.2 秒淡出） 方位=收音机喇叭（单声道，03 §8 磁带声音规则）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "rec_b5.mp3",
+    "type": "voice",
+    "duration_sec": 8.13,
+    "source": "tts",
+    "note": "02 §6 B5。说话人=外婆。音色=花甲奶奶(Chinese (Mandarin)_Kind-hearted_Elder)，emotion=neutral，speed=0.8，pitch=-1，volume=0.75。磁带后期=是（带通 300-3400Hz、wow/flutter ±0.4% @0.63/0.91Hz、粉噪底噪+50Hz 哼声、开头 0.3 秒磁带启动声、结尾 0.2 秒淡出） 方位=收音机喇叭（单声道，03 §8 磁带声音规则）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "rec_b6.mp3",
+    "type": "voice",
+    "duration_sec": 2.52,
+    "source": "tts",
+    "note": "02 §6 B6。说话人=外婆。音色=花甲奶奶(Chinese (Mandarin)_Kind-hearted_Elder)，emotion=neutral，speed=0.8，pitch=-1，volume=0.7。磁带后期=是（带通 300-3400Hz、wow/flutter ±0.4% @0.63/0.91Hz、粉噪底噪+50Hz 哼声、开头 0.3 秒磁带启动声、结尾 0.2 秒淡出） 方位=收音机喇叭（单声道，03 §8 磁带声音规则）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "rec_c1.mp3",
+    "type": "voice",
+    "duration_sec": 1.73,
+    "source": "tts",
+    "note": "02 §7 C1。说话人=外婆。音色=花甲奶奶(Chinese (Mandarin)_Kind-hearted_Elder)，emotion=neutral，speed=0.85，pitch=-1，volume=0.85。磁带后期=是（带通 300-3400Hz、wow/flutter ±0.4% @0.63/0.91Hz、粉噪底噪+50Hz 哼声、开头 0.3 秒磁带启动声、结尾 0.2 秒淡出） 方位=收音机喇叭（单声道，03 §8 磁带声音规则）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "rec_c2.mp3",
+    "type": "voice",
+    "duration_sec": 5.34,
+    "source": "tts",
+    "note": "02 §7 C2。说话人=外婆。音色=花甲奶奶(Chinese (Mandarin)_Kind-hearted_Elder)，emotion=sad，speed=0.85，pitch=-1，volume=0.85。磁带后期=是（带通 300-3400Hz、wow/flutter ±0.4% @0.63/0.91Hz、粉噪底噪+50Hz 哼声、开头 0.3 秒磁带启动声、结尾 0.2 秒淡出） 方位=收音机喇叭（单声道，03 §8 磁带声音规则）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "rec_c3.mp3",
+    "type": "voice",
+    "duration_sec": 3.57,
+    "source": "tts",
+    "note": "02 §7 C3。说话人=外婆。音色=花甲奶奶(Chinese (Mandarin)_Kind-hearted_Elder)，emotion=happy，speed=0.85，pitch=-1，volume=0.9。磁带后期=是（带通 300-3400Hz、wow/flutter ±0.4% @0.63/0.91Hz、粉噪底噪+50Hz 哼声、开头 0.3 秒磁带启动声、结尾 0.2 秒淡出） 方位=收音机喇叭（单声道，03 §8 磁带声音规则）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "rec_c4.mp3",
+    "type": "voice",
+    "duration_sec": 5.23,
+    "source": "tts",
+    "note": "02 §7 C4。说话人=外婆。音色=花甲奶奶(Chinese (Mandarin)_Kind-hearted_Elder)，emotion=neutral，speed=0.85，pitch=-1，volume=0.85。磁带后期=是（带通 300-3400Hz、wow/flutter ±0.4% @0.63/0.91Hz、粉噪底噪+50Hz 哼声、开头 0.3 秒磁带启动声、结尾 0.2 秒淡出） 方位=收音机喇叭（单声道，03 §8 磁带声音规则）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "rec_c5.mp3",
+    "type": "voice",
+    "duration_sec": 2.17,
+    "source": "tts",
+    "note": "02 §7 C5。说话人=外婆。音色=花甲奶奶(Chinese (Mandarin)_Kind-hearted_Elder)，emotion=neutral，speed=0.78，pitch=-1，volume=0.72。磁带后期=是（带通 300-3400Hz、wow/flutter ±0.4% @0.63/0.91Hz、粉噪底噪+50Hz 哼声、开头 0.3 秒磁带启动声、结尾 0.2 秒淡出） 方位=收音机喇叭（单声道，03 §8 磁带声音规则）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "rec_c6.mp3",
+    "type": "voice",
+    "duration_sec": 2.5,
+    "source": "tts",
+    "note": "02 §7 C6。说话人=外婆。音色=花甲奶奶(Chinese (Mandarin)_Kind-hearted_Elder)，emotion=neutral，speed=0.75，pitch=-1，volume=0.68。磁带后期=是（带通 300-3400Hz、wow/flutter ±0.4% @0.63/0.91Hz、粉噪底噪+50Hz 哼声、开头 0.3 秒磁带启动声、结尾 0.2 秒淡出） 方位=收音机喇叭（单声道，03 §8 磁带声音规则）。校验=ASR 逐字转写一致度 0.88；差异仅为同音字（它→他），人工核对确认语音内容与文案一致"
+  },
+  {
+    "file": "rec_d1.mp3",
+    "type": "voice",
+    "duration_sec": 2.19,
+    "source": "tts",
+    "note": "02 §8 D1。说话人=外公。音色=沉稳高管(Chinese (Mandarin)_Reliable_Executive)，emotion=neutral，speed=0.85，pitch=-2，volume=0.9。磁带后期=是（带通 300-3400Hz、wow/flutter ±0.4% @0.63/0.91Hz、粉噪底噪+50Hz 哼声、开头 0.3 秒磁带启动声、结尾 0.2 秒淡出） 方位=收音机喇叭（单声道，03 §8 磁带声音规则）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "rec_d2.mp3",
+    "type": "voice",
+    "duration_sec": 2.21,
+    "source": "tts",
+    "note": "02 §8 D2。说话人=外公。音色=沉稳高管(Chinese (Mandarin)_Reliable_Executive)，emotion=neutral，speed=0.85，pitch=-2，volume=0.9。磁带后期=是（带通 300-3400Hz、wow/flutter ±0.4% @0.63/0.91Hz、粉噪底噪+50Hz 哼声、开头 0.3 秒磁带启动声、结尾 0.2 秒淡出） 方位=收音机喇叭（单声道，03 §8 磁带声音规则）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "rec_d3.mp3",
+    "type": "voice",
+    "duration_sec": 4.21,
+    "source": "tts",
+    "note": "02 §8 D3。说话人=外公。音色=沉稳高管(Chinese (Mandarin)_Reliable_Executive)，emotion=neutral，speed=0.85，pitch=-2，volume=0.9。磁带后期=是（带通 300-3400Hz、wow/flutter ±0.4% @0.63/0.91Hz、粉噪底噪+50Hz 哼声、开头 0.3 秒磁带启动声、结尾 0.2 秒淡出） 方位=收音机喇叭（单声道，03 §8 磁带声音规则）。校验=ASR 逐字转写一致度 0.97；差异仅为同音字（儿→∅），人工核对确认语音内容与文案一致"
+  },
+  {
+    "file": "rec_d4.mp3",
+    "type": "voice",
+    "duration_sec": 4.0,
+    "source": "tts",
+    "note": "02 §8 D4。说话人=外公。音色=沉稳高管(Chinese (Mandarin)_Reliable_Executive)，emotion=neutral，speed=0.85，pitch=-2，volume=0.9。磁带后期=是（带通 300-3400Hz、wow/flutter ±0.4% @0.63/0.91Hz、粉噪底噪+50Hz 哼声、开头 0.3 秒磁带启动声、结尾 0.2 秒淡出） 方位=收音机喇叭（单声道，03 §8 磁带声音规则）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "rec_d5.mp3",
+    "type": "voice",
+    "duration_sec": 2.71,
+    "source": "tts",
+    "note": "02 §8 D5。说话人=外公。音色=沉稳高管(Chinese (Mandarin)_Reliable_Executive)，emotion=neutral，speed=0.8，pitch=-2，volume=0.85。磁带后期=是（带通 300-3400Hz、wow/flutter ±0.4% @0.63/0.91Hz、粉噪底噪+50Hz 哼声、开头 0.3 秒磁带启动声、结尾 0.2 秒淡出） 方位=收音机喇叭（单声道，03 §8 磁带声音规则）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "rec_e1.mp3",
+    "type": "voice",
+    "duration_sec": 5.24,
+    "source": "tts",
+    "note": "02 §9.3 E1。说话人=外婆。音色=花甲奶奶(Chinese (Mandarin)_Kind-hearted_Elder)，emotion=neutral，speed=0.82，pitch=-1，volume=0.7。磁带后期=是（带通 300-3400Hz、wow/flutter ±0.4% @0.63/0.91Hz、粉噪底噪+50Hz 哼声、开头 0.3 秒磁带启动声、结尾 0.2 秒淡出） 方位=收音机喇叭（单声道，03 §8 磁带声音规则）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "rec_e2.mp3",
+    "type": "voice",
+    "duration_sec": 1.4,
+    "source": "tts",
+    "note": "02 §9.3 E2。说话人=外婆。音色=花甲奶奶(Chinese (Mandarin)_Kind-hearted_Elder)，emotion=neutral，speed=0.85，pitch=-1，volume=0.75。磁带后期=是（带通 300-3400Hz、wow/flutter ±0.4% @0.63/0.91Hz、粉噪底噪+50Hz 哼声、开头 0.3 秒磁带启动声、结尾 0.2 秒淡出） 方位=收音机喇叭（单声道，03 §8 磁带声音规则）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "rec_e3.mp3",
+    "type": "voice",
+    "duration_sec": 1.56,
+    "source": "tts",
+    "note": "02 §9.3 E3。说话人=外婆。音色=花甲奶奶(Chinese (Mandarin)_Kind-hearted_Elder)，emotion=neutral，speed=0.7，pitch=-1，volume=0.6。磁带后期=是（带通 300-3400Hz、wow/flutter ±0.4% @0.63/0.91Hz、粉噪底噪+50Hz 哼声、开头 0.3 秒磁带启动声、结尾 0.2 秒淡出） 方位=收音机喇叭（单声道，03 §8 磁带声音规则）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "me_f_1.mp3",
+    "type": "voice",
+    "duration_sec": 1.138,
+    "source": "tts",
+    "note": "02 §9.2 组一。说话人=我(女声)。音色=少女音色(female-shaonv)，emotion=neutral，speed=0.9，pitch=0，volume=0.95。磁带后期=否（玩家词卡语音，不做磁带处理）另做响度统一：女声/男声两版统一到 -21dBFS RMS（增益上限 +9dB），保证玩家选任一版本音量一致。 方位=玩家录进磁带的一句话，回放时从收音机喇叭发出（单声道）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "me_m_1.mp3",
+    "type": "voice",
+    "duration_sec": 1.138,
+    "source": "tts",
+    "note": "02 §9.2 组一。说话人=我(男声)。音色=温润青年(Chinese (Mandarin)_Gentle_Youth)，emotion=neutral，speed=0.9，pitch=0，volume=0.95。磁带后期=否（玩家词卡语音，不做磁带处理）另做响度统一：女声/男声两版统一到 -21dBFS RMS（增益上限 +9dB），保证玩家选任一版本音量一致。 方位=玩家录进磁带的一句话，回放时从收音机喇叭发出（单声道）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "me_f_2.mp3",
+    "type": "voice",
+    "duration_sec": 1.277,
+    "source": "tts",
+    "note": "02 §9.2 组一。说话人=我(女声)。音色=少女音色(female-shaonv)，emotion=neutral，speed=0.9，pitch=0，volume=0.95。磁带后期=否（玩家词卡语音，不做磁带处理）另做响度统一：女声/男声两版统一到 -21dBFS RMS（增益上限 +9dB），保证玩家选任一版本音量一致。 方位=玩家录进磁带的一句话，回放时从收音机喇叭发出（单声道）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "me_m_2.mp3",
+    "type": "voice",
+    "duration_sec": 1.138,
+    "source": "tts",
+    "note": "02 §9.2 组一。说话人=我(男声)。音色=温润青年(Chinese (Mandarin)_Gentle_Youth)，emotion=neutral，speed=0.9，pitch=0，volume=0.95。磁带后期=否（玩家词卡语音，不做磁带处理）另做响度统一：女声/男声两版统一到 -21dBFS RMS（增益上限 +9dB），保证玩家选任一版本音量一致。 方位=玩家录进磁带的一句话，回放时从收音机喇叭发出（单声道）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "me_f_3.mp3",
+    "type": "voice",
+    "duration_sec": 1.277,
+    "source": "tts",
+    "note": "02 §9.2 组一。说话人=我(女声)。音色=少女音色(female-shaonv)，emotion=neutral，speed=0.9，pitch=0，volume=0.95。磁带后期=否（玩家词卡语音，不做磁带处理）另做响度统一：女声/男声两版统一到 -21dBFS RMS（增益上限 +9dB），保证玩家选任一版本音量一致。 方位=玩家录进磁带的一句话，回放时从收音机喇叭发出（单声道）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "me_m_3.mp3",
+    "type": "voice",
+    "duration_sec": 1.138,
+    "source": "tts",
+    "note": "02 §9.2 组一。说话人=我(男声)。音色=温润青年(Chinese (Mandarin)_Gentle_Youth)，emotion=neutral，speed=0.9，pitch=0，volume=0.95。磁带后期=否（玩家词卡语音，不做磁带处理）另做响度统一：女声/男声两版统一到 -21dBFS RMS（增益上限 +9dB），保证玩家选任一版本音量一致。 方位=玩家录进磁带的一句话，回放时从收音机喇叭发出（单声道）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "me_f_4.mp3",
+    "type": "voice",
+    "duration_sec": 1.4,
+    "source": "tts",
+    "note": "02 §9.2 组二。说话人=我(女声)。音色=少女音色(female-shaonv)，emotion=neutral，speed=0.9，pitch=0，volume=0.95。磁带后期=否（玩家词卡语音，不做磁带处理）另做响度统一：女声/男声两版统一到 -21dBFS RMS（增益上限 +9dB），保证玩家选任一版本音量一致。 方位=玩家录进磁带的一句话，回放时从收音机喇叭发出（单声道）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "me_m_4.mp3",
+    "type": "voice",
+    "duration_sec": 1.324,
+    "source": "tts",
+    "note": "02 §9.2 组二。说话人=我(男声)。音色=温润青年(Chinese (Mandarin)_Gentle_Youth)，emotion=neutral，speed=0.9，pitch=0，volume=0.95。磁带后期=否（玩家词卡语音，不做磁带处理）另做响度统一：女声/男声两版统一到 -21dBFS RMS（增益上限 +9dB），保证玩家选任一版本音量一致。 方位=玩家录进磁带的一句话，回放时从收音机喇叭发出（单声道）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "me_f_5.mp3",
+    "type": "voice",
+    "duration_sec": 1.707,
+    "source": "tts",
+    "note": "02 §9.2 组二。说话人=我(女声)。音色=少女音色(female-shaonv)，emotion=neutral，speed=0.9，pitch=0，volume=0.95。磁带后期=否（玩家词卡语音，不做磁带处理）另做响度统一：女声/男声两版统一到 -21dBFS RMS（增益上限 +9dB），保证玩家选任一版本音量一致。 方位=玩家录进磁带的一句话，回放时从收音机喇叭发出（单声道）。校验=ASR 逐字转写一致度 0.83；差异仅为同音字（了→啦），人工核对确认语音内容与文案一致"
+  },
+  {
+    "file": "me_m_5.mp3",
+    "type": "voice",
+    "duration_sec": 1.556,
+    "source": "tts",
+    "note": "02 §9.2 组二。说话人=我(男声)。音色=温润青年(Chinese (Mandarin)_Gentle_Youth)，emotion=neutral，speed=0.9，pitch=0，volume=0.95。磁带后期=否（玩家词卡语音，不做磁带处理）另做响度统一：女声/男声两版统一到 -21dBFS RMS（增益上限 +9dB），保证玩家选任一版本音量一致。 方位=玩家录进磁带的一句话，回放时从收音机喇叭发出（单声道）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "me_f_6.mp3",
+    "type": "voice",
+    "duration_sec": 1.324,
+    "source": "tts",
+    "note": "02 §9.2 组二。说话人=我(女声)。音色=少女音色(female-shaonv)，emotion=neutral，speed=0.9，pitch=0，volume=0.95。磁带后期=否（玩家词卡语音，不做磁带处理）另做响度统一：女声/男声两版统一到 -21dBFS RMS（增益上限 +9dB），保证玩家选任一版本音量一致。 方位=玩家录进磁带的一句话，回放时从收音机喇叭发出（单声道）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "me_m_6.mp3",
+    "type": "voice",
+    "duration_sec": 1.277,
+    "source": "tts",
+    "note": "02 §9.2 组二。说话人=我(男声)。音色=温润青年(Chinese (Mandarin)_Gentle_Youth)，emotion=neutral，speed=0.9，pitch=0，volume=0.95。磁带后期=否（玩家词卡语音，不做磁带处理）另做响度统一：女声/男声两版统一到 -21dBFS RMS（增益上限 +9dB），保证玩家选任一版本音量一致。 方位=玩家录进磁带的一句话，回放时从收音机喇叭发出（单声道）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "me_f_7.mp3",
+    "type": "voice",
+    "duration_sec": 1.277,
+    "source": "tts",
+    "note": "02 §9.2 组三。说话人=我(女声)。音色=少女音色(female-shaonv)，emotion=neutral，speed=0.9，pitch=0，volume=0.95。磁带后期=否（玩家词卡语音，不做磁带处理）另做响度统一：女声/男声两版统一到 -21dBFS RMS（增益上限 +9dB），保证玩家选任一版本音量一致。 方位=玩家录进磁带的一句话，回放时从收音机喇叭发出（单声道）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "me_m_7.mp3",
+    "type": "voice",
+    "duration_sec": 1.277,
+    "source": "tts",
+    "note": "02 §9.2 组三。说话人=我(男声)。音色=温润青年(Chinese (Mandarin)_Gentle_Youth)，emotion=neutral，speed=0.9，pitch=0，volume=0.95。磁带后期=否（玩家词卡语音，不做磁带处理）另做响度统一：女声/男声两版统一到 -21dBFS RMS（增益上限 +9dB），保证玩家选任一版本音量一致。 方位=玩家录进磁带的一句话，回放时从收音机喇叭发出（单声道）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "me_f_8.mp3",
+    "type": "voice",
+    "duration_sec": 1.324,
+    "source": "tts",
+    "note": "02 §9.2 组三。说话人=我(女声)。音色=少女音色(female-shaonv)，emotion=neutral，speed=0.9，pitch=0，volume=0.95。磁带后期=否（玩家词卡语音，不做磁带处理）另做响度统一：女声/男声两版统一到 -21dBFS RMS（增益上限 +9dB），保证玩家选任一版本音量一致。 方位=玩家录进磁带的一句话，回放时从收音机喇叭发出（单声道）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "me_m_8.mp3",
+    "type": "voice",
+    "duration_sec": 1.277,
+    "source": "tts",
+    "note": "02 §9.2 组三。说话人=我(男声)。音色=温润青年(Chinese (Mandarin)_Gentle_Youth)，emotion=neutral，speed=0.9，pitch=0，volume=0.95。磁带后期=否（玩家词卡语音，不做磁带处理）另做响度统一：女声/男声两版统一到 -21dBFS RMS（增益上限 +9dB），保证玩家选任一版本音量一致。 方位=玩家录进磁带的一句话，回放时从收音机喇叭发出（单声道）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "me_f_9.mp3",
+    "type": "voice",
+    "duration_sec": 1.231,
+    "source": "tts",
+    "note": "02 §9.2 组三。说话人=我(女声)。音色=少女音色(female-shaonv)，emotion=neutral，speed=0.9，pitch=0，volume=0.95。磁带后期=否（玩家词卡语音，不做磁带处理）另做响度统一：女声/男声两版统一到 -21dBFS RMS（增益上限 +9dB），保证玩家选任一版本音量一致。 方位=玩家录进磁带的一句话，回放时从收音机喇叭发出（单声道）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "me_m_9.mp3",
+    "type": "voice",
+    "duration_sec": 1.184,
+    "source": "tts",
+    "note": "02 §9.2 组三。说话人=我(男声)。音色=温润青年(Chinese (Mandarin)_Gentle_Youth)，emotion=neutral，speed=0.9，pitch=0，volume=0.95。磁带后期=否（玩家词卡语音，不做磁带处理）另做响度统一：女声/男声两版统一到 -21dBFS RMS（增益上限 +9dB），保证玩家选任一版本音量一致。 方位=玩家录进磁带的一句话，回放时从收音机喇叭发出（单声道）。校验=ASR 逐字转写与文案完全一致"
+  },
+  {
+    "file": "music_prologue.mp3",
+    "type": "music",
+    "duration_sec": 35.178,
+    "source": "music",
+    "note": "batch_text_to_music 生成。提示词=安静的钢琴独奏，单音为主，音符稀疏，节奏很慢，大量留白，略带怀旧与温柔，黄昏老屋里独自发呆的氛围，无鼓点，无节拍器，无打击乐，音量克制，结尾自然延留。用途=序章。立体声铺底（非空间定位）。校验=时长 ≥30 秒（35.178 秒）、峰值 -6.97 dBFS 无削波、RMS -24.52 dBFS。"
+  },
+  {
+    "file": "music_repair.mp3",
+    "type": "music",
+    "duration_sec": 44.385,
+    "source": "music",
+    "note": "batch_text_to_music 生成。提示词=时长约 40 秒，不要太早结束。极轻的手作氛围，木吉他与钢片琴的零星拨奏，温暖专注，音符稀疏，留白很多，像在安静地修理一台旧收音机，无鼓点，无节拍器，无打击乐，音量很小，结尾自然延留。用途=第一幕修收音机。立体声铺底（非空间定位）。校验=时长 ≥30 秒（44.385 秒）、峰值 -2.30 dBFS 无削波、RMS -22.27 dBFS。"
+  },
+  {
+    "file": "music_listen.mp3",
+    "type": "music",
+    "duration_sec": 41.053,
+    "source": "music",
+    "note": "batch_text_to_music 生成。提示词=弦乐缓慢进入，大提琴与竖琴为主，温暖克制，逐渐变得丰盈，情绪柔和怀旧，无鼓点，无节拍器，无打击乐，缓慢渐强，收尾柔和。用途=第二幕听录音。立体声铺底（非空间定位）。校验=时长 ≥30 秒（41.053 秒）、峰值 -3.22 dBFS 无削波、RMS -20.13 dBFS。"
+  },
+  {
+    "file": "music_theme.mp3",
+    "type": "music",
+    "duration_sec": 146.1,
+    "source": "music",
+    "note": "batch_text_to_music 生成。提示词=时长 50 秒以上的完整钢琴曲，不要在 30 秒内结束。温柔的钢琴主题曲，旋律简单可记，温暖怀旧，八十年代家庭录音的感觉，抒情独奏钢琴，无鼓点，无节拍器，结尾明亮地落在大调主和弦上并自然延留。用途=主题（C 面与尾声共用）。立体声铺底（非空间定位）。校验=时长 ≥30 秒（146.100 秒）、峰值 -0.63 dBFS 无削波、RMS -18.44 dBFS。"
+  },
+  {
+    "file": "amb_dusk.wav",
+    "type": "amb",
+    "duration_sec": 60.0,
+    "source": "synth",
+    "note": "黄昏老屋：远处自行车铃 6 声（非谐金属分音簇 + 2.5kHz 距离低通）、稀疏虫鸣 6 处（4.4kHz 脉冲串）、极轻室内底噪（棕噪 -40dBFS，0.043Hz 呼吸起伏）。立体声，60 秒无缝循环（首尾 2 秒等功率交叉淡化，接缝跳变比 0.00，无咔哒声）。 校验=时长 60.000 秒、峰值 -6.01 dBFS 无削波、RMS -30.41 dBFS、无几乎静音帧、循环接缝无跳变。"
+  },
+  {
+    "file": "amb_dawn.wav",
+    "type": "amb",
+    "duration_sec": 60.0,
+    "source": "synth",
+    "note": "清晨：鸟鸣 20 处（whistle/trill/coo/double 四种节奏，左右随机声像）、极轻底噪（粉噪 -58dBFS）。立体声，60 秒无缝循环（首尾 2 秒等功率交叉淡化，接缝跳变比 0.02）。 校验=时长 60.000 秒、峰值 -11.00 dBFS 无削波、RMS -30.11 dBFS、无几乎静音帧、循环接缝无跳变。"
+  },
+  {
+    "file": "sfx_static_loop.wav",
+    "type": "sfx",
+    "duration_sec": 8.0,
+    "source": "synth",
+    "note": "电流沙沙声（调频底噪）：带通 1.4-9kHz 白噪 + 随机爆音 + 100Hz 微嗡。8 秒无缝循环（1 秒交叉淡化）。 校验=时长 8.000 秒、峰值 -15.00 dBFS 无削波、RMS -42.50 dBFS。 方位=收音机喇叭（单声道）。"
+  },
+  {
+    "file": "sfx_static_drift.wav",
+    "type": "sfx",
+    "duration_sec": 10.0,
+    "source": "synth",
+    "note": "邻台杂音：同一底噪 + 失真人声状噪声（340-930/700-1650/1600-3200Hz 三段共振峰，0.2/0.1/0.3Hz 缓慢漂移，4.7Hz 音节包络）。10 秒无缝循环。 校验=时长 10.000 秒、峰值 -13.00 dBFS 无削波、RMS -33.20 dBFS。 方位=收音机喇叭（单声道）。"
+  },
+  {
+    "file": "sfx_knob_tick.wav",
+    "type": "sfx",
+    "duration_sec": 0.1,
+    "source": "synth",
+    "note": "旋钮咔哒：2-3ms 噪声瞬态 + 1.8-5.2kHz 带通 + 520Hz 低频「咚」。塑料/金属质感，0.1 秒。 校验=时长 0.100 秒、峰值 -9.36 dBFS 无削波、RMS -30.40 dBFS。"
+  },
+  {
+    "file": "sfx_screw.wav",
+    "type": "sfx",
+    "duration_sec": 1.25,
+    "source": "synth",
+    "note": "螺丝拧动：螺纹摩擦（0.9-5.2kHz 带通 + 17Hz 断续）+ 高频金属屑 + 末尾「咔哒」。1.25 秒。 校验=时长 1.250 秒、峰值 -7.00 dBFS 无削波、RMS -27.30 dBFS。"
+  },
+  {
+    "file": "sfx_tweezer.wav",
+    "type": "sfx",
+    "duration_sec": 1.4,
+    "source": "synth",
+    "note": "镊子夹取：4.18k/6.32k/9.41k 非谐分音金属环 + 2.5-9kHz 起音瞬态 + 60Hz 轻微滑动。1.4 秒。 校验=时长 1.400 秒、峰值 -10.41 dBFS 无削波、RMS -28.23 dBFS。"
+  },
+  {
+    "file": "sfx_wipe.wav",
+    "type": "sfx",
+    "duration_sec": 0.85,
+    "source": "synth",
+    "note": "棉签擦拭：0.9-6.5kHz 带通噪声 + 5.3Hz 不规则摩擦包络，无金属泛音。0.85 秒。 校验=时长 0.850 秒、峰值 -15.00 dBFS 无削波、RMS -31.08 dBFS。"
+  },
+  {
+    "file": "sfx_battery.wav",
+    "type": "sfx",
+    "duration_sec": 0.55,
+    "source": "synth",
+    "note": "电池装入：塑料外壳滑入 + 端子金属轻碰（200-1400Hz 闷响 + 3k-9kHz 高频「嗒」）。0.55 秒。 校验=时长 0.550 秒、峰值 -8.95 dBFS 无削波、RMS -30.61 dBFS。"
+  },
+  {
+    "file": "sfx_power_on.wav",
+    "type": "sfx",
+    "duration_sec": 1.8,
+    "source": "synth",
+    "note": "通电：4ms 开关咔哒 + 50/100/150Hz 变压器嗡鸣渐起（时间常数 0.18 秒）。1.8 秒。 校验=时长 1.800 秒、峰值 -12.63 dBFS 无削波、RMS -19.49 dBFS。"
+  },
+  {
+    "file": "sfx_tape_door.wav",
+    "type": "sfx",
+    "duration_sec": 0.45,
+    "source": "synth",
+    "note": "磁带仓弹出/合上：塑料「砰」（330Hz）+ 760/1420/2350Hz 腔体短共鸣 + 弹簧声。0.45 秒。 校验=时长 0.450 秒、峰值 -10.71 dBFS 无削波、RMS -31.76 dBFS。"
+  },
+  {
+    "file": "sfx_tape_play.wav",
+    "type": "sfx",
+    "duration_sec": 6.0,
+    "source": "synth",
+    "note": "磁带转动（循环）：96/192/288Hz 走带电机嗡鸣 + 380-1400Hz 机械沙沙 + 0.83Hz 卷盘起伏。6 秒无缝循环。 校验=时长 6.000 秒、峰值 -16.00 dBFS 无削波、RMS -27.49 dBFS。 方位=收音机喇叭（单声道）。"
+  },
+  {
+    "file": "sfx_tape_rewind.wav",
+    "type": "sfx",
+    "duration_sec": 3.2,
+    "source": "synth",
+    "note": "倒带：中心频率 620→2200Hz 上扫的啸叫 + 31Hz 快速颤动 + 机械噪声，末尾停转「啪」。3.2 秒。 校验=时长 3.200 秒、峰值 -9.00 dBFS 无削波、RMS -22.48 dBFS。"
+  },
+  {
+    "file": "sfx_record_key.wav",
+    "type": "sfx",
+    "duration_sec": 0.35,
+    "source": "synth",
+    "note": "录音键按下：4ms 咔哒 + 300Hz 低频闷响 + 1180/2040Hz 塑料键帽共鸣。0.35 秒。 校验=时长 0.350 秒、峰值 -9.54 dBFS 无削波、RMS -28.07 dBFS。"
+  },
+  {
+    "file": "sfx_page.wav",
+    "type": "sfx",
+    "duration_sec": 0.7,
+    "source": "synth",
+    "note": "翻页：1.8-9kHz 纸张摩擦，两段gaussian 包络（0.11s / 0.30s）+ 9Hz 颗粒感。0.7 秒。 校验=时长 0.700 秒、峰值 -11.00 dBFS 无削波、RMS -29.80 dBFS。"
+  },
+  {
+    "file": "sfx_pencil.wav",
+    "type": "sfx",
+    "duration_sec": 1.0,
+    "source": "synth",
+    "note": "铅笔拓印：2.6-11kHz 石墨刮擦，6.5Hz 运笔速度 + 27Hz 细颗粒 + 随机顿挫。1.0 秒。 校验=时长 1.000 秒、峰值 -14.00 dBFS 无削波、RMS -31.32 dBFS。"
+  },
+  {
+    "file": "sfx_box_open.wav",
+    "type": "sfx",
+    "duration_sec": 1.1,
+    "source": "synth",
+    "note": "铁皮盒开合：2210/3140/4480/5920Hz 金属回响（失谐）+ 盖子滑开摩擦 + 铰链轻响。1.1 秒。 校验=时长 1.100 秒、峰值 -9.51 dBFS 无削波、RMS -26.10 dBFS。"
+  },
+  {
+    "file": "sfx_drawer.wav",
+    "type": "sfx",
+    "duration_sec": 1.3,
+    "source": "synth",
+    "note": "抽屉拉出：180-1100Hz 木头导轨摩擦 + 118Hz 低鸣 + 到底闷响（90-420Hz）。1.3 秒。 校验=时长 1.300 秒、峰值 -8.00 dBFS 无削波、RMS -18.86 dBFS。"
+  },
+  {
+    "file": "call_mom.mp3",
+    "type": "voice",
+    "duration_sec": 17.392,
+    "source": "tts",
+    "note": "02 §14.1。说话人=妈妈（序章接听妈妈来电）。音色=阅历姐姐(Chinese (Mandarin)_Wise_Women)，emotion=sad，speed=0.9，pitch=0，volume=0.9（与 vm_mom.mp3 同音色同参数，漏接=留言与接听=通话听感是同一个人）。磁带后期=否（活人打电话，不做带通/wow/flutter/底噪等磁带处理）。 方位=手机处（来电时手机在桌面右前方·笔记本旁；接听后声音跟随手机位置，不占用收音机喇叭）。校验=ASR 整条逐字转写与文案完全一致（四句分段回验 OK/NEAR，差异仅为同音字）；句间停顿 0.930/0.995/1.205 秒（一次 TTS 原生停顿已 ≥0.45 秒，故未插入静音，未重新合成）；四句字幕时间=句1 0.350-3.350 秒、句2 4.280-7.040 秒、句3 8.035-12.505 秒、句4 13.710-16.965 秒；语音 RMS -21.17 dBFS 与 vm_mom.mp3 的 -21.12 dBFS 相差 0.05 dB。"
+  },
+  {
+    "file": "sfx_phone_vibrate.wav",
+    "type": "sfx",
+    "duration_sec": 2.0,
+    "source": "synth",
+    "note": "03 §11 / 04 §12.2 E_momRing。手机在木桌上震动：180Hz 方波感嗡鸣（2/3 次谐波 360/540Hz，-10/-19dB）+ 桌面木质共鸣（245/355Hz 腔体共振，落在 200-400Hz）+ 极轻桌面 rattle（900-4500Hz 带通噪声，1.5kHz 以上均低于 -41dB，不刺耳）；5ms 起音 + 60ms 收尾包络，无爆音。2.000 秒无缝循环周期（0.8 秒震动 + 1.2 秒静默），实现方循环播放 12 秒接听窗口。 方位=手机处（桌面右前方·笔记本旁，单声道）。校验=时长 2.000 秒、48000Hz 单声道 16-bit、峰值 -6.00 dBFS 无削波、RMS -15.74 dBFS；循环接缝 x[0]=x[-1]=0.000，跨接缝电平阶跃 0.000、斜率阶跃 0.000（比值 0.000），首尾 20ms 无咔哒。"
+  },
+  {
+    "file": "sfx_sms.wav",
+    "type": "sfx",
+    "duration_sec": 1.0,
+    "source": "synth",
+    "note": "03 §11 / 02 §14.2 E_sms。尾声短信提示音：两声温暖木琴，E5(659Hz)→C5(523Hz) 小三度下行，起音间隔 0.18 秒；正弦基频 + 快速衰减的 4 倍频泛音（-17dB），指数衰减 0.35 秒，3ms 起音防咔哒，结尾 60ms 淡出。总长 1.000 秒，单次播放不循环。 方位=手机处（桌面右前方·笔记本旁，单声道）。校验=时长 1.000 秒、48000Hz 单声道 16-bit、峰值 -6.00 dBFS 无削波、RMS -17.69 dBFS；实测主频 660Hz / 520Hz，两声起音 0.000s 与 0.180s。"
+  }
+]
