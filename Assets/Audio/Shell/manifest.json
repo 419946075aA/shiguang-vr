@@ -1,0 +1,65 @@
+[
+  {
+    "file": "shell_amb_hall.wav",
+    "type": "ambience",
+    "duration_sec": 60.0,
+    "source": "synth",
+    "note": "目录厅环境声。60 秒无缝循环：极轻的低频空间底噪（30-900Hz 偏置噪声 + 52/87.5/131Hz 低频共振，底噪 RMS -50dBFS，均为 1/60Hz 整数倍以保证循环连续），叠加每 2.0 秒一次的钟摆式滴答（双击擒纵结构，1560Hz/1418Hz 交替），左右声道各走一套合成混响（RT60 0.62s / 0.70s），混响尾巴折回开头使循环点连续。成片 60.000 秒，peak -26.0dBFS，RMS -40.3dBFS。循环接缝已脚本校验：接缝跳变为文件内最大跳变的 21%。"
+  },
+  {
+    "file": "shell_music_theme.mp3",
+    "type": "music",
+    "duration_sec": 75.414,
+    "source": "music",
+    "note": "外壳主题曲。安静的钢琴与弦乐，无鼓点、无打击乐、无人声（生成后经音频内容核查确认：钢琴+弦乐，无鼓，无人声，quiet/calm/gentle）。音乐模型不遵守指定时长，故取最佳器乐候选_raw_shell_theme_f.mp3（存于 tools/），用等功率交叉淡化拼成 3 个精确周期（周期 25.138 秒，总长 75.414 秒）的无缝循环：接缝跳变仅为文件内最大跳变的 4%。另做 45Hz 高通 + 7.2kHz 低通使其退居界面之后。peak -8.0dBFS，RMS -26.8dBFS。"
+  },
+  {
+    "file": "shell_sfx_tick.wav",
+    "type": "sfx",
+    "duration_sec": 0.1,
+    "source": "synth",
+    "note": "指向悬停。极轻的「嗒」：2.6kHz 频谱高斯噪声爆 + 1.72kHz 短促木体共振（10ms 衰减），0.100 秒，peak -18.0dBFS。外壳不使用语音。"
+  },
+  {
+    "file": "shell_sfx_select.wav",
+    "type": "sfx",
+    "duration_sec": 0.55,
+    "source": "synth",
+    "note": "确认。清亮的「叮」：1046.5Hz 管钟式非谐分音（1 / 2.76 / 5.40 / 8.93 / 13.34 倍频，各自独立衰减）+ 3.2kHz 击槌瞬态，0.550 秒，peak -6.0dBFS。"
+  },
+  {
+    "file": "shell_sfx_panel.wav",
+    "type": "sfx",
+    "duration_sec": 0.42,
+    "source": "synth",
+    "note": "面板切换。纸页翻动的气声：1.4-8.2kHz 带通噪声，三段（抬起 0.02s / 翻过 0.185s / 落定 0.345s）正弦包络 + 27Hz 颤动，0.420 秒，peak -10.0dBFS。"
+  },
+  {
+    "file": "shell_sfx_pillar.wav",
+    "type": "sfx",
+    "duration_sec": 0.8,
+    "source": "synth",
+    "note": "光柱展开。低频升起（46→148Hz 指数扫频）+ 空气层上扬 + 四条非谐金属泛音（1247/1861/2479/3173Hz）在 0.18-0.52s 依次浮现，0.800 秒，peak -5.0dBFS。"
+  },
+  {
+    "file": "shell_sfx_enter.wav",
+    "type": "sfx",
+    "duration_sec": 1.2,
+    "source": "synth",
+    "note": "进入章节过场。1.2 秒上升气声：九段带通（260→3800Hz 等功率交叉淡化）叠加 68→104Hz 低频涌，1.200 秒，peak -7.0dBFS。"
+  },
+  {
+    "file": "shell_sfx_unlock.wav",
+    "type": "sfx",
+    "duration_sec": 1.3,
+    "source": "synth",
+    "note": "结局解锁。两声钟音（587.33Hz D5，间隔 0.26 秒），管钟式分音 1/2.0/2.98/4.09/5.43/6.79，衰减偏长、暖调，1.300 秒，peak -5.0dBFS。"
+  },
+  {
+    "file": "shell_sfx_notify.wav",
+    "type": "sfx",
+    "duration_sec": 1.25,
+    "source": "synth",
+    "note": "新章节上架通知。两声更亮的钟音（880Hz A5，间隔 0.22 秒）：分音集扩到 8 条且高次分音衰减更长（玻璃质感）、起音更快、间隔更短、左右微幅展宽。与 shell_sfx_unlock.wav 在音高（高一个纯五度）、分音配比、起音速度三个维度均可区分，1.250 秒，peak -4.0dBFS。"
+  }
+]

@@ -1,0 +1,425 @@
+/* ============================================================
+   《拾光集》CH.04《第七版》 · 界面视觉稿 U4 / U5 / U6 专用样式表
+   base_u456.css
+   规范来源：03-美术与界面规范.md §2 色板 / §3 字体字号 / §5.1 四态
+             §5.5 U4 绘图仪队列 / §5.6 U5 手机 IM / §5.7 U6 邮件客户端
+   文字来源：02-文案.md（逐字，不改写）
+   注意：本文件只服务 U4/U5/U6，不覆盖 U1–U3 使用的 base.css
+   ============================================================ */
+
+@font-face { font-family: "Ch04Sans";  src: url("../assets/fonts/NotoSansSC-Regular.ttf") format("truetype"); font-weight: 400; }
+@font-face { font-family: "Ch04Sans";  src: url("../assets/fonts/NotoSansSC-Medium.ttf") format("truetype"); font-weight: 500; }
+@font-face { font-family: "Ch04Sans";  src: url("../assets/fonts/NotoSansSC-Bold.ttf") format("truetype"); font-weight: 700; }
+@font-face { font-family: "Ch04Sans";  src: url("../assets/fonts/NotoSerifSC-SemiBold.ttf") format("truetype"); font-weight: 600; }
+@font-face { font-family: "Ch04Mono";  src: url("../assets/fonts/JetBrainsMono-Regular.ttf") format("truetype"); font-weight: 400; }
+
+:root {
+  /* §2.1 章节主色 */
+  --accent:       #5B7C99;
+  --accent-soft:  #23303B;
+  --accent-deep:  #3E5C73;
+  /* §2.2 界面色 */
+  --surface-0:    #14171C;
+  --surface-1:    #1C2027;
+  --surface-2:    #232830;
+  --line:         #2A2F38;
+  --line-strong:  #3A414D;
+  --ink-0:        #E8E6E1;
+  --ink-1:        #9AA1AD;
+  --ink-2:        #6B7280;
+  /* §2.3 语义色 */
+  --ok:           #4CAF7A;
+  --warn:         #E8B23A;
+  --error:        #D0483C;
+  /* §2.6 纸面 */
+  --paper:        #F4F2EC;
+  --tracing:      #E8D9A8;
+  --pencil-line:  #4A463E;
+  --ink-line:     #2E2C28;
+  /* §3.1 字体 */
+  --sans:  "Ch04Sans",  "Noto Sans SC", sans-serif;
+  --serif: "Ch04Sans",  "Noto Serif SC", serif;
+  --mono:  "Ch04Mono",  monospace;
+  /* §3.2 字号 —— 工作站 1920 基准 */
+  --w-display: 72px; --w-h1: 44px; --w-h2: 34px; --w-h3: 28px;
+  --w-body: 26px;    --w-body-s: 22px; --w-cap: 20px; --w-mono: 20px;
+  /* §3.2 字号 —— 手机 1080 基准 */
+  --p-display: 64px; --p-h1: 40px; --p-h2: 30px; --p-h3: 26px;
+  --p-body: 24px;    --p-body-s: 21px; --p-cap: 18px; --p-mono: 18px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--surface-0); }
+body { font-family: var(--sans); color: var(--ink-0); -webkit-font-smoothing: antialiased; }
+svg { display: block; }
+button { font: inherit; color: inherit; background: none; border: none; cursor: default; }
+svg.ico { width: 24px; height: 24px; flex: none; }
+
+/* ============================================================
+   一、工作站外壳（1920×1080）—— §5.1 通用分区
+   ============================================================ */
+.wk { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--surface-0); }
+
+.wk-appbar {
+  position: absolute; left: 0; top: 0; right: 0; height: 72px;
+  background: var(--surface-1); border-bottom: 2px solid var(--line-strong);
+  display: flex; align-items: center; gap: 18px; padding: 0 28px;
+}
+.wk-appbar .brand { display: flex; align-items: center; gap: 12px; }
+.wk-appbar .brand .nm { font-size: var(--w-h2); font-weight: 700; letter-spacing: 1px; }
+.wk-tabs { display: flex; gap: 6px; margin-left: 20px; }
+.wk-tab { font-size: var(--w-body-s); color: var(--ink-1); padding: 8px 18px; border-radius: 8px; }
+.wk-tab.on { color: var(--ink-0); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); font-weight: 500; }
+.wk-right { margin-left: auto; display: flex; align-items: center; gap: 16px; }
+.wk-right .clock { font-family: var(--mono); font-size: var(--w-h3); color: var(--ink-1); letter-spacing: 1px; }
+.wk-right .dev { display: flex; align-items: center; gap: 10px; font-size: var(--w-body-s); color: var(--ink-1); }
+
+.lamp { width: 20px; height: 20px; border-radius: 50%; flex: none; background: var(--ink-2); }
+.lamp.warn { background: var(--warn); box-shadow: 0 0 14px rgba(232,178,58,.55); }
+.lamp.ok   { background: var(--ok);   box-shadow: 0 0 14px rgba(76,175,122,.45); }
+/* §5.5 卡纸：黄色状态灯闪烁（与滚轴空转声同步）。静帧也保持黄色可读。 */
+.blink { animation: lampblink 1.15s ease-in-out infinite; }
+@keyframes lampblink {
+  0%, 46% { opacity: 1;    box-shadow: 0 0 18px rgba(232,178,58,.75); }
+  50%, 96% { opacity: .62;  box-shadow: 0 0 4px rgba(232,178,58,.25); }
+  100%    { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .blink { animation: none; } }
+
+.wk-body { position: absolute; left: 0; top: 72px; right: 0; bottom: 56px; overflow: hidden; }
+.wk-status {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 56px;
+  background: var(--surface-1); border-top: 1px solid var(--line);
+  display: flex; align-items: center; gap: 28px; padding: 0 28px;
+  font-size: var(--w-cap); color: var(--ink-2); font-family: var(--mono);
+}
+.wk-status .saved { margin-left: auto; color: var(--ink-1); }
+
+/* 通用按钮 */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: 60px; padding: 0 26px; border-radius: 10px;
+  border: 2px solid var(--line-strong); background: var(--surface-1);
+  color: var(--ink-0); font-size: var(--w-body); font-weight: 500;
+}
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.ghost { border-color: var(--accent); color: var(--ink-0); background: transparent; }
+.btn.sm { height: 48px; font-size: var(--w-body-s); padding: 0 18px; }
+.btn.disabled { color: var(--ink-2); border-color: var(--line); background: var(--surface-0); }
+
+/* 通用小标签 / 状态徽记 */
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: var(--w-cap); border-radius: 6px; padding: 4px 10px; }
+.chip.ok   { color: var(--ok);   background: rgba(76,175,122,.14); }
+.chip.warn { color: var(--warn); background: rgba(232,178,58,.14); }
+.chip.err  { color: var(--error);background: rgba(208,72,60,.16); }
+.chip.mute { color: var(--ink-1); background: var(--surface-2); }
+
+.mono { font-family: var(--mono); }
+.dim  { color: var(--ink-1); }
+.dim2 { color: var(--ink-2); }
+
+/* ============================================================
+   二、U4 · 绘图仪队列（1920×1080，左屏）—— §5.5
+   ============================================================ */
+.u4-wrap { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.u4-main { flex: 1; display: flex; min-height: 0; }
+
+.u4-list { width: 640px; flex: none; border-right: 1px solid var(--line); padding: 24px 0 0; }
+.u4-list .sec-title { font-size: var(--w-h3); font-weight: 700; padding: 0 28px 14px; }
+
+.q-table { width: 100%; border-collapse: collapse; }
+.q-table th {
+  font-size: var(--w-cap); font-weight: 400; color: var(--ink-2); text-align: left;
+  padding: 10px 10px; border-bottom: 1px solid var(--line-strong); white-space: nowrap;
+}
+.q-table td {
+  font-size: var(--w-cap); color: var(--ink-1); padding: 14px 10px;
+  border-bottom: 1px solid var(--line); vertical-align: middle;
+}
+.q-table td.task { color: var(--ink-0); font-family: var(--mono); word-break: break-all; line-height: 1.4; }
+.q-table td.who { color: var(--ink-0); font-size: var(--w-body-s); white-space: nowrap; }
+.q-table td.time { font-family: var(--mono); white-space: nowrap; }
+.q-table tr.jam td { background: rgba(232,178,58,.06); }
+.q-table td .st { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.q-table td .st.jam { color: var(--warn); }
+.q-table td .st.done { color: var(--ink-1); }
+.q-table td .st .dot { width: 12px; height: 12px; border-radius: 50%; background: currentColor; flex: none; }
+
+.u4-right { flex: 1; min-width: 0; padding: 24px 32px; display: flex; flex-direction: column; gap: 20px; }
+.u4-right .sec-title { font-size: var(--w-h3); font-weight: 700; margin-bottom: 12px; }
+
+/* 卡纸态面板 */
+.jam-panel {
+  background: var(--surface-1); border: 2px solid var(--warn); border-radius: 14px;
+  padding: 24px 28px; display: flex; gap: 28px; align-items: flex-start;
+}
+.jam-panel .lamp { width: 28px; height: 28px; margin-top: 4px; }
+.jam-panel .jt { font-size: var(--w-h3); font-weight: 700; color: var(--warn); display: flex; align-items: center; gap: 10px; }
+.jam-panel .jb { font-size: var(--w-body); color: var(--ink-0); margin-top: 10px; line-height: 1.55; }
+.jam-panel .jm { font-size: var(--w-cap); color: var(--ink-1); margin-top: 10px; font-family: var(--mono); }
+.jam-panel .jm span + span.sep { margin: 0 10px; color: var(--ink-2); }
+
+/* 滚轴示意图（纯 CSS / 内联 SVG，不引用外部图） */
+.rollbox {
+  background: var(--surface-0); border: 1px solid var(--line); border-radius: 12px;
+  padding: 18px; flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 12px;
+}
+
+/* A3 校样（纸面） */
+.paper {
+  background: var(--paper); border-radius: 4px; position: relative;
+  box-shadow: 0 10px 34px rgba(0,0,0,.55); overflow: hidden;
+}
+.paper .p-text { font-size: var(--w-cap); color: var(--ink-line); line-height: 1.5; }
+.paper .p-mono { font-family: var(--mono); font-size: var(--w-cap); color: var(--ink-line); }
+.paper .p-label { font-size: var(--w-cap); color: #55514A; }
+
+/* 字体未嵌入的灰色方框（§5.5 缺失态） */
+.gbox { background: #C6C9CE; border: 1px dashed #9AA1AD; border-radius: 2px; }
+
+/* 总平面：外部参照未绑定的灰色块 */
+.xref-blk { background: #BFC3C9; border: 1px dashed #8E949C; border-radius: 2px; }
+
+/* 图签三栏 */
+.titleblk { position: absolute; border: 2px solid var(--ink-line); background: var(--paper); display: flex; }
+.titleblk .tb-cell { padding: 6px 10px; border-right: 1px solid var(--ink-line); }
+.titleblk .tb-cell:last-child { border-right: none; }
+.titleblk .tb-k { font-size: 18px; color: #55514A; }
+.titleblk .tb-v { font-size: 20px; color: var(--ink-line); font-weight: 500; }
+
+/* 校样检查面板 */
+.check { display: flex; flex-direction: column; }
+.check .row { display: flex; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); align-items: flex-start; }
+.check .row:last-child { border-bottom: none; }
+.check .row .ic { width: 34px; flex: none; text-align: center; font-size: 26px; line-height: 1.3; }
+.check .row .ic.ok   { color: var(--ok); }
+.check .row .ic.warn { color: var(--warn); }
+.check .row .ic.err  { color: var(--error); }
+.check .row .ic.none { color: var(--ink-2); }
+.check .row .k { font-size: var(--w-body-s); color: var(--ink-1); }
+.check .row .v { font-size: var(--w-body-s); color: var(--ink-0); margin-top: 4px; line-height: 1.45; }
+.check .row .v.mono { font-family: var(--mono); }
+.check .row .v.err { color: var(--error); }
+
+.advice {
+  margin-top: 16px; background: var(--accent-soft); border-left: 4px solid var(--accent);
+  border-radius: 0 10px 10px 0; padding: 14px 18px;
+  font-size: var(--w-body); color: var(--ink-0); line-height: 1.5;
+}
+.advice .adv-k { display: block; font-size: var(--w-cap); color: var(--accent); margin-bottom: 6px; letter-spacing: 1px; }
+
+/* 打印选项弹层（accent 勾选，不用红） */
+.opts { background: var(--surface-1); border: 1px solid var(--line-strong); border-radius: 12px; padding: 16px 20px; }
+.opts .ot { font-size: var(--w-body-s); color: var(--ink-1); margin-bottom: 12px; letter-spacing: 1px; }
+.opts .orow { display: flex; align-items: center; gap: 12px; font-size: var(--w-body); color: var(--ink-0); padding: 6px 0; }
+.opts .oline { display: flex; align-items: center; gap: 30px; }
+.box { width: 26px; height: 26px; border: 2px solid var(--line-strong); border-radius: 5px; flex: none; position: relative; }
+.box.on { border-color: var(--accent); background: var(--accent); }
+.box.on::after { content: ""; position: absolute; left: 7px; top: 2px; width: 7px; height: 14px; border-right: 3px solid #fff; border-bottom: 3px solid #fff; transform: rotate(42deg); }
+.radio { width: 26px; height: 26px; border: 2px solid var(--line-strong); border-radius: 50%; flex: none; position: relative; }
+.radio.on { border-color: var(--accent); }
+.radio.on::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--accent); }
+
+/* 底部按钮条 */
+.u4-actions {
+  flex: none; height: 78px; border-top: 1px solid var(--line); background: var(--surface-1);
+  display: flex; align-items: center; gap: 18px; padding: 0 32px;
+}
+
+/* ============================================================
+   三、U5 · 手机 IM「衡远协作」（1080×2400）—— §5.6
+   ============================================================ */
+.ph { position: relative; width: 1080px; height: 2400px; overflow: hidden; background: var(--surface-0); }
+.ph-status {
+  position: absolute; left: 0; top: 0; right: 0; height: 92px;
+  display: flex; align-items: center; padding: 0 44px; gap: 20px;
+  font-family: var(--mono); font-size: var(--p-h3); color: var(--ink-0);
+}
+.ph-status .sig { margin-left: auto; display: flex; align-items: flex-end; gap: 5px; height: 26px; }
+.ph-status .sig i { width: 7px; background: var(--ink-1); border-radius: 2px; }
+.ph-status .bat { width: 40px; height: 20px; border: 2px solid var(--ink-1); border-radius: 4px; position: relative; }
+.ph-status .bat::after { content: ""; position: absolute; inset: 3px; width: 24px; background: var(--ink-1); border-radius: 2px; }
+.ph-status .bat i { position: absolute; right: -7px; top: 6px; width: 4px; height: 8px; background: var(--ink-1); border-radius: 0 2px 2px 0; }
+
+.ph-appbar {
+  position: absolute; left: 0; top: 92px; right: 0; height: 120px;
+  background: var(--surface-1); border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 18px; padding: 0 36px;
+}
+.ph-appbar .back { width: 44px; height: 44px; flex: none; }
+.ph-appbar .appnm { font-size: var(--p-h2); font-weight: 700; letter-spacing: 1px; }
+.ph-appbar .sep { width: 1px; height: 40px; background: var(--line-strong); }
+.ph-appbar .title { font-size: var(--p-h2); color: var(--ink-1); font-weight: 500; }
+.ph-appbar .right { margin-left: auto; display: flex; align-items: center; gap: 20px; color: var(--ink-1); }
+
+.ph-body { position: absolute; left: 0; top: 212px; right: 0; bottom: 0; display: flex; flex-direction: column; }
+
+/* 会话列表 */
+.ph-list { flex: 1; overflow: hidden; }
+.ph-sess { display: flex; align-items: center; gap: 24px; padding: 30px 36px; border-bottom: 1px solid var(--line); }
+.ph-sess .ava { width: 92px; height: 92px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 700; color: #fff; }
+.ph-sess .ava.zhou { background: var(--accent); }
+.ph-sess .ava.luo  { background: var(--ink-1); }
+.ph-sess .txt { flex: 1; min-width: 0; }
+.ph-sess .nm { font-size: var(--p-h3); font-weight: 700; color: var(--ink-0); }
+.ph-sess .pv { font-size: var(--p-body-s); color: var(--ink-1); margin-top: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ph-sess .tm { font-family: var(--mono); font-size: var(--p-cap); color: var(--ink-2); align-self: flex-start; }
+.ph-sess .und { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); flex: none; }
+
+/* 对话区 */
+.ph-chat { flex: 1; padding: 30px 36px 10px; display: flex; flex-direction: column; gap: 22px; overflow: hidden; justify-content: flex-end; }
+.ph-time { align-self: center; font-family: var(--mono); font-size: var(--p-cap); color: var(--ink-2); }
+.ph-msg { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; max-width: 86%; }
+.ph-msg.me { align-self: flex-end; align-items: flex-end; }
+.ph-msg .who { font-size: var(--p-cap); color: var(--ink-2); }
+.bub {
+  background: var(--surface-1); border: 1px solid var(--line); border-radius: 18px;
+  padding: 20px 26px; font-size: var(--p-body); line-height: 1.5; color: var(--ink-0);
+}
+.ph-msg.me .bub { background: var(--accent); border-color: var(--accent); color: #fff; }
+.bub .att { display: flex; align-items: center; gap: 12px; margin-top: 14px; font-size: var(--p-cap); color: var(--accent); }
+.ph-msg.me .bub .att { color: #fff; }
+.bub .fn { font-family: var(--mono); font-size: var(--p-cap); color: var(--ink-2); margin-top: 12px; }
+
+/* 图片消息（泛黄手绘院子简图，内联 SVG） */
+.photo { background: var(--tracing); border-radius: 14px; padding: 14px; border: 1px solid #C9B888; }
+.photo .cap { font-family: var(--mono); font-size: var(--p-cap); color: #55514A; margin-top: 10px; text-align: center; }
+.photo .act { display: flex; justify-content: flex-end; margin-top: 10px; }
+.photo .act span { display: inline-flex; align-items: center; gap: 10px; font-size: var(--p-cap); color: #4A463E; }
+
+/* 语音消息：4px accent 竖条 + 语音 18″ 标签 + 波形 + 转写 */
+.voice {
+  background: var(--surface-1); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+  border-radius: 14px; padding: 20px 24px;
+}
+.voice .vh { display: flex; align-items: center; gap: 16px; }
+.voice .tag { font-family: var(--mono); font-size: var(--p-cap); color: var(--accent); flex: none; }
+.voice .wave { display: flex; align-items: center; gap: 5px; height: 46px; flex: 1; }
+.voice .wave i { width: 5px; border-radius: 3px; background: var(--accent); display: block; }
+.voice .tr { font-size: var(--p-body); color: var(--ink-0); line-height: 1.55; margin-top: 16px; }
+
+/* 底部候选回复区（横排卡片，每条高 96px） */
+.ph-opts {
+  flex: none; background: var(--surface-1); border-top: 2px solid var(--line-strong);
+  padding: 24px 36px 30px;
+}
+.ph-opts .cap { font-size: var(--p-cap); color: var(--ink-2); margin-bottom: 14px; letter-spacing: 1px; }
+.ph-opts .row { display: flex; gap: 14px; }
+.opt {
+  flex: 1; min-width: 0; min-height: 96px; background: var(--surface-0);
+  border: 2px solid var(--line-strong); border-radius: 14px; padding: 16px 16px 16px 18px;
+  display: flex; align-items: flex-start; gap: 10px;
+}
+.opt .no { font-size: var(--p-body); color: var(--accent); line-height: 1.35; flex: none; }
+.opt .tx { font-size: var(--p-body); color: var(--ink-0); line-height: 1.4; word-break: break-word; }
+.opt.tried { opacity: .42; }
+.opt.on { background: var(--accent-soft); border-color: var(--accent); }
+
+/* 语音通话界面 */
+.call { position: absolute; inset: 0; background: var(--surface-0); display: flex; flex-direction: column; align-items: center; }
+.call .chd { position: absolute; top: 92px; left: 0; right: 0; text-align: center; }
+.call .chd .st { font-family: var(--mono); font-size: var(--p-h3); color: var(--ink-1); letter-spacing: 1px; }
+.call .cava {
+  position: absolute; top: 300px; width: 240px; height: 240px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-size: 96px; font-weight: 700; color: #fff;
+}
+.call .cava.zhou { background: var(--accent); }
+.call .cava.luo  { background: var(--ink-1); }
+.call .cnm { position: absolute; top: 580px; font-size: var(--p-h1); font-weight: 700; }
+.call .cwave { position: absolute; left: 0; right: 0; bottom: 300px; display: flex; align-items: center; justify-content: center; gap: 9px; height: 150px; }
+.call .cwave i { width: 10px; border-radius: 5px; background: var(--accent); display: block; }
+/* 挂断按钮：中性色。§2.4 规定红色只属缺失／错误，不得用于按钮常态 */
+.call .hang {
+  position: absolute; bottom: 120px; width: 130px; height: 130px; border-radius: 50%;
+  background: var(--surface-2); border: 2px solid var(--line-strong);
+  display: flex; align-items: center; justify-content: center;
+}
+.call .sysbar {
+  position: absolute; left: 36px; right: 36px; top: 108px;
+  background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 12px;
+  padding: 18px 22px; font-size: var(--p-body-s); color: var(--ink-0); line-height: 1.45;
+}
+.call .sysbar .sk { color: var(--ink-1); display: block; font-size: var(--p-cap); margin-bottom: 6px; }
+.call .sysbar .row { display: flex; align-items: center; gap: 10px; }
+
+/* 短信 */
+.sms-wrap { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.sms-head { position: absolute; left: 0; top: 92px; right: 0; height: 120px; background: var(--surface-1); border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 18px; padding: 0 36px; }
+.sms-head .back { width: 44px; height: 44px; flex: none; }
+.sms-head .snd { font-size: var(--p-h2); font-weight: 700; }
+.sms-list { position: absolute; left: 0; top: 212px; right: 0; bottom: 0; padding: 30px 36px; display: flex; flex-direction: column; gap: 26px; }
+.sms { align-self: flex-start; max-width: 88%; }
+.sms .sn { font-size: var(--p-cap); color: var(--ink-2); margin-bottom: 8px; }
+.sms .sb { background: var(--surface-1); border: 1px solid var(--line); border-radius: 16px; padding: 20px 24px; font-size: var(--p-body); line-height: 1.55; color: var(--ink-0); }
+.sms .sb.code { font-family: var(--mono); font-size: 46px; letter-spacing: 8px; color: var(--accent); text-align: center; padding: 26px 24px; }
+.sms .stamp { font-size: var(--p-cap); color: var(--ink-2); margin-top: 8px; font-family: var(--mono); }
+
+/* 日历 */
+.cal { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.cal .chead { position: absolute; left: 0; top: 212px; right: 0; height: 186px; background: var(--surface-1); border-bottom: 1px solid var(--line); padding: 26px 36px 0; }
+.cal .cmon { font-size: var(--p-h1); font-weight: 700; }
+.cal .cdow { font-size: var(--p-body-s); color: var(--ink-2); margin-top: 8px; }
+.cal .cbody { position: absolute; left: 0; top: 398px; right: 0; bottom: 0; padding: 36px; display: flex; flex-direction: column; gap: 26px; }
+.cal .ev { display: flex; gap: 26px; background: var(--surface-1); border: 1px solid var(--line); border-left: 5px solid var(--accent); border-radius: 14px; padding: 26px 28px; }
+.cal .ev .t { font-family: var(--mono); font-size: var(--p-h2); color: var(--accent); flex: none; width: 150px; }
+.cal .ev .n { font-size: var(--p-h3); color: var(--ink-0); }
+.cal .ev .d { font-size: var(--p-body-s); color: var(--ink-1); margin-top: 8px; }
+
+/* ============================================================
+   四、U6 · 邮件客户端（1920×1080，右屏）—— §5.7
+   ============================================================ */
+.mail { position: absolute; left: 0; top: 72px; right: 0; bottom: 76px; display: flex; }
+.mail .tree { width: 240px; flex: none; background: var(--surface-0); border-right: 1px solid var(--line); padding: 22px 0; }
+.mail .tree .ti { display: flex; align-items: center; gap: 12px; padding: 14px 20px; font-size: var(--w-body-s); color: var(--ink-1); }
+.mail .tree .ti.on { color: var(--ink-0); background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); font-weight: 500; }
+.mail .tree .ti.sub { padding-left: 46px; font-size: var(--w-cap); }
+.mail .tree .ti.sub.on { font-weight: 500; }
+
+.mail .mlist { width: 520px; flex: none; border-right: 1px solid var(--line); overflow: hidden; }
+.mail .mrow { padding: 20px 24px; border-bottom: 1px solid var(--line); }
+.mail .mrow.on { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+.mail .mrow .r1 { display: flex; align-items: flex-start; gap: 12px; }
+.mail .mrow .fr { font-size: var(--w-h3); font-weight: 500; color: var(--ink-0); line-height: 1.25; }
+.mail .mrow .tm { margin-left: auto; font-family: var(--mono); font-size: var(--w-cap); color: var(--ink-2); white-space: nowrap; padding-top: 6px; }
+.mail .mrow .sj { font-size: var(--w-body-s); color: var(--ink-1); margin-top: 8px; display: flex; align-items: center; gap: 10px; }
+.mail .mrow .sj svg.ico { width: 22px; height: 22px; color: var(--accent); }
+
+.mail .mread { flex: 1; min-width: 0; overflow: hidden; display: flex; flex-direction: column; }
+.mail .mhead { padding: 28px 36px 20px; border-bottom: 1px solid var(--line); }
+.mail .mhead .sub { font-size: var(--w-h2); font-weight: 700; color: var(--ink-0); }
+.mail .mhead .meta { display: flex; gap: 28px; margin-top: 14px; font-size: var(--w-cap); color: var(--ink-1); flex-wrap: wrap; }
+.mail .mhead .meta b { font-weight: 400; color: var(--ink-2); margin-right: 8px; }
+.mail .mbody { flex: 1; padding: 26px 36px; overflow: hidden; }
+.mail .mbody p { font-size: var(--w-body); color: var(--ink-0); line-height: 1.65; margin-bottom: 12px; }
+.mail .mbody p.gap { margin-bottom: 20px; }
+.mail .mbody .sig { color: var(--ink-1); }
+.mail .attbar {
+  margin: 4px 36px 20px; display: inline-flex; align-items: center; gap: 12px;
+  background: var(--surface-1); border: 1px solid var(--line-strong); border-radius: 10px;
+  padding: 14px 18px; font-size: var(--w-body-s); color: var(--accent);
+}
+.mail .attbar svg.ico { width: 24px; height: 24px; color: var(--accent); }
+.mail .attbar .fn { font-family: var(--mono); font-size: var(--w-cap); }
+.mail .attbar .note { color: var(--ink-2); font-size: var(--w-cap); }
+.mail .draft {
+  margin: 8px 36px 0; border: 1px dashed var(--warn); border-radius: 10px;
+  padding: 16px 20px; background: rgba(232,178,58,.06);
+}
+.mail .draft .dl { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.mail .draft .dr { font-size: var(--w-body-s); color: var(--ink-1); }
+.mail .draft .dr b { font-weight: 400; color: var(--ink-2); margin-right: 8px; }
+.mail .draft .dz { font-size: var(--w-body); color: var(--ink-0); }
+
+.mfoot {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 76px;
+  background: var(--surface-1); border-top: 1px solid var(--line-strong);
+  display: flex; align-items: center; gap: 18px; padding: 0 28px;
+}
+.mail .mfoot .path { font-family: var(--mono); font-size: var(--w-cap); color: var(--ink-2); }
+.mail .mfoot .acts { margin-left: auto; display: flex; gap: 16px; }
+
+/* 模板正文（顾问确认函）—— 纸面上的字必须是深色，不能继承正文的白字 */
+.mail .mbody .tpl { background: var(--paper); color: var(--ink-line); border-radius: 4px; padding: 24px 28px; margin: 4px 0 16px; }
+.mail .mbody .tpl p { color: var(--ink-line); font-size: var(--w-body-s); line-height: 1.7; margin-bottom: 10px; }
+.mail .mbody .tpl .sigline { border-top: 1px solid #C6C2B8; margin-top: 14px; padding-top: 12px; }
