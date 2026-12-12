@@ -1,0 +1,307 @@
+{
+  "version": 1,
+  "slots": 12,
+  "chapters": [
+    {
+      "id": "ch01",
+      "index": 1,
+      "title": "回声客服",
+      "accent": "#45C4D6",
+      "released": false,
+      "duration": "35–45 分钟",
+      "endingCount": 5,
+      "tags": [
+        "悬疑叙事",
+        "多结局",
+        "单一场景",
+        "需耳机"
+      ],
+      "blurb": "一间夜班值班室，一段不该由人打出来的对话。",
+      "cover": "art/cover_ch01.jpg",
+      "scene": "Ch01_Echo",
+      "endings": [
+        {
+          "id": "deliver",
+          "name": "交付"
+        },
+        {
+          "id": "freeze",
+          "name": "冻结"
+        },
+        {
+          "id": "double",
+          "name": "替身"
+        },
+        {
+          "id": "misjudge",
+          "name": "误判"
+        },
+        {
+          "id": "timeout",
+          "name": "超时"
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "index": 2,
+      "title": "外婆的收音机",
+      "accent": "#E08A4B",
+      "released": false,
+      "duration": "15–20 分钟",
+      "endingCount": 3,
+      "tags": [
+        "温馨叙事",
+        "多结局",
+        "单一场景",
+        "需耳机"
+      ],
+      "blurb": "修好一台没人会修的收音机，听见外婆年轻时候的声音。",
+      "cover": "art/cover_ch02.jpg",
+      "scene": "Ch02_Radio",
+      "endings": [
+        {
+          "id": "listen",
+          "name": "听见"
+        },
+        {
+          "id": "blank",
+          "name": "留白"
+        },
+        {
+          "id": "full",
+          "name": "完整"
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "index": 3,
+      "title": "周五 17:55",
+      "accent": "#8E7CF0",
+      "released": true,
+      "duration": "15–20 分钟",
+      "endingCount": 3,
+      "tags": [
+        "轻喜剧日常",
+        "多结局",
+        "单一场景",
+        "无需耳机"
+      ],
+      "blurb": "三块屏幕，二十二分钟，一条必须在 18:00 前发出去的公告。",
+      "cover": "art/cover_ch03.jpg",
+      "scene": "Ch03_Friday",
+      "endings": [
+        {
+          "id": "ontime",
+          "name": "准点"
+        },
+        {
+          "id": "overtime",
+          "name": "灯还亮着"
+        },
+        {
+          "id": "someday",
+          "name": "会有办法的"
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "index": 4,
+      "title": "第七版",
+      "accent": "#5B7C99",
+      "released": false,
+      "duration": "约 18 分钟",
+      "endingCount": 3,
+      "tags": [
+        "职业叙事",
+        "多结局",
+        "单一场景",
+        "有语音"
+      ],
+      "blurb": "有些名字，不是用来占地方的。",
+      "cover": "art/cover_ch04.jpg",
+      "scene": "Ch04_SeventhVersion",
+      "endings": [
+        {
+          "id": "E04-A",
+          "name": "两个人的院子"
+        },
+        {
+          "id": "E04-B",
+          "name": "一个人的中标"
+        },
+        {
+          "id": "E04-C",
+          "name": "新的院子"
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "index": 5,
+      "title": "",
+      "accent": "#857C6E",
+      "released": false,
+      "duration": "",
+      "endingCount": 0,
+      "tags": [],
+      "blurb": "",
+      "cover": "",
+      "scene": "",
+      "endings": []
+    },
+    {
+      "id": "ch06",
+      "index": 6,
+      "title": "",
+      "accent": "#857C6E",
+      "released": false,
+      "duration": "",
+      "endingCount": 0,
+      "tags": [],
+      "blurb": "",
+      "cover": "",
+      "scene": "",
+      "endings": []
+    },
+    {
+      "id": "ch07",
+      "index": 7,
+      "title": "第十七号观测",
+      "accent": "#7FA7C9",
+      "released": true,
+      "duration": "约 25 分钟",
+      "endingCount": 3,
+      "tags": [
+        "职业叙事",
+        "多结局",
+        "单一场景",
+        "程序化素材"
+      ],
+      "blurb": "替师傅把没交出去的那一格天区拍完。",
+      "cover": "",
+      "scene": "Ch07_SeventeenthObservation",
+      "endings": [
+        {
+          "id": "E07-A",
+          "name": "保留夜班"
+        },
+        {
+          "id": "E07-B",
+          "name": "安静归档"
+        },
+        {
+          "id": "E07-C",
+          "name": "划痕"
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "index": 8,
+      "title": "",
+      "accent": "#857C6E",
+      "released": false,
+      "duration": "",
+      "endingCount": 0,
+      "tags": [],
+      "blurb": "",
+      "cover": "",
+      "scene": "",
+      "endings": []
+    },
+    {
+      "id": "ch09",
+      "index": 9,
+      "title": "",
+      "accent": "#857C6E",
+      "released": false,
+      "duration": "",
+      "endingCount": 0,
+      "tags": [],
+      "blurb": "",
+      "cover": "",
+      "scene": "",
+      "endings": []
+    },
+    {
+      "id": "ch10",
+      "index": 10,
+      "title": "旧手机",
+      "accent": "#E0A35A",
+      "released": true,
+      "duration": "约 20 分钟",
+      "endingCount": 6,
+      "tags": [
+        "家庭叙事",
+        "多结局",
+        "单一场景",
+        "零难度"
+      ],
+      "blurb": "六年的数据，和一句没回的话。",
+      "cover": "",
+      "scene": "Ch10_OldPhone",
+      "endings": [
+        {
+          "id": "回信",
+          "name": "回信"
+        },
+        {
+          "id": "吃饭了吗",
+          "name": "吃饭了吗"
+        },
+        {
+          "id": "以旧换新",
+          "name": "以旧换新"
+        },
+        {
+          "id": "寄出去的手机",
+          "name": "寄出去的手机"
+        },
+        {
+          "id": "已读",
+          "name": "已读"
+        },
+        {
+          "id": "格式化",
+          "name": "格式化"
+        }
+      ]
+    },
+    {
+      "id": "ch11",
+      "index": 11,
+      "title": "今夜字成精",
+      "accent": "#C8AD72",
+      "released": true,
+      "duration": "30–60 分钟",
+      "endingCount": 4,
+      "tags": ["叙事审查", "证据批注", "多结局", "完全离线"],
+      "blurb": "你审查的究竟是 AI，还是你判断“人”的标准？",
+      "cover": "art/cover_ch11.jpg",
+      "scene": "HoloDemo",
+      "endings": [
+        { "id": "being", "name": "新存在" },
+        { "id": "tool", "name": "有限工具" },
+        { "id": "sealed", "name": "封存" },
+        { "id": "deleted", "name": "删除" }
+      ]
+    },
+    {
+      "id": "ch12",
+      "index": 12,
+      "title": "",
+      "accent": "#857C6E",
+      "released": false,
+      "duration": "",
+      "endingCount": 0,
+      "tags": [],
+      "blurb": "",
+      "cover": "",
+      "scene": "",
+      "endings": []
+    }
+  ]
+}
